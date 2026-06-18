@@ -4,14 +4,14 @@
 
 A hybrid approach that effectively solves the task planning problem by decomposing it into two intertwined parts, starting with the identification of a feasible plan and followed by its uncertainty augmentation and verification yielding a set of Pareto optimal plans. To enhance its robustness, adaptation tactics are devised for the evolving system requirements and agent’s capabilities. We demonstrate our approach through an industrial case study involving workers and robots undertaking activities within a vineyard, showcasing the benefits of our hybrid approach both in the generation of feasible solutions and scalability compared to native planners.
 
-![image](https://github.com/user-attachments/assets/a1ac9011-b261-4b4b-8350-0241fd0ffc89)
+![image](/assets/images/overview.png)
 
 
 
 ## Installing ARCH hybrid planner
 
-1) **Download** [EvoChecker](https://github.com/gerasimou/EvoChecker/tree/evoCheckerJar) inside [src/arch/apps/EvoChecker](https://github.com/Gricel-lee/EfficientPlanAdaptation/tree/main/src/arch/apps). The new folder must contain the following files:
-![image](https://github.com/Gricel-lee/EfficientPlanAdaptation/blob/multiplePlans/assets/images/dirFiles.png)
+1) **Download** [EvoChecker](https://github.com/gerasimou/EvoChecker/tree/evoCheckerJar) inside [src/arch/apps/EvoChecker](https://github.com/Gricel-lee/ARCH/tree/main/src/arch/apps). The new folder must contain the following files:
+![image](https://github.com/Gricel-lee/ARCH/blob/main/assets/images/dirFiles.png)
 
 2) **Modify** ```run.sh``` and ```config.ini``` file with your installation paths.
 
@@ -58,19 +58,19 @@ Note: To test and submit a planning problem directly throught the API try ```htt
 ## Interacting with web app
 
 The web app allows you to submit planning problems (a description and the path to the JSON path with the planning problem). 
-<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/EfficientPlanAdaptation/blob/multiplePlans/assets/images/dashboard.png"/>
+<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/ARCH/blob/main/assets/images/dashboard.png"/>
 
 Check the Pareto front results when a planning problem is completed.
 
-<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/EfficientPlanAdaptation/blob/multiplePlans/assets/images/dashboard-completed.png"/>
+<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/ARCH/blob/main/assets/images/dashboard-completed.png"/>
 
 Check failure messages:
 
-<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/EfficientPlanAdaptation/blob/multiplePlans/assets/images/dashboard-failed.png"/>
+<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/ARCH/blob/main/assets/images/dashboard-failed.png"/>
 
 And delete planning problem:
 
-<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/EfficientPlanAdaptation/blob/multiplePlans/assets/images/dashboard-delete.png"/>
+<img width="585" height="413" alt="image" src="https://github.com/Gricel-lee/ARCH/blob/main/assets/images/dashboard-delete.png"/>
 
 
 Note: When a new planning problem is added, the Hybrid planner is started under-the-hood using our API. For example, the status of all jobs are avaialble at ```http://127.0.0.1:8001/api/problems/```.
