@@ -7,6 +7,17 @@ A hybrid approach that effectively solves the task planning problem by decomposi
 ![image](/assets/images/overview.png)
 
 
+### To cite this work
+```
+@article{vazquez2026incremental,
+  title={Incremental Adaptation of Human-Robot Collaborative Missions using Hybrid Task Planning},
+  author={V{\'a}zquez, Gricel and Evangelidis, Alexandros and Valentini, Alessandro and Tosello, Elisa and Micheli, Andrea and Gerasimou, Simos},
+  journal={ACM Transactions on Autonomous and Adaptive Systems},
+  year={2026},
+  publisher={ACM, New York, NY}
+}
+```
+
 
 ## Installing ARCH hybrid planner
 
