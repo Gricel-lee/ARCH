@@ -1,10 +1,13 @@
-# Efficient task planning adaptation under uncertainty
+Note: This branch contains the repository accompanying the paper with the same title described in the "To cite this work" section below.
+
+# Incremental Adaptation of Human-Robot Collaborative Missions using Hybrid Task Planning
 
 ## Abstract
 
 A hybrid approach that effectively solves the task planning problem by decomposing it into two intertwined parts, starting with the identification of a feasible plan and followed by its uncertainty augmentation and verification yielding a set of Pareto optimal plans. To enhance its robustness, adaptation tactics are devised for the evolving system requirements and agent’s capabilities. We demonstrate our approach through an industrial case study involving workers and robots undertaking activities within a vineyard, showcasing the benefits of our hybrid approach both in the generation of feasible solutions and scalability compared to native planners.
 
 ![image](/assets/images/overview.png)
+
 
 
 ### To cite this work
@@ -17,7 +20,6 @@ A hybrid approach that effectively solves the task planning problem by decomposi
   publisher={ACM, New York, NY}
 }
 ```
-
 
 ## Installing ARCH hybrid planner
 
