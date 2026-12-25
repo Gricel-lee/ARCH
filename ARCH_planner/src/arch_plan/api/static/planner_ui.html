@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Problem Editor</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; background: #0f1117; color: #e2e8f0; display: flex; flex-direction: row; height: 100vh; overflow: hidden; }
+code { background: #12161f; padding: 1px 4px; border-radius: 3px; color: #cbd5e1; font-size: 11px; }
+
+/* Header */
+header { background: #1a1f2e; border-bottom: 1px solid #2d3748; padding: 8px 14px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+header h1 { font-size: 14px; font-weight: 700; color: #e2e8f0; letter-spacing: -0.01em; }
+header h1 span { color: #3b82f6; }
+.file-label { margin-right: auto; font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; flex: 1 1 0; min-width: 60px; }
+header h1 { white-space: nowrap; }
+.file-label .dirty { color: #fb923c; }
+.btn { padding: 5px 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; transition: opacity .15s; white-space: nowrap; }
+.btn:hover { opacity: .82; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn-primary   { background: #3b82f6; color: #fff; }
+.btn-success   { background: #10b981; color: #fff; }
+.btn-secondary { background: #334155; color: #cbd5e1; }
+.btn-danger    { background: #ef4444; color: #fff; }
+.btn-sm { padding: 3px 8px; font-size: 11px; }
+.divider { width: 1px; height: 20px; background: #2d3748; margin: 0 2px; }
+
+/* Layout */
+main { display: flex; flex: 1; overflow: hidden; }
+aside { width: 400px; background: #1a1f2e; border-right: 1px solid #2d3748; display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0; }
+.tabs { display: flex; flex-wrap: wrap; background: #12161f; border-bottom: 1px solid #2d3748; flex-shrink: 0; }
+.tab { padding: 8px 0; flex: 1 0 25%; text-align: center; cursor: pointer; font-size: 10px; font-weight: 600; color: #64748b; border-bottom: 2px solid transparent; text-transform: uppercase; letter-spacing: .04em; transition: all .15s; }
+.tab.active { color: #3b82f6; border-bottom-color: #3b82f6; }
+.tab:hover:not(.active) { color: #94a3b8; }
+.badge { display: inline-block; min-width: 14px; padding: 0 3px; border-radius: 7px; background: #ef4444; color: #fff; font-size: 9px; margin-left: 2px; }
+.badge.warn { background: #b45309; }
+.badge.ok { background: #059669; }
+.panel { flex: 1; overflow-y: auto; padding: 10px; display: none; flex-direction: column; gap: 8px; }
+.panel.active { display: flex; }
+
+/* Cards */
+.card { background: #212840; border: 1px solid #2d3748; border-radius: 8px; padding: 10px; }
+.card.has-error { border-color: #ef4444; box-shadow: inset 3px 0 0 #ef4444; }
+.card.has-warning { border-color: #b45309; box-shadow: inset 3px 0 0 #b45309; }
+.card.flash { animation: flash 1.2s; }
+@keyframes flash { 0%, 60% { background: #1e3a5f; } 100% { background: #212840; } }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.card-title { font-weight: 600; font-size: 12px; color: #e2e8f0; word-break: break-all; }
+.card-sub { font-size: 10px; color: #64748b; margin-top: 2px; }
+.card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.card-errors { margin-top: 5px; font-size: 10px; color: #fca5a5; line-height: 1.4; }
+.card-errors .w { color: #fdba74; }
+.tag { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 10px; background: #2d3748; color: #94a3b8; margin: 1px; }
+.tag-blue  { background: #1e3a5f; color: #60a5fa; }
+.tag-green { background: #14432a; color: #34d399; }
+.tag-amber { background: #451f08; color: #fb923c; }
+.tag-red   { background: #450a0a; color: #f87171; }
+.tag-violet { background: #2e1065; color: #c4b5fd; }
+.tag .x { cursor: pointer; margin-left: 3px; opacity: .7; }
+.tag .x:hover { opacity: 1; }
+
+/* Forms */
+.add-form { background: #1a2540; border: 1px solid #3b82f6; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+.add-form h3, .card h3 { font-size: 11px; font-weight: 600; color: #60a5fa; text-transform: uppercase; letter-spacing: .04em; }
+.row { display: flex; gap: 6px; align-items: flex-end; }
+.fg { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.fg label { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+.fg input, .fg select, .fg textarea, .mini {
+  background: #0f1117; border: 1px solid #374151; border-radius: 4px;
+  padding: 5px 7px; color: #e2e8f0; font-size: 12px; width: 100%; font-family: inherit;
+}
+.mini { padding: 3px 5px; font-size: 11px; }
+.fg input:focus, .fg select:focus, .fg textarea:focus, .mini:focus { outline: none; border-color: #3b82f6; }
+.fg input.bad, .mini.bad { border-color: #ef4444; }
+.fg textarea { resize: vertical; min-height: 54px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 5px; }
+select option { background: #1a1f2e; }
+.checkbox-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
+.checkbox-row input[type=checkbox] { accent-color: #3b82f6; }
+.pick-btn { padding: 4px 6px; border: 1px solid #374151; border-radius: 4px; background: #0f1117; color: #94a3b8; cursor: pointer; font-size: 11px; flex-shrink: 0; }
+.pick-btn:hover { border-color: #3b82f6; color: #60a5fa; }
+.note { font-size: 10px; color: #64748b; line-height: 1.5; }
+.sec-hdr { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.sec-title { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+
+/* Tables */
+table.grid { width: 100%; border-collapse: collapse; font-size: 11px; }
+table.grid td, table.grid th { padding: 2px 3px; text-align: left; border-bottom: 1px solid #2d3748; }
+table.grid th { color: #64748b; font-weight: 600; font-size: 10px; text-transform: uppercase; }
+table.grid tr.has-error td { background: #2a0f12; }
+table.grid tr.has-warning td { background: #2a1a0a; }
+table.grid tr.sel td { background: #1e3a5f; }
+
+/* Check panel */
+.issue { font-size: 11px; padding: 6px 8px; border-radius: 5px; line-height: 1.4; cursor: pointer; }
+.issue.error { background: #450a0a; color: #fca5a5; }
+.issue.warning { background: #451f08; color: #fdba74; }
+.issue.ok { background: #14432a; color: #6ee7b7; cursor: default; }
+.issue .where { font-family: ui-monospace, monospace; font-size: 10px; opacity: .85; display: block; }
+
+/* JSON panel */
+#json-text { flex: 1; min-height: 300px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; background: #0b0d12; color: #e2e8f0; border: 1px solid #374151; border-radius: 6px; padding: 8px; resize: none; white-space: pre; tab-size: 2; }
+#json-status { font-size: 11px; }
+#json-status.err { color: #fca5a5; }
+#json-status.ok { color: #6ee7b7; }
+
+/* Canvas area */
+.canvas-area { flex: 1; position: relative; overflow: hidden; }
+.canvas-area canvas { display: block; }
+.canvas-toolbar { position: absolute; top: 10px; left: 10px; display: flex; gap: 5px; background: rgba(255,255,255,.95); border-radius: 8px; padding: 5px; box-shadow: 0 2px 10px rgba(0,0,0,.18); align-items: center; }
+.tool-btn { padding: 5px 10px; border: 1px solid #e2e8f0; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: 500; background: white; color: #374151; transition: all .15s; }
+.tool-btn.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+.tool-btn:hover:not(.active) { background: #f1f5f9; }
+.canvas-toolbar .divider { background: #e2e8f0; }
+.canvas-hint { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,.92); border-radius: 6px; padding: 6px 10px; font-size: 11px; color: #475569; max-width: 60%; }
+.canvas-hint.picking { background: #3b82f6; color: #fff; }
+.legend { position: absolute; bottom: 10px; right: 10px; background: rgba(255,255,255,.95); border-radius: 8px; padding: 8px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); font-size: 10px; color: #374151; max-height: 45%; overflow-y: auto; }
+.legend-item { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.legend-item:last-child { margin-bottom: 0; }
+.leg-line { width: 18px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+.leg-circle { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.bg-inset { position: absolute; top: 58px; left: 10px; width: 220px; height: 220px; border-radius: 8px; overflow: hidden; background: #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,.18); cursor: zoom-in; border: 2px solid #fff; }
+.bg-inset[hidden] { display: none; }
+.bg-inset img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg-inset .bg-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 7px; font-size: 10px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bg-inset .bg-missing { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 11px; color: #64748b; word-break: break-all; }
+.empty-msg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #64748b; font-size: 13px; line-height: 1.8; pointer-events: none; }
+
+/* Modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; z-index: 200; }
+.modal-bg.open { display: flex; }
+.modal { background: #1a1f2e; border: 1px solid #2d3748; border-radius: 12px; padding: 20px; width: 640px; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.modal h2 { font-size: 14px; font-weight: 700; color: #e2e8f0; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.sub-list { display: flex; flex-direction: column; gap: 5px; }
+.sub-item { background: #212840; border: 1px solid #2d3748; border-radius: 6px; padding: 6px 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 8px; max-height: 170px; overflow-y: auto; background: #12161f; border-radius: 6px; padding: 8px; }
+.check-grid label { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #94a3b8; word-break: break-all; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+
+/* Views */
+.rail { width: 44px; background: #12161f; border-right: 1px solid #2d3748; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; flex-shrink: 0; }
+.rail-btn { width: 32px; height: 32px; border: none; border-radius: 8px; background: transparent; color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rail-btn:hover { background: #1f2937; color: #cbd5e1; }
+.rail-btn.active { background: #1e3a5f; color: #60a5fa; }
+.view { flex: 1; min-width: 0; display: none; flex-direction: column; overflow: hidden; }
+.view.active { display: flex; }
+
+/* Plan view */
+.plan-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.plan-metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.plan-metric .card-sub { text-transform: uppercase; letter-spacing: .04em; margin: 0 0 4px; }
+.plan-metric .value { font-size: 18px; font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+.plan-metric .value.small { font-size: 12px; font-weight: 500; }
+.plan-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 12px; }
+.plan-map { position: relative; height: 440px; border-radius: 8px; overflow: hidden; border: 1px solid #2d3748; }
+.playback { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.playback input[type=range] { flex: 1; accent-color: #3b82f6; }
+.playback .time { font-variant-numeric: tabular-nums; min-width: 120px; text-align: right; color: #cbd5e1; font-size: 12px; }
+table.plan { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.plan th { text-align: left; color: #64748b; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; padding: 4px 8px; border-bottom: 1px solid #2d3748; position: sticky; top: 0; background: #212840; }
+table.plan td { padding: 3px 8px; border-bottom: 1px solid #1f2937; font-variant-numeric: tabular-nums; }
+table.plan tr.now td { background: #1e3a5f; }
+.plan-msg { color: #94a3b8; line-height: 1.7; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.gantt-wrap { overflow-x: auto; }
+.gantt text { font-size: 10px; fill: #94a3b8; font-family: system-ui, sans-serif; }
+.gantt .lbl { fill: #e2e8f0; font-size: 11px; }
+.gantt rect.task { cursor: pointer; }
+.gantt rect.task:hover { stroke: #fff; stroke-width: 1.5; }
+.scroll-box { max-height: 360px; overflow-y: auto; }
+details summary { cursor: pointer; color: #94a3b8; font-size: 12px; }
+details pre { margin-top: 8px; font-size: 11px; color: #cbd5e1; background: #0b0d12; padding: 10px; border-radius: 6px; overflow-x: auto; max-height: 360px; }
+/* Pareto view */
+.pareto-split { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.pareto-side { display: flex; flex-direction: column; gap: 12px; }
+.pareto-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pareto-chart svg text { font-size: 10px; fill: #94a3b8; font-family: system-ui, sans-serif; }
+.pareto-chart svg .axis-title { font-size: 11px; fill: #cbd5e1; font-weight: 600; }
+.pareto-chart svg circle.pt { cursor: pointer; }
+.pareto-chart svg circle.pt:hover { stroke: #fff; stroke-width: 2; }
+.pareto-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; font-size: 11px; color: #94a3b8; }
+table.plan tr.sel td { background: #1e3a5f; }
+table.plan tr.click { cursor: pointer; }
+table.plan tr.click:hover td { background: #1a2338; }
+.log-tail { font-size: 10px; color: #94a3b8; background: #0b0d12; padding: 8px; border-radius: 6px; max-height: 180px; overflow: auto; margin-top: 8px; white-space: pre-wrap; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #334155; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Explanation view */
+.md { color: #cbd5e1; font-size: 13px; line-height: 1.65; }
+.md h1 { font-size: 17px; color: #e2e8f0; margin: 0 0 6px; }
+.md h2 { font-size: 14px; color: #93c5fd; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #2d3748; }
+.md h3 { font-size: 12.5px; color: #e2e8f0; margin: 10px 0 4px; text-transform: none; letter-spacing: normal; }
+.md p { margin: 6px 0; }
+.md ul, .md ol { margin: 6px 0 6px 20px; }
+.md li { margin: 2px 0; }
+.md code { font-family: ui-monospace, monospace; font-size: 11.5px; background: #0b0d12; padding: 1px 4px; border-radius: 3px; }
+.md em { color: #94a3b8; }
+.pref-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; margin-top: 8px; }
+.pref-grid label { font-size: 11px; color: #94a3b8; }
+
+#tooltip { position: fixed; background: rgba(15,17,23,.94); color: #e2e8f0; padding: 6px 10px; border-radius: 6px; font-size: 11px; pointer-events: none; display: none; z-index: 300; max-width: 300px; line-height: 1.5; }
+#toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #1e3a5f; color: #e2e8f0; padding: 8px 14px; border-radius: 8px; font-size: 12px; z-index: 400; display: none; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#toast.err { background: #7f1d1d; }
+</style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+<div id="toast"></div>
+
+<nav class="rail">
+  <button class="rail-btn active" id="rail-problem" onclick="switchView('problem')" title="Planning problem: create and edit the mission" aria-label="Planning problem">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+  </button>
+  <button class="rail-btn" id="rail-plan" onclick="switchView('plan')" title="Plan: run the solver and view the plan" aria-label="Plan">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="6" width="8" height="3"/><rect x="10" y="11" width="9" height="3"/><rect x="6" y="16" width="6" height="3"/></svg>
+  </button>
+  <button class="rail-btn" id="rail-pareto" onclick="switchView('pareto')" title="Pareto front: alternative plans with task retries (EvoChecker)" aria-label="Pareto front">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7c1 5 4 9 10 10"/><circle cx="7.5" cy="8" r="1" fill="currentColor"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/></svg>
+  </button>
+  <button class="rail-btn" id="rail-retries" onclick="switchView('retries')" title="Pareto front with retries: only the solutions that pass the CP check" aria-label="Pareto front with retries">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M7 8c1 4.5 3.5 8 9 9"/><circle cx="7.5" cy="9" r="1" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1" fill="currentColor"/><path d="m15 5 2 2 4-4"/></svg>
+  </button>
+  <button class="rail-btn" id="rail-explain" onclick="switchView('explain')" title="Explanation: explain a solution that passed the retry check, with a local model (Ollama)" aria-label="Explanation">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/></svg>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════ PROBLEM VIEW ═══════════════════════════ -->
+<div class="view active" id="view-problem">
+<header>
+  <h1>Long-Term Adaptation <span>of Task Plans</span></h1>
+  <span class="file-label" id="file-label">No mission loaded</span>
+  <select id="mission-select" class="mini" style="width:300px" title="Missions in the data folder"></select>
+  <button class="btn btn-secondary" onclick="openSelected()" title="Open the selected mission">📂 Open</button>
+  <button class="btn btn-secondary" onclick="newMission()" title="Start a mission from scratch">✚ New</button>
+  <button class="btn btn-secondary" onclick="document.getElementById('import-input').click()" title="Load a JSON file from this computer">⬆ Import</button>
+  <input type="file" id="import-input" hidden accept=".json,application/json">
+  <div class="divider"></div>
+  <button class="btn btn-primary" onclick="saveMission()" title="Save to the data folder (also when it has errors)">💾 Save</button>
+  <button class="btn btn-secondary" onclick="saveMissionAs()" title="Save under a new path in the data folder">Save as…</button>
+  <button class="btn btn-success" onclick="exportJSON()" title="Download the JSON">⬇ Export</button>
+</header>
+
+<main>
+  <aside>
+    <div class="tabs">
+      <div class="tab active" data-tab="mission" onclick="switchTab('mission')">Mission <span data-badge="mission"></span></div>
+      <div class="tab" data-tab="locations" onclick="switchTab('locations')">Locations <span data-badge="locations"></span></div>
+      <div class="tab" data-tab="paths" onclick="switchTab('paths')">Paths <span data-badge="paths"></span></div>
+      <div class="tab" data-tab="tasks" onclick="switchTab('tasks')">Tasks <span data-badge="tasks"></span></div>
+      <div class="tab" data-tab="deps" onclick="switchTab('deps')">Dependencies <span data-badge="deps"></span></div>
+      <div class="tab" data-tab="agents" onclick="switchTab('agents')">Agents <span data-badge="agents"></span></div>
+      <div class="tab" data-tab="json" onclick="switchTab('json')">JSON</div>
+      <div class="tab" data-tab="check" onclick="switchTab('check')">Check <span id="check-badge"></span></div>
+    </div>
+
+    <div id="panel-mission" class="panel active"></div>
+    <div id="panel-locations" class="panel"></div>
+    <div id="panel-paths" class="panel"></div>
+    <div id="panel-tasks" class="panel"></div>
+    <div id="panel-deps" class="panel"></div>
+    <div id="panel-agents" class="panel"></div>
+    <div id="panel-json" class="panel">
+      <p class="note">The whole mission as JSON. Edit and press <b>Apply</b>; keys starting with <code>_</code> are comments and are kept.</p>
+      <textarea id="json-text" spellcheck="false"></textarea>
+      <div class="row" style="align-items:center">
+        <span id="json-status" style="flex:1"></span>
+        <button class="btn btn-secondary btn-sm" onclick="fillJsonText()">Revert</button>
+        <button class="btn btn-primary btn-sm" onclick="applyJsonText()">Apply</button>
+      </div>
+    </div>
+    <div id="panel-check" class="panel"></div>
+  </aside>
+
+  <div class="canvas-area" id="editor-area">
+    <canvas id="editor-canvas"></canvas>
+    <div class="empty-msg" id="editor-empty">Open a mission, or press <b>✚ New</b> and place<br>locations with the <b>✚ Location</b> tool.</div>
+    <div class="canvas-toolbar">
+      <button class="tool-btn active" data-tool="select" onclick="setTool('select')" title="Select and drag locations; drag empty space to pan">Select</button>
+      <button class="tool-btn" data-tool="location" onclick="setTool('location')" title="Click on the map to add a location">✚ Location</button>
+      <button class="tool-btn" data-tool="path" onclick="setTool('path')" title="Click two locations to join them with a path">✚ Path</button>
+      <div class="divider"></div>
+      <button class="tool-btn" onclick="editorMap.zoomBy(1/1.25);renderEditor()" title="Zoom out">&minus;</button>
+      <button class="tool-btn" onclick="fitEditor()" title="Fit the mission in view">Fit</button>
+      <button class="tool-btn" onclick="editorMap.zoomBy(1.25);renderEditor()" title="Zoom in">+</button>
+      <div class="divider"></div>
+      <button class="tool-btn active" id="toggle-labels" onclick="toggleOption('labels')">Labels</button>
+      <button class="tool-btn active" id="toggle-tasks" onclick="toggleOption('tasks')">Tasks</button>
+    </div>
+    <div class="bg-inset" id="bg-inset" hidden onclick="openBackgroundModal()" title="Background of the mission: click to enlarge">
+      <img id="bg-img" alt="Background of the mission">
+      <div class="bg-missing" id="bg-missing" hidden></div>
+      <div class="bg-caption" id="bg-caption"></div>
+    </div>
+    <div class="canvas-hint" id="canvas-hint"></div>
+    <div class="legend" id="editor-legend"></div>
+  </div>
+</main>
+</div>
+
+<!-- ═══════════════════════════ PLAN VIEW ═══════════════════════════ -->
+<div class="view" id="view-plan">
+  <header>
+    <h1>Mission <span>Plan</span></h1>
+    <span class="file-label" id="plan-label"></span>
+    <label class="card-sub" for="opt-time" style="margin:0">Time limit (s)</label>
+    <input class="mini" id="opt-time" type="number" min="1" placeholder="mission" title="Empty: use the mission's solver time limit (Constraints)" style="width:64px">
+    <label class="card-sub" for="opt-res" style="margin:0" title="Integer time units per minute; 60 = seconds">Units / min</label>
+    <input class="mini" id="opt-res" type="number" min="1" value="60" style="width:56px">
+    <label class="card-sub" for="opt-shared" style="margin:0">Shared paths</label>
+    <select class="mini" id="opt-shared" style="width:120px">
+      <option value="">as in mission</option>
+      <option value="true">forbidden</option>
+      <option value="false">allowed</option>
+    </select>
+    <label class="checkbox-row" title="Write output_<name>/plan.txt next to the saved mission"><input type="checkbox" id="opt-save" checked> save plan</label>
+    <div class="divider"></div>
+    <button class="btn btn-secondary" id="plan-load" onclick="loadSavedPlan()" title="Show the plan saved next to the mission">📄 Saved plan</button>
+    <button class="btn btn-success" id="plan-run" onclick="runPlanner()" title="Validate and solve the mission being edited">▶ Run planner</button>
+  </header>
+  <div class="plan-body" id="plan-body"></div>
+</div>
+
+<!-- ═══════════════════════════ PARETO VIEW ═══════════════════════════ -->
+<div class="view" id="view-pareto">
+  <header>
+    <h1>Mission <span>Pareto front</span></h1>
+    <span class="file-label" id="pareto-label"></span>
+    <button class="btn btn-success" id="pareto-step" onclick="paretoStep()"></button>
+  </header>
+  <div class="plan-body" id="pareto-body">
+    <div class="pareto-split">
+      <div class="pareto-side">
+        <div class="card" id="pareto-config"></div>
+        <div class="card" id="pareto-status"></div>
+      </div>
+      <div class="pareto-main" id="pareto-main"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PARETO FRONT WITH RETRIES VIEW ═══════════════════════ -->
+<div class="view" id="view-retries">
+  <header>
+    <h1>Mission <span>Pareto front with retries</span></h1>
+    <span class="file-label" id="retries-label"></span>
+    <button class="btn btn-success" id="retries-step" onclick="retriesStep()"></button>
+  </header>
+  <div class="plan-body" id="retries-body">
+    <div class="pareto-split">
+      <div class="pareto-side">
+        <div class="card">
+          <div class="card-title">CP check of the retries</div>
+          <p class="note" style="margin-top:4px">Each Pareto solution gives the maximum retries of every task of the plan. The check adds all of them
+          (each retry right after its task, same agent, same time as the task) and recomputes the plan with CP, keeping the agents and the order of their tasks.
+          It then checks the mission constraints: task dependencies, start at the predecessor's end, item stock, no shared paths and <code>max_duration</code>.</p>
+          <p class="note" style="margin-top:6px;word-break:break-word">Only the solutions that still meet every constraint are shown here. The solver time limit per solution is
+          <code>RETRY_CHECK.TIME_LIMIT_SECONDS</code> of config.json. Results: <code style="word-break:break-all">output_&lt;name&gt;/plan_alternatives_retriesOK.json</code>.</p>
+        </div>
+        <div class="card" id="retries-status"></div>
+      </div>
+      <div class="pareto-main" id="retries-main"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ EXPLANATION VIEW ═══════════════════════════ -->
+<div class="view" id="view-explain">
+  <header>
+    <h1>Mission <span>Explanation</span></h1>
+    <span class="file-label" id="explain-label"></span>
+    <button class="btn btn-success" id="explain-step" onclick="explainStep()"></button>
+  </header>
+  <div class="plan-body" id="explain-body">
+    <div class="pareto-split">
+      <div class="pareto-side">
+        <div class="card" id="explain-solution"></div>
+        <div class="card" id="explain-prefs"></div>
+        <div class="card" id="explain-model"></div>
+      </div>
+      <div class="pareto-main" id="explain-main"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg" onmousedown="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-inner"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════════════
+const S = {
+  doc: null,          // the mission JSON object being edited (null when the text is not valid JSON)
+  rawText: '',        // text of a document that is not valid JSON
+  path: null,         // path relative to the data folder; null if not saved yet
+  dirty: false,
+  check: null,        // last MissionCheck from the server
+  missions: [],
+  vocab: { fatigue_variables: [], objective_variables: [], dependency_types: ['AND', 'XOR'], required_types: ['hard', 'soft'], deadline_formulations: ['hard', 'soft'] },
+  plan: null,         // { actions, time_resolution, metrics..., doc } of the shown plan
+  planFor: null,      // mission path whose saved plan.txt was already looked for
+  solving: null,      // { limit } while the planner runs (survives re-rendering the views)
+};
+const UI = { tool: 'select', labels: true, tasks: true, selLoc: null, hovTask: null, hovAgent: null, pathStart: null, pick: null, tab: 'mission' };
+
+const SECTION_TAB = { background: 'mission', metadata: 'mission', agent_types: 'mission', item_types: 'mission', task_types: 'mission', functions: 'mission', constraints: 'mission',
+  locations: 'locations', paths: 'paths', tasks: 'tasks', task_graph: 'deps', agents: 'agents' };
+const TYPE_COLORS = ['#16a34a', '#9333ea', '#ea580c', '#0891b2', '#db2777', '#ca8a04', '#4f46e5', '#65a30d'];
+const TASK_COLORS = ['#10b981', '#8b5cf6', '#f59e0b', '#06b6d4', '#ec4899', '#84cc16', '#f97316', '#6366f1', '#14b8a6', '#e11d48'];
+const AGENT_COLORS = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2', '#db2777', '#ca8a04', '#4f46e5', '#0d9488'];
+
+// ══════════════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════════════
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const arg = v => esc(JSON.stringify(v));               // a value usable inside onclick="f(${arg(x)})"
+const list = key => (Array.isArray(S.doc?.[key]) ? S.doc[key] : (S.doc ? (S.doc[key] = []) : []));
+const obj = (o, key) => (o[key] && typeof o[key] === 'object' && !Array.isArray(o[key]) ? o[key] : (o[key] = {}));
+const ids = key => list(key).map(e => e?.id).filter(Boolean);
+const locById = id => list('locations').find(l => l?.id === id);
+const taskTypeIds = () => ids('task_types');
+const agentTypes = () => list('agent_types').filter(t => typeof t === 'string');
+const itemTypes = () => list('item_types').filter(t => typeof t === 'string');
+const taskGraph = () => (S.doc ? obj(S.doc, 'task_graph') : {});
+function fmt(v, d = 2) {
+  if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '–';
+  const s = Number(v).toFixed(d);
+  return s.includes('.') ? s.replace(/\.?0+$/, '') : s;
+}
+
+function toast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = isError ? 'err' : ''; t.style.display = 'block';
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.style.display = 'none'; }, isError ? 6000 : 2500);
+}
+
+function uniqueId(base, taken) {
+  const set = new Set(taken);
+  if (!set.has(base)) return base;
+  for (let i = 2; ; i++) if (!set.has(`${base}${i}`)) return `${base}${i}`;
+}
+
+function options(values, selected, { empty = true } = {}) {
+  const known = values.includes(selected) || selected === undefined || selected === null || selected === '';
+  return [
+    empty ? '<option value="">—</option>' : '',
+    ...values.map(v => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v)}</option>`),
+    known ? '' : `<option value="${esc(selected)}" selected>${esc(selected)} (unknown)</option>`,
+  ].join('');
+}
+
+function agentEmoji(type) {
+  const l = String(type || '').toLowerCase();
+  if (l.includes('drone')) return '🚁';
+  if (l.includes('tractor') || l.includes('vehicle') || l.includes('truck')) return '🚜';
+  if (l.includes('human') || l.includes('worker') || l.includes('person')) return '🧑';
+  return '🤖';
+}
+const typeColor = t => TYPE_COLORS[Math.max(0, agentTypes().indexOf(t)) % TYPE_COLORS.length];
+const taskTypeColor = t => TASK_COLORS[Math.max(0, taskTypeIds().indexOf(t)) % TASK_COLORS.length];
+
+// ── Value access by JSON location: ['agents', 2, 'capacity', 'box'] ──
+function getAt(path) { return path.reduce((o, k) => (o == null ? undefined : o[k]), S.doc); }
+
+// Set the value at a JSON location from an input. Kinds:
+//   text   – string, kept even if empty (the check reports empty ids)
+//   optext – string, removed when empty (optional descriptions)
+//   num    – number, removed when empty (the check reports a missing required field)
+//   bool   – checkbox
+function setAt(path, raw, kind = 'text', { rerender = false } = {}) {
+  const parent = getAt(path.slice(0, -1));
+  const key = path[path.length - 1];
+  if (parent == null) return;
+  if (kind === 'bool') parent[key] = !!raw;
+  else if (kind === 'num') {
+    if (raw === '' || raw === null) delete parent[key];
+    else parent[key] = Number(raw);
+  } else if (kind === 'optext' && raw === '') delete parent[key];
+  else parent[key] = raw;
+  changed({ rerender });
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SERVER
+// ══════════════════════════════════════════════════════════════════════
+async function api(method, url, body) {
+  let res;
+  try {
+    res = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  } catch (err) {
+    throw new Error('The planner server is not reachable. Start it with "python -m arch_plan.api" and open http://127.0.0.1:8000/.');
+  }
+  const ct = res.headers.get('Content-Type') || '';
+  const data = ct.includes('application/json') ? await res.json() : null;
+  if (!res.ok) {
+    const err = new Error(detailMessage(data?.detail) || `${res.status} ${res.statusText}`);
+    err.status = res.status; err.detail = data?.detail;
+    throw err;
+  }
+  return data;
+}
+
+function detailMessage(detail) {
+  if (!detail) return '';
+  if (typeof detail === 'string') return detail;
+  if (detail.message) return detail.message;
+  if (Array.isArray(detail)) return detail.map(d => `${(d.loc || []).join('.')}: ${d.msg}`).join('; ');
+  return JSON.stringify(detail);
+}
+
+async function refreshMissionList(select = S.path, quiet = false) {
+  let missions;
+  try { missions = await api('GET', '/api/missions'); }
+  catch (err) { if (!quiet) toast(err.message, true); return; }
+  const sel = document.getElementById('mission-select');
+  // Background refresh: redraw only when the files changed, and not while the menu is in use.
+  if (quiet && (document.activeElement === sel || JSON.stringify(missions) === JSON.stringify(S.missions))) return;
+  S.missions = missions;
+  sel.innerHTML = '<option value="">— missions in data folder —</option>' + S.missions.map(m =>
+    `<option value="${esc(m.path)}" ${m.path === select ? 'selected' : ''}>${esc(m.path)}${m.readable_json ? '' : '  (not valid JSON)'}${m.has_plan ? '  ✓ plan' : ''}</option>`).join('');
+  renderParetoStep();
+}
+
+// Debounced server check of the document being edited.
+let checkTimer = null, checkSeq = 0;
+function scheduleCheck(delay = 350) {
+  clearTimeout(checkTimer);
+  checkTimer = setTimeout(runCheck, delay);
+}
+async function runCheck() {
+  const seq = ++checkSeq;
+  const payload = S.doc ? { data: S.doc } : { text: S.rawText };
+  try {
+    const out = await api('POST', '/api/missions/check', payload);
+    if (seq === checkSeq) { S.check = out.check; showCheck(); }
+  } catch (err) {
+    if (seq === checkSeq) { S.check = { valid: false, stage: 'json', issues: [{ severity: 'error', location: [], path: '', message: err.message }], counts: {} }; showCheck(); }
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// LOADING AND SAVING
+// ══════════════════════════════════════════════════════════════════════
+function confirmDiscard() { return !S.dirty || confirm('Discard the unsaved changes of the current mission?'); }
+
+// Show a MissionDocument returned by the server (data may be null when the text is not JSON).
+function applyDocument(doc, path) {
+  S.doc = doc.data;
+  S.rawText = doc.data ? '' : doc.text;
+  S.path = path;
+  S.dirty = false;
+  S.check = doc.check;
+  UI.selLoc = null; UI.pathStart = null;
+  setFileLabel();
+  renderAll();
+  fitEditor();
+  showCheck();
+  if (!S.doc) {
+    switchTab('json');
+    const st = document.getElementById('json-status');
+    st.textContent = `✕ ${doc.check.issues[0]?.message || 'Not valid JSON'}`; st.className = 'err';
+    toast('The file is not valid JSON: fix it in the JSON tab', true);
+  }
+  else if (UI.tab === 'json') fillJsonText();
+}
+
+async function openMission(path) {
+  if (!path || !confirmDiscard()) return;
+  try {
+    applyDocument(await api('GET', `/api/missions/file?path=${encodeURIComponent(path)}`), path);
+    history.replaceState(null, '', `?mission=${encodeURIComponent(path)}`);
+    try { localStorage.setItem('arch_plan.lastMission', path); } catch (e) { /* storage unavailable */ }
+    S.plan = null; S.planFor = null;
+    if (document.getElementById('view-plan').classList.contains('active')) await openPlanView(); else renderPlanView();
+  } catch (err) { toast(err.message, true); }
+}
+async function openSelected() {
+  const sel = document.getElementById('mission-select');
+  await openMission(sel.value);
+  sel.value = S.path || '';  // back to the open mission if the change was cancelled or failed
+}
+
+async function newMission() {
+  if (!confirmDiscard()) return;
+  const name = prompt('Name of the new mission (metadata.name):', 'new_mission');
+  if (name === null) return;
+  try {
+    applyDocument(await api('GET', `/api/missions/template?name=${encodeURIComponent(name.trim() || 'new_mission')}`), null);
+    S.dirty = true; setFileLabel();
+    history.replaceState(null, '', location.pathname);
+    S.plan = null; renderPlanView();
+    switchTab('mission');
+    setTool('location');
+  } catch (err) { toast(err.message, true); }
+}
+
+document.getElementById('import-input').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file || !confirmDiscard()) return;
+  try {
+    const out = await api('POST', '/api/missions/check', { text: await file.text() });
+    applyDocument(out, null);
+    S.dirty = true; setFileLabel();
+    toast(`Imported ${file.name}: use Save as… to store it in the data folder`);
+  } catch (err) { toast(err.message, true); }
+});
+
+function payload() { return S.doc ? { data: S.doc } : { text: S.rawText }; }
+
+async function saveMission() {
+  if (!S.path) return saveMissionAs();
+  await saveTo(S.path, true);
+}
+
+async function saveMissionAs() {
+  const name = S.doc?.metadata?.name || 'new_mission';
+  const guess = S.path || `missions/${name}/planning_problem.json`;
+  const path = prompt('Save as (path in the data folder, ending with .json):', guess);
+  if (!path) return;
+  await saveTo(path.trim(), false);
+}
+
+async function saveTo(path, overwrite) {
+  if (S.doc === null && UI.tab === 'json') S.rawText = document.getElementById('json-text').value;
+  try {
+    let out;
+    try { out = await api('PUT', '/api/missions/file', { ...payload(), path, overwrite }); }
+    catch (err) {
+      if (err.status !== 409 || !confirm(`${path} already exists. Replace it?`)) throw err;
+      out = await api('PUT', '/api/missions/file', { ...payload(), path, overwrite: true });
+    }
+    S.path = out.path; S.dirty = false; S.check = out.check;
+    setFileLabel(); showCheck();
+    history.replaceState(null, '', `?mission=${encodeURIComponent(S.path)}`);
+    const errors = out.check.issues.filter(i => i.severity === 'error').length;
+    toast(errors ? `Saved ${S.path} as a draft with ${errors} error(s): see the Check tab` : `Saved ${S.path}`, errors > 0);
+    refreshMissionList(S.path);
+  } catch (err) { if (err.message) toast(err.message, true); }
+}
+
+function exportJSON() {
+  const text = S.doc ? JSON.stringify(S.doc, null, 2) + '\n' : S.rawText;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = (S.path || 'planning_problem.json').split('/').pop();
+  a.click();
+}
+
+function setFileLabel() {
+  const label = S.path || (S.doc || S.rawText ? 'unsaved mission' : 'No mission loaded');
+  const name = S.doc?.metadata?.name ? ` · ${S.doc.metadata.name}` : '';
+  const html = `${esc(label)}${esc(name)}${S.dirty ? ' <span class="dirty">● unsaved</span>' : ''}`;
+  document.getElementById('file-label').innerHTML = html;
+  document.getElementById('plan-label').innerHTML = html;
+  document.getElementById('plan-load').disabled = !S.path;
+  document.getElementById('pareto-label').innerHTML = html;
+  document.getElementById('retries-label').innerHTML = html;
+  document.getElementById('explain-label').innerHTML = html;
+  renderParetoStep();
+  renderRetriesStep();
+  renderExplainStep();
+}
+
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+// Any edit: mark dirty, re-check, redraw.
+function changed({ rerender = true } = {}) {
+  S.dirty = true;
+  setFileLabel();
+  if (rerender) renderPanels();
+  renderEditor();
+  renderLegend();
+  renderBackground();
+  scheduleCheck();
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// RENAMING (keeps references consistent)
+// ══════════════════════════════════════════════════════════════════════
+function renameKey(o, oldKey, newKey) {
+  if (!o || !(oldKey in o)) return o;
+  const out = {};
+  for (const [k, v] of Object.entries(o)) out[k === oldKey ? newKey : k] = v;
+  return out;
+}
+const swap = (v, a, b) => (v === a ? b : v);
+
+function renameLocation(oldId, newId) {
+  for (const p of list('paths')) { p.start_location = swap(p.start_location, oldId, newId); p.end_location = swap(p.end_location, oldId, newId); }
+  for (const t of list('tasks')) { t.start_location = swap(t.start_location, oldId, newId); t.end_location = swap(t.end_location, oldId, newId); }
+  for (const a of list('agents')) a.initial_location = swap(a.initial_location, oldId, newId);
+  if (UI.selLoc === oldId) UI.selLoc = newId;
+}
+function renameTaskOrVirtual(oldId, newId) {
+  for (const t of list('tasks')) t.id = swap(t.id, oldId, newId);
+  S.doc.task_graph = renameKey(taskGraph(), oldId, newId);
+  for (const e of Object.values(taskGraph())) if (Array.isArray(e?.depends_on)) e.depends_on = e.depends_on.map(d => swap(d, oldId, newId));
+}
+function renameTaskType(oldId, newId) {
+  for (const t of list('tasks')) t.task_type = swap(t.task_type, oldId, newId);
+  for (const a of list('agents')) for (const c of a.tasks || []) c.id = swap(c.id, oldId, newId);
+}
+function renameAgentType(oldId, newId) {
+  S.doc.agent_types = list('agent_types').map(t => swap(t, oldId, newId));
+  for (const p of list('paths')) if (Array.isArray(p.agent_types)) p.agent_types = p.agent_types.map(t => swap(t, oldId, newId));
+  for (const a of list('agents')) a.type = swap(a.type, oldId, newId);
+}
+function renameItemType(oldId, newId) {
+  S.doc.item_types = list('item_types').map(t => swap(t, oldId, newId));
+  for (const t of list('tasks')) { t.consumes = renameKey(t.consumes, oldId, newId); t.produces = renameKey(t.produces, oldId, newId); }
+  for (const a of list('agents')) a.capacity = renameKey(a.capacity, oldId, newId);
+  for (const l of list('locations')) l.initial_stock = renameKey(l.initial_stock, oldId, newId);
+}
+
+// Rename the entry `index` of `section`; returns false if refused.
+function renameEntry(section, index, newId) {
+  newId = String(newId).trim();
+  const entry = list(section)[index];
+  const oldId = entry.id;
+  if (newId === oldId) return true;
+  if (!newId) { toast('Ids must not be empty', true); renderPanels(); return false; }
+  const taken = section === 'tasks' ? [...ids('tasks'), ...Object.keys(taskGraph())] : ids(section);
+  if (taken.includes(newId)) { toast(`'${newId}' is already used`, true); renderPanels(); return false; }
+  entry.id = newId;
+  if (oldId) {
+    if (section === 'locations') renameLocation(oldId, newId);
+    if (section === 'tasks') { entry.id = oldId; renameTaskOrVirtual(oldId, newId); }
+    if (section === 'task_types') renameTaskType(oldId, newId);
+  }
+  changed();
+  return true;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// ISSUES PER ENTRY (from the server check)
+// ══════════════════════════════════════════════════════════════════════
+// Which entry an issue is about: its JSON location, or for whole-mission messages
+// ("Path 'p1' references unknown location 'x'") the first quoted id.
+function issueTarget(issue) {
+  const loc = issue.location || [];
+  if (loc.length) {
+    const section = String(loc[0]);
+    if (section === 'task_graph') return { section, key: loc.length > 1 ? String(loc[1]) : null };
+    return { section, index: typeof loc[1] === 'number' ? loc[1] : null };
+  }
+  if (/deadline_formulation|lateness/.test(issue.message || '')) return { section: 'constraints' };
+  const m = /'([^']+)'/.exec(issue.message || '');
+  if (!m || !S.doc) return { section: null };
+  const id = m[1];
+  const word = (issue.message.match(/^(\w+)/) || [])[1]?.toLowerCase() || '';
+  const order = { path: 'paths', task: 'tasks', agent: 'agents', location: 'locations', virtual: 'task_graph', xor: 'task_graph', task_graph: 'task_graph' };
+  const preferred = order[word];
+  const sections = [preferred, 'tasks', 'agents', 'locations', 'paths', 'task_types', 'task_graph'].filter(Boolean);
+  for (const section of sections) {
+    if (section === 'task_graph') { if (id in taskGraph()) return { section, key: id }; continue; }
+    const index = list(section).findIndex(e => e?.id === id);
+    if (index >= 0) return { section, index };
+  }
+  return { section: preferred || null };
+}
+
+// { 'tasks:3': [issues], 'task_graph:row1_done': [...], 'tasks': [...] }
+function issueIndex() {
+  const out = {};
+  for (const issue of S.check?.issues || []) {
+    const t = issueTarget(issue);
+    if (!t.section) continue;
+    const key = t.index !== undefined && t.index !== null ? `${t.section}:${t.index}` : t.key ? `${t.section}:${t.key}` : t.section;
+    (out[key] = out[key] || []).push(issue);
+  }
+  return out;
+}
+
+function issuesHtml(issues) {
+  if (!issues?.length) return '';
+  return `<div class="card-errors">${issues.map(i => `<div class="${i.severity === 'warning' ? 'w' : ''}">${i.severity === 'warning' ? '!' : '✕'} ${i.location?.length > 2 ? `<b>${esc(i.location.slice(2).join('.'))}</b>: ` : ''}${esc(i.message)}</div>`).join('')}</div>`;
+}
+
+function markClass(issues) {
+  if (!issues?.length) return '';
+  return issues.some(i => i.severity === 'error') ? 'has-error' : 'has-warning';
+}
+
+// Badges on the tabs and the Check tab.
+function showCheck() {
+  const issues = S.check?.issues || [];
+  const errors = issues.filter(i => i.severity === 'error').length;
+  const warnings = issues.length - errors;
+  const badge = document.getElementById('check-badge');
+  badge.className = errors ? 'badge' : warnings ? 'badge warn' : S.check?.valid ? 'badge ok' : '';
+  badge.textContent = errors || warnings || (S.check?.valid ? '✓' : '');
+  const perTab = {};
+  for (const issue of issues) {
+    const tab = SECTION_TAB[issueTarget(issue).section];
+    if (tab && issue.severity === 'error') perTab[tab] = (perTab[tab] || 0) + 1;
+  }
+  document.querySelectorAll('[data-badge]').forEach(el => {
+    const n = perTab[el.dataset.badge];
+    el.className = n ? 'badge' : ''; el.textContent = n || '';
+  });
+  renderCheckPanel();
+  renderPanels();
+  renderEditor();
+  const modalIssues = document.getElementById('modal-issues');
+  if (modalIssues && UI.modalEntry) modalIssues.innerHTML = issuesHtml(issueIndex()[UI.modalEntry()]) || '<div class="card-errors" style="color:#6ee7b7">✓ no problem</div>';
+}
+
+function renderCheckPanel() {
+  const c = S.check;
+  const el = document.getElementById('panel-check');
+  if (!c) { el.innerHTML = '<p class="note">No mission checked yet.</p>'; return; }
+  const stage = { json: 'The text is not valid JSON.', fields: 'Some fields are missing, have wrong values, or refer to unknown ids.', mission: 'The fields are valid, but the mission is inconsistent.', ok: 'The mission is valid and can be planned.' }[c.stage];
+  const counts = Object.entries(c.counts || {}).map(([k, v]) => `<span class="tag">${esc(k)} ${v}</span>`).join('');
+  const items = (c.issues || []).map((i, n) => `
+    <div class="issue ${i.severity}" onclick="gotoIssue(${n})" title="Show in the editor">
+      ${i.path ? `<span class="where">${esc(i.path)}</span>` : ''}${i.severity === 'warning' ? '!' : '✕'} ${esc(i.message)}
+    </div>`).join('');
+  el.innerHTML = `
+    <div class="card"><div class="card-title">${c.valid ? '✓ ' : ''}${esc(stage)}</div><div style="margin-top:6px">${counts}</div></div>
+    ${items || '<div class="issue ok">✓ No problems found</div>'}
+    <p class="note">These are the checks done by <code>load_mission</code>. All field errors are listed together; references between entries (unknown ids, cycles, …) are checked once the fields are valid, and stop at the first problem found, so fixing one may show the next. Missions with errors can still be saved as drafts.</p>`;
+}
+
+function gotoIssue(n) {
+  const issue = S.check?.issues?.[n];
+  if (!issue) return;
+  const t = issueTarget(issue);
+  const tab = SECTION_TAB[t.section];
+  if (!tab) return;
+  switchTab(tab);
+  const sel = t.index !== undefined && t.index !== null ? `[data-entry="${t.section}:${t.index}"]` : t.key ? `[data-entry="${CSS.escape(`${t.section}:${t.key}`)}"]` : `[data-section="${t.section}"]`;
+  const el = document.querySelector(`#panel-${tab} ${sel}`);
+  if (el) {
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+  if (t.section === 'locations' && t.index !== null) { UI.selLoc = list('locations')[t.index]?.id; renderEditor(); }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// TABS AND PANELS
+// ══════════════════════════════════════════════════════════════════════
+function switchTab(name) {
+  if (UI.tab === 'json' && name !== 'json' && jsonTextChanged()) {
+    if (!confirm('The JSON text was edited but not applied. Leave without applying?')) return;
+  }
+  UI.tab = name;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('aside .panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  if (name === 'json') fillJsonText();
+  else renderPanels();
+}
+
+function renderPanels() {
+  if (UI.tab === 'json' || UI.tab === 'check') return;
+  const el = document.getElementById(`panel-${UI.tab}`);
+  if (!S.doc) {
+    el.innerHTML = S.rawText
+      ? '<div class="issue error">The mission text is not valid JSON, so it cannot be edited with the forms. Fix it in the <b>JSON</b> tab.</div>'
+      : '<p class="note">Open a mission from the data folder, import a JSON file, or press <b>✚ New</b> to start from scratch.</p>';
+    return;
+  }
+  const scroll = el.scrollTop;
+  const focus = focusedField(el);
+  const issues = issueIndex();
+  el.innerHTML = { mission: missionPanel, locations: locationsPanel, paths: pathsPanel, tasks: tasksPanel, deps: depsPanel, agents: agentsPanel }[UI.tab](issues);
+  el.scrollTop = scroll;
+  restoreFocus(el, focus);
+}
+
+// Re-rendering a panel replaces its inputs: keep the focus on the field the user moved to.
+function focusedField(el) {
+  const active = document.activeElement;
+  if (!active || !el.contains(active)) return null;
+  const fields = [...el.querySelectorAll('input, select, textarea')];
+  return { index: fields.indexOf(active), tag: active.tagName, start: active.selectionStart, end: active.selectionEnd };
+}
+function restoreFocus(el, focus) {
+  if (!focus || focus.index < 0) return;
+  const field = el.querySelectorAll('input, select, textarea')[focus.index];
+  if (!field || field.tagName !== focus.tag) return;
+  field.focus();
+  try { if (focus.start !== null) field.setSelectionRange(focus.start, focus.end); } catch (err) { /* number inputs have no selection */ }
+}
+
+function renderAll() {
+  renderPanels();
+  renderCheckPanel();
+  renderEditor();
+  renderLegend();
+  renderBackground();
+}
+
+// ── Background image: shown in a square in the top-left corner of the map, only if the mission has one ──
+function backgroundUrl(bg) {
+  const params = new URLSearchParams({ image: bg.path });
+  if (S.path) params.set('mission_path', S.path);
+  return `/api/missions/background?${params}`;
+}
+
+function renderBackground() {
+  const box = document.getElementById('bg-inset');
+  const bg = S.doc?.background;
+  if (!bg || typeof bg !== 'object' || !bg.path) { box.hidden = true; return; }
+  box.hidden = false;
+  const img = document.getElementById('bg-img'), missing = document.getElementById('bg-missing');
+  const url = backgroundUrl(bg);
+  document.getElementById('bg-caption').textContent = bg.description || bg.path;
+  if (img.dataset.url === url) return;
+  img.dataset.url = url;
+  img.hidden = false; missing.hidden = true;
+  img.onerror = () => {
+    img.hidden = true; missing.hidden = false;
+    missing.textContent = `Background image not found: ${bg.path}` + (S.path ? '' : ' (paths of unsaved missions are relative to the data folder)');
+  };
+  img.src = url;
+}
+
+function openBackgroundModal() {
+  const bg = S.doc?.background;
+  if (!bg?.path || document.getElementById('bg-img').hidden) return;
+  openModal(`<h2>${esc(bg.description || 'Background')}</h2>
+    <img src="${esc(backgroundUrl(bg))}" alt="" style="width:100%;border-radius:8px">
+    <p class="note">${esc(bg.path)} (relative to the mission file). Shown by the editor only; the planner does not use it.</p>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Close</button></div>`);
+  document.getElementById('modal-inner').style.width = '900px';
+}
+
+// Small form builders. `path` is a JSON location in the mission.
+function input(label, path, kind = 'text', extra = '') {
+  const v = getAt(path);
+  const type = kind === 'num' ? 'number' : 'text';
+  const step = kind === 'num' ? 'step="any"' : '';
+  return `<div class="fg"><label>${label}</label><input type="${type}" ${step} value="${esc(v ?? '')}" ${extra}
+    onchange="setAt(${arg(path)}, this.value, '${kind}')"></div>`;
+}
+function select(label, path, values, { empty = true, rerender = false } = {}) {
+  return `<div class="fg"><label>${label}</label><select onchange="setAt(${arg(path)}, this.value, 'text', {rerender:${rerender}})">${options(values, getAt(path), { empty })}</select></div>`;
+}
+function checkbox(label, path) {
+  return `<label class="checkbox-row"><input type="checkbox" ${getAt(path) ? 'checked' : ''} onchange="setAt(${arg(path)}, this.checked, 'bool')"> ${label}</label>`;
+}
+function locSelect(label, path, pickId) {
+  return `<div class="fg"><label>${label}</label><select id="${pickId || ''}" onchange="setAt(${arg(path)}, this.value, 'text', {rerender:true})">${options(ids('locations'), getAt(path))}</select></div>
+    ${pickId ? `<button class="pick-btn" title="Pick on the map" onclick="startPick(${arg(pickId)})">◎</button>` : ''}`;
+}
+
+// ── Mission tab: metadata, types, functions, constraints ──
+function missionPanel(issues) {
+  const sectionIssues = key => Object.entries(issues).filter(([k]) => k === key || k.startsWith(key + ':')).flatMap(([, v]) => v);
+  const chipList = (key, color, renameFn) => list(key).map((t, i) => `
+    <span class="tag ${color}" title="Click to rename" style="cursor:pointer" onclick="renameChip(${arg(key)}, ${i}, ${renameFn})">${esc(t)}<span class="x" onclick="event.stopPropagation();deleteChip(${arg(key)}, ${i})">✕</span></span>`).join('');
+  const taskTypes = list('task_types').map((t, i) => `
+    <div class="sub-item ${markClass(issues[`task_types:${i}`])}" data-entry="task_types:${i}">
+      <input class="mini" style="flex:1" value="${esc(t.id ?? '')}" placeholder="id" onchange="renameEntry('task_types', ${i}, this.value)">
+      <input class="mini" style="flex:2" value="${esc(t.description ?? '')}" placeholder="description" onchange="setAt(['task_types', ${i}, 'description'], this.value, 'optext')">
+      <span class="tag">${list('tasks').filter(x => x.task_type === t.id).length} tasks</span>
+      <button class="btn btn-danger btn-sm" onclick="deleteTaskType(${i})">✕</button>
+    </div>${issuesHtml(issues[`task_types:${i}`])}`).join('');
+  const deadlines = S.vocab.deadline_formulations;
+  return `
+    <div class="card ${markClass(sectionIssues('metadata'))}" data-section="metadata">
+      <h3>Metadata</h3>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        <div class="row">${input('Name', ['metadata', 'name'])}${input('Steps per km', ['metadata', 'steps_per_km'], 'num')}</div>
+        <div class="fg"><label>Description</label><textarea onchange="setAt(['metadata','description'], this.value, 'optext')">${esc(S.doc.metadata?.description ?? '')}</textarea></div>
+      </div>${issuesHtml(sectionIssues('metadata'))}
+    </div>
+
+    <div class="card ${markClass(sectionIssues('agent_types'))}" data-section="agent_types">
+      <h3>Agent types</h3>
+      <p class="note">Kinds of agent (e.g. human, drone, tractor). Paths say which types may use them.</p>
+      <div class="chips" style="margin-top:6px">${chipList('agent_types', 'tag-blue', 'renameAgentType')}
+        <input class="mini" style="width:120px" placeholder="+ add type, Enter" onkeydown="if(event.key==='Enter')addChip('agent_types', this)"></div>
+      ${issuesHtml(sectionIssues('agent_types'))}
+    </div>
+
+    <div class="card ${markClass(sectionIssues('item_types'))}" data-section="item_types">
+      <h3>Item types</h3>
+      <p class="note">Items moved by tasks (e.g. box): consumed at a task's start, produced at its end.</p>
+      <div class="chips" style="margin-top:6px">${chipList('item_types', 'tag-violet', 'renameItemType')}
+        <input class="mini" style="width:120px" placeholder="+ add item, Enter" onkeydown="if(event.key==='Enter')addChip('item_types', this)"></div>
+      ${issuesHtml(sectionIssues('item_types'))}
+    </div>
+
+    <div class="card ${markClass(sectionIssues('task_types'))}" data-section="task_types">
+      <h3>Task types</h3>
+      <p class="note">Kinds of task; each agent lists the task types it can do, with its durations.</p>
+      <div class="sub-list" style="margin-top:6px">${taskTypes || '<p class="note">None yet.</p>'}</div>
+      <div class="row" style="margin-top:6px">
+        <input class="mini" id="new-task-type" placeholder="new task type id" onkeydown="if(event.key==='Enter')addTaskType()">
+        <button class="btn btn-secondary btn-sm" onclick="addTaskType()">+ Add</button>
+      </div>
+      ${issuesHtml(issues['task_types'])}
+    </div>
+
+    <div class="card ${markClass(sectionIssues('functions'))}" data-section="functions">
+      <h3>Functions</h3>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        ${input('Fatigue per agent', ['functions', 'fatigue_function_per_agent'])}
+        <p class="note">Variables: ${S.vocab.fatigue_variables.map(v => `<code>${esc(v)}</code>`).join(' ')}</p>
+        ${input('Objective (minimised)', ['functions', 'objective_deterministic_planning'])}
+        <p class="note">Variables: ${S.vocab.objective_variables.map(v => `<code>${esc(v)}</code>`).join(' ')}. Numbers, <code>+ - * /</code> and parentheses.</p>
+      </div>${issuesHtml(sectionIssues('functions'))}
+    </div>
+
+    <div class="card ${markClass(sectionIssues('background'))}" data-section="background">
+      <h3>Background</h3>
+      <p class="note">Optional image of the area (e.g. a photo of the vineyard), shown in the top-left corner of the map. Path relative to the mission file; the planner does not use it.</p>
+      ${S.doc.background && typeof S.doc.background === 'object'
+        ? `<div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+            ${input('Image path', ['background', 'path'], 'text', 'placeholder="../background/photo.jpg"')}
+            <div class="row">${input('Description', ['background', 'description'], 'optext')}
+              <button class="btn btn-danger btn-sm" onclick="delete S.doc.background;changed()">Remove</button></div>
+          </div>`
+        : `<div class="row" style="margin-top:6px"><input class="mini" id="new-bg-path" placeholder="../background/photo.jpg" onkeydown="if(event.key==='Enter')addBackground()">
+            <button class="btn btn-secondary btn-sm" onclick="addBackground()">+ Add</button></div>`}
+      ${issuesHtml(sectionIssues('background'))}
+    </div>
+
+    <div class="card ${markClass(sectionIssues('constraints'))}" data-section="constraints">
+      <h3>Constraints</h3>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+        <div class="row">${input('Max duration (min)', ['constraints', 'max_duration'], 'num')}${select('Deadline', ['constraints', 'deadline_formulation'], deadlines, { empty: false })}</div>
+        <p class="note"><b>hard</b>: the mission must end by max duration. <b>soft</b>: it may end later; add <code>lateness</code> to the objective to penalise it.</p>
+        <div class="row">${input('Mission P(success)', ['constraints', 'mission_probability_of_success'], 'num', 'min="0" max="1"')}${input('Min assignment P', ['constraints', 'min_assignment_probability'], 'num', 'min="0" max="1"')}</div>
+        ${checkbox('No shared paths: two agents never use the same path at the same time', ['constraints', 'no_shared_paths'])}
+        <div class="row">${input('Solver time limit (min)', ['constraints', 'solver_time_limit_minutes'], 'num', 'min="0"')}</div>
+      </div>${issuesHtml(sectionIssues('constraints'))}
+    </div>`;
+}
+
+function addChip(key, el) {
+  const v = el.value.trim();
+  if (!v) return;
+  if (list(key).includes(v)) { toast(`'${v}' already exists`, true); return; }
+  list(key).push(v);
+  el.value = '';
+  changed();
+  setTimeout(() => document.querySelector(`#panel-mission [data-section="${key}"] input`)?.focus(), 0);
+}
+function renameChip(key, index, renameFn) {
+  const old = list(key)[index];
+  const v = prompt(`Rename '${old}' (references are updated):`, old);
+  if (!v || v.trim() === old) return;
+  if (list(key).includes(v.trim())) { toast(`'${v.trim()}' already exists`, true); return; }
+  renameFn(old, v.trim());
+  changed();
+}
+function deleteChip(key, index) {
+  const v = list(key)[index];
+  list(key).splice(index, 1);
+  if (key === 'agent_types') for (const p of list('paths')) if (Array.isArray(p.agent_types)) p.agent_types = p.agent_types.filter(t => t !== v);
+  if (key === 'item_types') {
+    for (const t of list('tasks')) { if (t.consumes) delete t.consumes[v]; if (t.produces) delete t.produces[v]; }
+    for (const a of list('agents')) if (a.capacity) delete a.capacity[v];
+    for (const l of list('locations')) if (l.initial_stock) delete l.initial_stock[v];
+  }
+  changed();
+}
+function addBackground() {
+  const path = document.getElementById('new-bg-path').value.trim();
+  if (!path) return;
+  S.doc.background = { path };
+  changed();
+}
+
+function addTaskType() {
+  const el = document.getElementById('new-task-type');
+  const id = el.value.trim();
+  if (!id) return;
+  if (ids('task_types').includes(id)) { toast(`Task type '${id}' already exists`, true); return; }
+  list('task_types').push({ id, description: '' });
+  changed();
+  setTimeout(() => document.getElementById('new-task-type')?.focus(), 0);
+}
+function deleteTaskType(i) {
+  const id = list('task_types')[i]?.id;
+  const used = list('tasks').filter(t => t.task_type === id).length;
+  if (used && !confirm(`${used} task(s) use '${id}'. Delete the type anyway? (Agents' capabilities for it are removed.)`)) return;
+  list('task_types').splice(i, 1);
+  for (const a of list('agents')) if (Array.isArray(a.tasks)) a.tasks = a.tasks.filter(c => c.id !== id);
+  changed();
+}
+
+// ── Locations tab ──
+function locationsPanel(issues) {
+  const rows = list('locations').map((l, i) => {
+    const c = l.coordinates || {};
+    const cls = [markClass(issues[`locations:${i}`]), UI.selLoc && UI.selLoc === l.id ? 'sel' : ''].join(' ');
+    const msg = (issues[`locations:${i}`] || []).map(x => x.message).join('\n');
+    return `<tr class="${cls}" data-entry="locations:${i}" title="${esc(msg)}" onmouseenter="UI.selLoc=${arg(l.id)};renderEditor()">
+      <td><input class="mini" value="${esc(l.id ?? '')}" onchange="renameEntry('locations', ${i}, this.value)"></td>
+      <td><input class="mini" value="${esc(l.type ?? '')}" onchange="setAt(['locations', ${i}, 'type'], this.value, 'optext')"></td>
+      ${['x', 'y', 'z'].map(k => `<td><input class="mini" type="number" step="any" style="width:62px" value="${esc(c[k] ?? '')}" onchange="setCoord(${i}, '${k}', this.value)"></td>`).join('')}
+      <td><button class="btn btn-secondary btn-sm" title="Items already at this location when the mission starts" onclick="openStockModal(${i})">${esc(itemsText(l.initial_stock) || '—')}</button></td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteLocation(${i})">✕</button></td></tr>`;
+  }).join('');
+  return `
+    <div class="add-form">
+      <h3>Add location</h3>
+      <p class="note">Or use the <b>✚ Location</b> tool and click on the map. Coordinates are meters (x east, y north, z height).</p>
+      <div class="row">
+        <div class="fg"><label>Id</label><input id="new-loc-id" placeholder="row01_start"></div>
+        <div class="fg"><label>Type</label><input id="new-loc-type" placeholder="row_end" list="loc-types"></div>
+      </div>
+      <datalist id="loc-types">${[...new Set(list('locations').map(l => l.type).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+      <div class="row">
+        <div class="fg"><label>x</label><input id="new-loc-x" type="number" step="any" value="0"></div>
+        <div class="fg"><label>y</label><input id="new-loc-y" type="number" step="any" value="0"></div>
+        <div class="fg"><label>z</label><input id="new-loc-z" type="number" step="any" value="0"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" onclick="addLocationFromForm()">Add</button></div>
+    </div>
+    <div class="sec-hdr"><span class="sec-title">${list('locations').length} locations</span></div>
+    ${issuesHtml(issues['locations'])}
+    <table class="grid" data-section="locations"><tr><th>Id</th><th>Type</th><th>x</th><th>y</th><th>z</th><th>Initial stock</th><th></th></tr>${rows}</table>`;
+}
+
+// Items already at a location when the mission starts.
+function openStockModal(i) {
+  const l = list('locations')[i];
+  if (!l) return;
+  reopenModal = () => openStockModal(list('locations').indexOf(l));
+  UI.modalEntry = () => `locations:${list('locations').indexOf(l)}`;
+  openModal(`
+    <h2>Initial stock of ${esc(l.id)}</h2>
+    <p class="note">Items already at this location when the mission starts. Tasks can consume them like produced items.</p>
+    ${itemsEditor(['locations', i, 'initial_stock'], 'Items')}
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Done</button></div>`);
+}
+
+function setCoord(i, key, value) {
+  const l = list('locations')[i];
+  const c = obj(l, 'coordinates');
+  if (value === '') delete c[key]; else c[key] = Number(value);
+  changed({ rerender: false });
+}
+
+function addLocation(id, type, x, y, z = 0) {
+  const loc = { id, type: type || '', coordinates: { x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100, z: Math.round(z * 100) / 100 } };
+  if (!loc.type) delete loc.type;
+  list('locations').push(loc);
+  return loc;
+}
+
+function addLocationFromForm() {
+  const id = document.getElementById('new-loc-id').value.trim();
+  if (!id) { toast('Give the location an id', true); return; }
+  if (locById(id)) { toast(`Location '${id}' already exists`, true); return; }
+  addLocation(id, document.getElementById('new-loc-type').value.trim(),
+    Number(document.getElementById('new-loc-x').value) || 0, Number(document.getElementById('new-loc-y').value) || 0, Number(document.getElementById('new-loc-z').value) || 0);
+  UI.selLoc = id;
+  changed();
+  if (list('locations').length <= 2) fitEditor();
+}
+
+function deleteLocation(i) {
+  const id = list('locations')[i]?.id;
+  const paths = list('paths').filter(p => p.start_location === id || p.end_location === id);
+  if (paths.length && !confirm(`Delete location '${id}' and its ${paths.length} path(s)?`)) return;
+  list('locations').splice(i, 1);
+  S.doc.paths = list('paths').filter(p => !paths.includes(p));
+  if (UI.selLoc === id) UI.selLoc = null;
+  changed();
+}
+
+// ── Paths tab ──
+function pathsPanel(issues) {
+  const types = agentTypes();
+  const cards = list('paths').map((p, i) => {
+    const iss = issues[`paths:${i}`];
+    const typeChecks = types.map(t => `<label class="checkbox-row" style="display:inline-flex;margin-right:8px"><input type="checkbox" ${(p.agent_types || []).includes(t) ? 'checked' : ''} onchange="togglePathType(${i}, ${arg(t)}, this.checked)"><span class="dot" style="background:${typeColor(t)}"></span>${esc(t)}</label>`).join('');
+    return `<div class="card ${markClass(iss)}" data-entry="paths:${i}">
+      <div class="card-header">
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+          <input class="mini" value="${esc(p.id ?? '')}" onchange="renameEntry('paths', ${i}, this.value)">
+          <div class="row">
+            <select class="mini" onchange="setAt(['paths', ${i}, 'start_location'], this.value, 'text')">${options(ids('locations'), p.start_location)}</select>
+            <span title="${p.bidirectional === false ? 'one way' : 'both directions'}">${p.bidirectional === false ? '→' : '⇄'}</span>
+            <select class="mini" onchange="setAt(['paths', ${i}, 'end_location'], this.value, 'text')">${options(ids('locations'), p.end_location)}</select>
+          </div>
+          <div>${typeChecks || '<span class="note">Declare agent types in the Mission tab first.</span>'}</div>
+          <label class="checkbox-row"><input type="checkbox" ${p.bidirectional === false ? '' : 'checked'} onchange="setAt(['paths', ${i}, 'bidirectional'], this.checked, 'bool', {rerender:true})"> bidirectional</label>
+        </div>
+        <div class="card-actions"><button class="btn btn-danger btn-sm" onclick="list('paths').splice(${i},1);changed()">✕</button></div>
+      </div>${issuesHtml(iss)}
+    </div>`;
+  }).join('');
+  return `
+    <div class="add-form">
+      <h3>Add path</h3>
+      <p class="note">Or use the <b>✚ Path</b> tool and click two locations on the map (new paths can be used by every agent type).</p>
+      <div class="row">
+        <div class="fg"><label>From</label><select id="new-path-start">${options(ids('locations'), '')}</select></div>
+        <button class="pick-btn" title="Pick on the map" onclick="startPick('new-path-start')">◎</button>
+        <div class="fg"><label>To</label><select id="new-path-end">${options(ids('locations'), '')}</select></div>
+        <button class="pick-btn" title="Pick on the map" onclick="startPick('new-path-end')">◎</button>
+      </div>
+      <div>${agentTypes().map(t => `<label class="checkbox-row" style="display:inline-flex;margin-right:8px"><input type="checkbox" class="new-path-type" value="${esc(t)}" checked>${esc(t)}</label>`).join('')}</div>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" onclick="addPathFromForm()">Add</button></div>
+    </div>
+    <div class="sec-hdr"><span class="sec-title">${list('paths').length} paths</span></div>
+    ${issuesHtml(issues['paths'])}
+    <div data-section="paths" style="display:flex;flex-direction:column;gap:6px">${cards || '<p class="note">No paths yet.</p>'}</div>`;
+}
+
+function togglePathType(i, t, on) {
+  const p = list('paths')[i];
+  const cur = Array.isArray(p.agent_types) ? p.agent_types : [];
+  p.agent_types = on ? [...new Set([...cur, t])] : cur.filter(x => x !== t);
+  changed({ rerender: false });
+}
+
+function addPath(a, b, types) {
+  if (!a || !b || a === b) { toast('Choose two different locations', true); return null; }
+  const dup = list('paths').find(p => (p.start_location === a && p.end_location === b) || (p.start_location === b && p.end_location === a));
+  if (dup) { toast(`'${a}' and '${b}' are already joined by path '${dup.id}'`, true); return null; }
+  const path = { id: uniqueId(`${a}__${b}`, ids('paths')), start_location: a, end_location: b, agent_types: types };
+  list('paths').push(path);
+  return path;
+}
+
+function addPathFromForm() {
+  const types = [...document.querySelectorAll('.new-path-type:checked')].map(e => e.value);
+  if (addPath(document.getElementById('new-path-start').value, document.getElementById('new-path-end').value, types)) changed();
+}
+
+// ── Tasks tab ──
+function taskRunsLabel(t) { return (t.max_repetitions || 1) > 1 ? `up to ${t.max_repetitions} runs` : ''; }
+function itemsText(o) { return Object.entries(o || {}).map(([k, v]) => `${v} ${k}`).join(', '); }
+
+function tasksPanel(issues) {
+  const cards = list('tasks').map((t, i) => {
+    const iss = issues[`tasks:${i}`];
+    const deps = taskGraph()[t.id];
+    const capable = list('agents').filter(a => (a.tasks || []).some(c => c.id === t.task_type)).map(a => a.id);
+    return `<div class="card ${markClass(iss)}" data-entry="tasks:${i}" style="border-left:4px solid ${taskTypeColor(t.task_type)}"
+        onmouseenter="UI.hovTask=${i};renderEditor()" onmouseleave="UI.hovTask=null;renderEditor()">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${esc(t.id || '(no id)')}</div>
+          <div class="card-sub">${esc(t.task_type || '?')} · ${esc(t.start_location || '?')} ${t.start_end_location_interchangeable ? '⇄' : '→'} ${esc(t.end_location || '?')}</div>
+          ${t.description ? `<div class="card-sub">${esc(t.description)}</div>` : ''}
+          <div style="margin-top:4px">
+            <span class="tag ${t.required === 'soft' ? 'tag-amber' : 'tag-blue'}">${t.required === 'soft' ? 'soft' : 'hard'}</span>
+            ${taskRunsLabel(t) ? `<span class="tag">${taskRunsLabel(t)}</span>` : ''}
+            ${t.starts_at_predecessor_end ? '<span class="tag">starts at predecessor end</span>' : ''}
+            ${itemsText(t.consumes) ? `<span class="tag tag-violet">− ${esc(itemsText(t.consumes))}</span>` : ''}
+            ${itemsText(t.produces) ? `<span class="tag tag-violet">+ ${esc(itemsText(t.produces))}</span>` : ''}
+            ${deps?.depends_on?.length ? `<span class="tag">after ${esc(deps.dependency_type || 'AND')}(${esc(deps.depends_on.join(', '))})</span>` : ''}
+          </div>
+          <div style="margin-top:2px">${capable.length ? capable.map(a => `<span class="tag tag-green">${esc(a)}</span>`).join('') : '<span class="tag tag-red">no agent</span>'}</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="openTaskModal(${i})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteTask(${i})">✕</button>
+        </div>
+      </div>${issuesHtml(iss)}
+    </div>`;
+  }).join('');
+  return `
+    <div class="add-form">
+      <h3>Add task</h3>
+      <div class="row">
+        <div class="fg"><label>Id</label><input id="new-task-id" placeholder="harvest_row01"></div>
+        <div class="fg"><label>Task type</label><select id="new-task-type-sel">${options(taskTypeIds(), taskTypeIds()[0], { empty: false })}</select></div>
+      </div>
+      <div class="row">
+        <div class="fg"><label>Start location</label><select id="new-task-start">${options(ids('locations'), '')}</select></div>
+        <button class="pick-btn" title="Pick on the map" onclick="startPick('new-task-start')">◎</button>
+        <div class="fg"><label>End location</label><select id="new-task-end">${options(ids('locations'), '')}</select></div>
+        <button class="pick-btn" title="Pick on the map" onclick="startPick('new-task-end')">◎</button>
+      </div>
+      <div class="row">
+        <div class="fg"><label>Required</label><select id="new-task-req">${options(S.vocab.required_types, 'hard', { empty: false })}</select></div>
+        <div class="fg"><label>Max repetitions</label><input id="new-task-reps" type="number" min="1" step="1" value="1"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" onclick="addTaskFromForm()">Add</button></div>
+    </div>
+    <div class="sec-hdr"><span class="sec-title">${list('tasks').length} tasks</span></div>
+    ${issuesHtml(issues['tasks'])}
+    <div data-section="tasks" style="display:flex;flex-direction:column;gap:6px">${cards || '<p class="note">No tasks yet.</p>'}</div>`;
+}
+
+function addTaskFromForm() {
+  const id = document.getElementById('new-task-id').value.trim();
+  if (!id) { toast('Give the task an id', true); return; }
+  if (ids('tasks').includes(id) || id in taskGraph()) { toast(`'${id}' is already used`, true); return; }
+  const task = {
+    id,
+    task_type: document.getElementById('new-task-type-sel').value,
+    start_location: document.getElementById('new-task-start').value,
+    end_location: document.getElementById('new-task-end').value,
+    required: document.getElementById('new-task-req').value,
+  };
+  const reps = parseInt(document.getElementById('new-task-reps').value, 10);
+  if (reps > 1) task.max_repetitions = reps;
+  list('tasks').push(task);
+  changed();
+}
+
+function deleteTask(i) {
+  const id = list('tasks')[i]?.id;
+  if (!confirm(`Delete task '${id}'? It is also removed from the dependencies.`)) return;
+  list('tasks').splice(i, 1);
+  removeFromGraph(id);
+  UI.hovTask = null;
+  changed();
+}
+
+function removeFromGraph(id) {
+  const g = taskGraph();
+  delete g[id];
+  for (const e of Object.values(g)) if (Array.isArray(e?.depends_on)) e.depends_on = e.depends_on.filter(d => d !== id);
+}
+
+// Item counts editor for consumes / produces / capacity.
+function itemsEditor(path, title) {
+  const o = getAt(path) || {};
+  const rows = Object.entries(o).map(([k, v]) => `
+    <div class="sub-item"><b style="flex:1">${esc(k)}</b>
+      <input class="mini" type="number" min="1" step="1" style="width:80px" value="${esc(v)}" onchange="setItem(${arg(path)}, ${arg(k)}, this.value)">
+      <button class="btn btn-danger btn-sm" onclick="setItem(${arg(path)}, ${arg(k)}, '');reopenModal()">✕</button></div>`).join('');
+  const free = itemTypes().filter(t => !(t in o));
+  const id = `items-${path.join('-')}`;
+  return `<div><div class="sec-title" style="margin-bottom:4px">${title}</div>
+    <div class="sub-list">${rows || '<span class="note">none</span>'}</div>
+    ${free.length ? `<div class="row" style="margin-top:4px"><select class="mini" id="${esc(id)}">${options(free, free[0], { empty: false })}</select>
+      <button class="btn btn-secondary btn-sm" onclick="setItem(${arg(path)}, document.getElementById(${arg(id)}).value, 1);reopenModal()">+ Add</button></div>`
+      : itemTypes().length ? '' : '<p class="note">Declare item types in the Mission tab first.</p>'}</div>`;
+}
+
+function setItem(path, item, value) {
+  const parent = getAt(path.slice(0, -1));
+  const key = path[path.length - 1];
+  const o = obj(parent, key);
+  if (value === '' || value === null) delete o[item]; else o[item] = parseInt(value, 10);
+  if (!Object.keys(o).length) delete parent[key];
+  changed({ rerender: false });
+}
+
+let reopenModal = () => {};
+
+function openTaskModal(i) {
+  const t = list('tasks')[i];
+  if (!t) return;
+  reopenModal = () => openTaskModal(list('tasks').indexOf(t));
+  UI.modalEntry = () => `tasks:${list('tasks').indexOf(t)}`;
+  const g = taskGraph()[t.id] || {};
+  const deps = g.depends_on || [];
+  const candidates = [...ids('tasks'), ...Object.keys(taskGraph()).filter(k => !ids('tasks').includes(k))].filter(x => x !== t.id);
+  const depsHtml = candidates.map(o => `
+    <label><input type="checkbox" ${deps.includes(o) ? 'checked' : ''} onchange="toggleDep(${arg(t.id)}, ${arg(o)}, this.checked)"> ${esc(o)}${ids('tasks').includes(o) ? '' : ' <span class="tag">virtual</span>'}</label>`).join('');
+  openModal(`
+    <h2>Edit task</h2>
+    <div class="row">
+      <div class="fg"><label>Id (renaming updates dependencies)</label><input value="${esc(t.id ?? '')}" onchange="if(renameEntry('tasks', ${i}, this.value))reopenModal()"></div>
+      ${select('Task type', ['tasks', i, 'task_type'], taskTypeIds())}
+    </div>
+    ${input('Description', ['tasks', i, 'description'], 'optext')}
+    <div class="row">${locSelect('Start location', ['tasks', i, 'start_location'])}${locSelect('End location', ['tasks', i, 'end_location'])}</div>
+    <div class="row">
+      ${select('Required', ['tasks', i, 'required'], S.vocab.required_types, { empty: false })}
+      ${input('Max repetitions', ['tasks', i, 'max_repetitions'], 'num', 'min="1" step="1" placeholder="1"')}
+    </div>
+    ${checkbox('Start and end interchangeable (can be done in either direction)', ['tasks', i, 'start_end_location_interchangeable'])}
+    ${checkbox("Starts at its predecessor's end (start location is then nominal)", ['tasks', i, 'starts_at_predecessor_end'])}
+    <div class="row" style="align-items:flex-start">
+      <div class="fg">${itemsEditor(['tasks', i, 'consumes'], 'Consumes (at start)')}</div>
+      <div class="fg">${itemsEditor(['tasks', i, 'produces'], 'Produces (at end)')}</div>
+    </div>
+    <div>
+      <div class="row" style="align-items:center;margin-bottom:4px">
+        <div class="sec-title" style="flex:1">Depends on</div>
+        <select class="mini" style="width:auto" onchange="setDepType(${arg(t.id)}, this.value)">${options(S.vocab.dependency_types, g.dependency_type || 'AND', { empty: false })}</select>
+      </div>
+      <p class="note">AND: all of them finish first. XOR: exactly one of them is done (the planner chooses). Virtual tasks group dependencies (Dependencies tab).</p>
+      <div class="check-grid">${depsHtml || '<span class="note">No other tasks.</span>'}</div>
+    </div>
+    <div id="modal-issues">${issuesHtml(issueIndex()[`tasks:${i}`])}</div>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Done</button></div>`);
+}
+
+function graphEntry(id) {
+  const g = taskGraph();
+  if (!g[id] || typeof g[id] !== 'object') g[id] = { depends_on: [] };
+  if (!Array.isArray(g[id].depends_on)) g[id].depends_on = [];
+  return g[id];
+}
+// A task entry with no dependency left is removed (a task without entry depends on none).
+function pruneEntry(id) {
+  const e = taskGraph()[id];
+  if (e && ids('tasks').includes(id) && !e.depends_on?.length && !e.description) delete taskGraph()[id];
+}
+function toggleDep(id, dep, on) {
+  const e = graphEntry(id);
+  e.depends_on = on ? [...new Set([...e.depends_on, dep])] : e.depends_on.filter(d => d !== dep);
+  pruneEntry(id);
+  changed({ rerender: false });
+}
+function setDepType(id, type) {
+  const e = graphEntry(id);
+  e.dependency_type = type;
+  pruneEntry(id);
+  changed({ rerender: false });
+}
+
+// ── Dependencies tab: the whole task graph, including virtual tasks ──
+function depsPanel(issues) {
+  const g = taskGraph();
+  const taskIds = ids('tasks');
+  const all = [...taskIds, ...Object.keys(g).filter(k => !taskIds.includes(k))];
+  const cards = Object.entries(g).map(([id, e]) => {
+    const iss = issues[`task_graph:${id}`];
+    const virtual = !taskIds.includes(id);
+    const deps = Array.isArray(e?.depends_on) ? e.depends_on : [];
+    const free = all.filter(x => x !== id && !deps.includes(x));
+    return `<div class="card ${markClass(iss)}" data-entry="task_graph:${esc(id)}">
+      <div class="card-header">
+        <div style="flex:1">
+          <div class="card-title">${esc(id)} ${virtual ? '<span class="tag">virtual</span>' : '<span class="tag tag-blue">task</span>'}</div>
+          ${virtual ? `<input class="mini" style="margin-top:4px" placeholder="description" value="${esc(e?.description ?? '')}" onchange="setAt(['task_graph', ${arg(id)}, 'description'], this.value, 'optext')">` : ''}
+          <div class="row" style="margin-top:6px;align-items:center">
+            <select class="mini" style="width:70px" onchange="setDepType(${arg(id)}, this.value);renderPanels()">${options(S.vocab.dependency_types, e?.dependency_type || 'AND', { empty: false })}</select>
+            <div class="chips" style="flex:1">${deps.map(d => `<span class="tag">${esc(d)}<span class="x" onclick="toggleDep(${arg(id)}, ${arg(d)}, false);renderPanels()">✕</span></span>`).join('') || '<span class="note">no dependency</span>'}</div>
+          </div>
+          ${free.length ? `<select class="mini" style="margin-top:5px" onchange="if(this.value){toggleDep(${arg(id)}, this.value, true);renderPanels()}">
+            <option value="">+ add dependency…</option>${free.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>` : ''}
+        </div>
+        <div class="card-actions">${virtual
+          ? `<button class="btn btn-secondary btn-sm" onclick="renameVirtual(${arg(id)})">Rename</button><button class="btn btn-danger btn-sm" onclick="removeFromGraph(${arg(id)});changed()">✕</button>`
+          : `<button class="btn btn-danger btn-sm" title="Remove the dependencies of this task" onclick="delete taskGraph()[${arg(id)}];changed()">✕</button>`}</div>
+      </div>${issuesHtml(iss)}
+    </div>`;
+  }).join('');
+  const without = taskIds.filter(t => !(t in g));
+  return `
+    <div class="add-form">
+      <h3>Add dependency entry</h3>
+      <p class="note">An entry says what a task (or a <b>virtual task</b>, an id that is not a task, e.g. <code>row01_delivered</code>) depends on.
+        <b>AND</b>: all must be done first. <b>XOR</b>: exactly one is done (at least two options).</p>
+      <div class="row">
+        <div class="fg"><label>Task or new virtual id</label><input id="new-dep-id" list="dep-task-ids" placeholder="row01_delivered"></div>
+        <datalist id="dep-task-ids">${without.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+        <div class="fg" style="flex:0 0 80px"><label>Type</label><select id="new-dep-type">${options(S.vocab.dependency_types, 'AND', { empty: false })}</select></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" onclick="addGraphEntry()">Add</button></div>
+    </div>
+    <div class="sec-hdr"><span class="sec-title">${Object.keys(g).length} entries</span></div>
+    ${issuesHtml(issues['task_graph'])}
+    <div data-section="task_graph" style="display:flex;flex-direction:column;gap:6px">${cards || '<p class="note">No dependencies: every task can start at any time.</p>'}</div>`;
+}
+
+function addGraphEntry() {
+  const id = document.getElementById('new-dep-id').value.trim();
+  if (!id) return;
+  if (id in taskGraph()) { toast(`'${id}' already has an entry`, true); return; }
+  if (ids('locations').includes(id) || ids('agents').includes(id)) toast(`Note: '${id}' is also a location or agent id`);
+  taskGraph()[id] = { depends_on: [], dependency_type: document.getElementById('new-dep-type').value };
+  changed();
+}
+
+function renameVirtual(id) {
+  const v = prompt(`Rename virtual task '${id}' (dependencies are updated):`, id);
+  if (!v || v.trim() === id) return;
+  if (v.trim() in taskGraph() || ids('tasks').includes(v.trim())) { toast(`'${v.trim()}' is already used`, true); return; }
+  renameTaskOrVirtual(id, v.trim());
+  changed();
+}
+
+// ── Agents tab ──
+function agentsPanel(issues) {
+  const cards = list('agents').map((a, i) => {
+    const iss = issues[`agents:${i}`];
+    const state = [
+      a.init_fatigue !== undefined && a.init_fatigue !== null ? `fatigue ${a.init_fatigue}` : '',
+      a.init_steps !== undefined && a.init_steps !== null ? `steps ${a.init_steps}` : '',
+      a.battery_level !== undefined && a.battery_level !== null ? `battery ${a.battery_level}%` : '',
+      itemsText(a.capacity) ? `capacity ${itemsText(a.capacity)}` : '',
+    ].filter(Boolean).join(' · ');
+    return `<div class="card ${markClass(iss)}" data-entry="agents:${i}" onmouseenter="UI.hovAgent=${i};renderEditor()" onmouseleave="UI.hovAgent=null;renderEditor()">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${agentEmoji(a.type)} ${esc(a.id || '(no id)')} <span class="tag" style="color:${typeColor(a.type)}">${esc(a.type || '?')}</span></div>
+          ${a.description ? `<div class="card-sub">${esc(a.description)}</div>` : ''}
+          <div class="card-sub">Starts at <b>${esc(a.initial_location || '—')}</b> · ${esc(fmt(a.travel_speed_m_per_s))} m/s${a.climb_penalty_s_per_m ? ` · climb ${esc(fmt(a.climb_penalty_s_per_m))} s/m` : ''}</div>
+          ${state ? `<div class="card-sub">${esc(state)}</div>` : ''}
+          <div style="margin-top:4px">${(a.tasks || []).map(c => `<span class="tag tag-green" title="${esc(fmt(c.duration_per_meter, 4))} min/m · P=${esc(c.probability_of_success)}">${esc(c.id)}</span>`).join('') || '<span class="tag tag-red">no capability</span>'}</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="openAgentModal(${i})">Edit</button>
+          <button class="btn btn-secondary btn-sm" title="Duplicate" onclick="duplicateAgent(${i})">⧉</button>
+          <button class="btn btn-danger btn-sm" onclick="if(confirm('Delete agent?')){list('agents').splice(${i},1);changed()}">✕</button>
+        </div>
+      </div>${issuesHtml(iss)}
+    </div>`;
+  }).join('');
+  return `
+    <div class="add-form">
+      <h3>Add agent</h3>
+      <div class="row">
+        <div class="fg"><label>Id</label><input id="new-agent-id" placeholder="human1"></div>
+        <div class="fg"><label>Type</label><select id="new-agent-type">${options(agentTypes(), agentTypes()[0], { empty: false })}</select></div>
+      </div>
+      <div class="row">
+        <div class="fg"><label>Initial location</label><select id="new-agent-loc">${options(ids('locations'), '')}</select></div>
+        <button class="pick-btn" title="Pick on the map" onclick="startPick('new-agent-loc')">◎</button>
+        <div class="fg"><label>Speed (m/s)</label><input id="new-agent-speed" type="number" step="any" min="0" value="1"></div>
+      </div>
+      <p class="note">Then press <b>Edit</b> to list the task types it can do, with durations and probabilities.</p>
+      <div class="form-actions"><button class="btn btn-primary btn-sm" onclick="addAgentFromForm()">Add</button></div>
+    </div>
+    <div class="sec-hdr"><span class="sec-title">${list('agents').length} agents</span></div>
+    ${issuesHtml(issues['agents'])}
+    <div data-section="agents" style="display:flex;flex-direction:column;gap:6px">${cards || '<p class="note">No agents yet.</p>'}</div>`;
+}
+
+function addAgentFromForm() {
+  const id = document.getElementById('new-agent-id').value.trim();
+  if (!id) { toast('Give the agent an id', true); return; }
+  if (ids('agents').includes(id)) { toast(`Agent '${id}' already exists`, true); return; }
+  list('agents').push({
+    id,
+    type: document.getElementById('new-agent-type').value,
+    initial_location: document.getElementById('new-agent-loc').value,
+    travel_speed_m_per_s: Number(document.getElementById('new-agent-speed').value) || 1,
+    available_at: 0,
+    tasks: [],
+  });
+  changed();
+  openAgentModal(list('agents').length - 1);
+}
+
+function duplicateAgent(i) {
+  const copy = JSON.parse(JSON.stringify(list('agents')[i]));
+  copy.id = uniqueId(String(copy.id || 'agent').replace(/\d+$/, ''), ids('agents'));
+  list('agents').splice(i + 1, 0, copy);
+  changed();
+}
+
+// Optional numeric field of an agent: empty = not tracked (key removed).
+function optionalNum(label, path, hint) {
+  return input(`${label} <span style="text-transform:none">(${hint})</span>`, path, 'num', 'placeholder="not tracked"');
+}
+
+function openAgentModal(i) {
+  const a = list('agents')[i];
+  if (!a) return;
+  reopenModal = () => openAgentModal(list('agents').indexOf(a));
+  UI.modalEntry = () => `agents:${list('agents').indexOf(a)}`;
+  if (!Array.isArray(a.tasks)) a.tasks = [];
+  const caps = a.tasks.map((c, k) => `
+    <tr>
+      <td><select class="mini" onchange="setAt(['agents', ${i}, 'tasks', ${k}, 'id'], this.value)">${options(taskTypeIds(), c.id)}</select></td>
+      ${[['duration_per_meter', 'min/m'], ['fatigue_per_meter', ''], ['probability_of_success', ''], ['number_of_retries', '']].map(([f]) =>
+        `<td><input class="mini" type="number" step="any" min="0" value="${esc(c[f] ?? '')}" onchange="setAt(['agents', ${i}, 'tasks', ${k}, '${f}'], this.value, 'num')"></td>`).join('')}
+      <td><button class="btn btn-danger btn-sm" onclick="list('agents')[${i}].tasks.splice(${k},1);changed({rerender:false});reopenModal()">✕</button></td>
+    </tr>`).join('');
+  const free = taskTypeIds().filter(t => !a.tasks.some(c => c.id === t));
+  openModal(`
+    <h2>${agentEmoji(a.type)} Edit agent</h2>
+    <div class="row">
+      <div class="fg"><label>Id</label><input value="${esc(a.id ?? '')}" onchange="if(renameEntry('agents', ${i}, this.value))reopenModal()"></div>
+      ${select('Type', ['agents', i, 'type'], agentTypes())}
+      ${locSelect('Initial location', ['agents', i, 'initial_location'])}
+    </div>
+    ${input('Description', ['agents', i, 'description'], 'optext')}
+    <div class="row">
+      ${input('Travel speed (m/s)', ['agents', i, 'travel_speed_m_per_s'], 'num', 'min="0"')}
+      ${input('Climb penalty (s per m up)', ['agents', i, 'climb_penalty_s_per_m'], 'num', 'min="0" placeholder="0"')}
+      ${input('Available at (min)', ['agents', i, 'available_at'], 'num', 'min="0" placeholder="0"')}
+    </div>
+    <p class="note">Speed and climb penalty apply when moving between tasks. Available at: first minute the agent can move or start a task. Leave a state empty if it is not tracked for this agent.</p>
+    <div class="row">
+      ${optionalNum('Initial fatigue', ['agents', i, 'init_fatigue'], 'humans')}
+      ${optionalNum('Initial steps', ['agents', i, 'init_steps'], 'counts steps')}
+      ${optionalNum('Battery %', ['agents', i, 'battery_level'], 'battery')}
+    </div>
+    ${itemsEditor(['agents', i, 'capacity'], 'Capacity per task (no entry = unlimited)')}
+    <div>
+      <div class="sec-title" style="margin-bottom:4px">Capabilities: task types this agent can do</div>
+      <p class="note">Task time = duration per meter × length of the task's route; fatigue likewise.</p>
+      <table class="grid"><tr><th>Task type</th><th>min / m</th><th>fatigue / m</th><th>P(success)</th><th>retries</th><th></th></tr>${caps}</table>
+      ${free.length ? `<div class="row" style="margin-top:6px"><select class="mini" id="new-cap">${options(free, free[0], { empty: false })}</select>
+        <button class="btn btn-secondary btn-sm" onclick="addCapability(${i})">+ Add capability</button></div>` : taskTypeIds().length ? '' : '<p class="note">Declare task types in the Mission tab first.</p>'}
+    </div>
+    <div id="modal-issues">${issuesHtml(issueIndex()[`agents:${i}`])}</div>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Done</button></div>`);
+}
+
+function addCapability(i) {
+  const id = document.getElementById('new-cap').value;
+  list('agents')[i].tasks.push({ id, duration_per_meter: 0.1, fatigue_per_meter: 0, probability_of_success: 0.95, number_of_retries: 0 });
+  changed({ rerender: false });
+  reopenModal();
+}
+
+// ── JSON tab ──
+let jsonShown = '';
+function fillJsonText() {
+  jsonShown = S.doc ? JSON.stringify(S.doc, null, 2) : S.rawText;
+  document.getElementById('json-text').value = jsonShown;
+  const st = document.getElementById('json-status');
+  st.textContent = ''; st.className = '';
+}
+function jsonTextChanged() { return document.getElementById('json-text').value !== jsonShown; }
+
+function applyJsonText() {
+  const ta = document.getElementById('json-text');
+  const st = document.getElementById('json-status');
+  try {
+    const data = JSON.parse(ta.value);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('The mission must be a JSON object { … }');
+    S.doc = data; S.rawText = '';
+    jsonShown = ta.value;
+    st.textContent = '✓ Applied'; st.className = 'ok';
+    changed({ rerender: false });
+    renderLegend();
+  } catch (err) {
+    const pos = /position (\d+)/.exec(err.message);
+    if (pos) {
+      const p = Number(pos[1]);
+      const before = ta.value.slice(0, p);
+      const line = before.split('\n').length, col = p - before.lastIndexOf('\n');
+      st.textContent = `✕ ${err.message.replace(/ in JSON at position \d+.*$/, '')} (line ${line}, column ${col})`;
+      ta.focus(); ta.setSelectionRange(p, p + 1);
+    } else st.textContent = `✕ ${err.message}`;
+    st.className = 'err';
+    if (!S.doc) { S.rawText = ta.value; S.dirty = true; setFileLabel(); scheduleCheck(); }
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════════════════════════════
+function openModal(html) {
+  document.getElementById('modal-inner').innerHTML = html;
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  document.getElementById('modal-inner').style.width = '';
+  reopenModal = () => {};
+  UI.modalEntry = null;
+  renderPanels();
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('modal-bg').classList.contains('open')) closeModal();
+  else { endPick(); UI.pathStart = null; renderEditor(); }
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// MAP DRAWING (shared by the editor and the plan view)
+// ══════════════════════════════════════════════════════════════════════
+// World (x east, y north, meters) <-> screen pixels: sx = ox + s*x, sy = oy - s*y.
+class MapView {
+  constructor(canvas) { this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.s = 1; this.ox = 0; this.oy = 0; }
+  resize() {
+    const r = this.canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    this.w = r.width; this.h = r.height;
+    this.canvas.width = r.width * dpr; this.canvas.height = r.height * dpr;
+    this.canvas.style.width = r.width + 'px'; this.canvas.style.height = r.height + 'px';
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  fit(points, pad = 60) {
+    if (!this.w) this.resize();
+    let xs = points.map(p => p.x), ys = points.map(p => p.y);
+    if (!xs.length) { xs = [-50, 50]; ys = [-50, 50]; }
+    let minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    if (maxX - minX < 20) { const c = (minX + maxX) / 2; minX = c - 10; maxX = c + 10; }
+    if (maxY - minY < 20) { const c = (minY + maxY) / 2; minY = c - 10; maxY = c + 10; }
+    this.s = Math.min((this.w - 2 * pad) / (maxX - minX), (this.h - 2 * pad) / (maxY - minY));
+    this.ox = this.w / 2 - this.s * (minX + maxX) / 2;
+    this.oy = this.h / 2 + this.s * (minY + maxY) / 2;
+  }
+  toScreen(x, y) { return { x: this.ox + this.s * x, y: this.oy - this.s * y }; }
+  toWorld(px, py) { return { x: (px - this.ox) / this.s, y: (this.oy - py) / this.s }; }
+  zoomBy(f, cx = this.w / 2, cy = this.h / 2) {
+    const w = this.toWorld(cx, cy);
+    this.s = Math.min(1e4, Math.max(1e-4, this.s * f));
+    this.ox = cx - this.s * w.x; this.oy = cy + this.s * w.y;
+  }
+  eventXY(e) { const r = this.canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  clear() { this.ctx.fillStyle = '#f8fafc'; this.ctx.fillRect(0, 0, this.w, this.h); }
+}
+
+const LOC_R = 7;
+function coordOf(doc, id) {
+  const l = (doc?.locations || []).find(x => x?.id === id);
+  const c = l?.coordinates;
+  return c && Number.isFinite(c.x) && Number.isFinite(c.y) ? { x: c.x, y: c.y } : null;
+}
+function screenOf(mv, doc, id) { const c = coordOf(doc, id); return c ? mv.toScreen(c.x, c.y) : null; }
+function shorten(a, b, d) { const L = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: a.x + (b.x - a.x) * d / L, y: a.y + (b.y - a.y) * d / L }; }
+function arrowHead(ctx, from, to, size, color) {
+  const ang = Math.atan2(to.y - from.y, to.x - from.x);
+  ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(to.x, to.y);
+  ctx.lineTo(to.x - size * Math.cos(ang - 0.45), to.y - size * Math.sin(ang - 0.45));
+  ctx.lineTo(to.x - size * Math.cos(ang + 0.45), to.y - size * Math.sin(ang + 0.45));
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+// Paths: one thin line per agent type allowed on it, side by side.
+function drawPaths(mv, doc, { alpha = 1, errorPaths = new Set() } = {}) {
+  const ctx = mv.ctx, types = (doc.agent_types || []);
+  for (const [i, p] of (doc.paths || []).entries()) {
+    const a = screenOf(mv, doc, p.start_location), b = screenOf(mv, doc, p.end_location);
+    if (!a || !b) continue;
+    const pts = Array.isArray(p.agent_types) && p.agent_types.length ? p.agent_types : [null];
+    const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.lineWidth = 2;
+    pts.forEach((t, k) => {
+      const off = (k - (pts.length - 1) / 2) * 3;
+      ctx.strokeStyle = errorPaths.has(i) ? '#ef4444' : t === null ? '#94a3b8' : TYPE_COLORS[Math.max(0, types.indexOf(t)) % TYPE_COLORS.length];
+      if (t === null) ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(a.x + nx * off, a.y + ny * off); ctx.lineTo(b.x + nx * off, b.y + ny * off); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    if (p.bidirectional === false) arrowHead(ctx, a, shorten(b, a, LOC_R + 3), 8, '#475569');
+    ctx.restore();
+  }
+}
+
+function drawLocations(mv, doc, { labels = true, selected = null, highlight = new Set(), errors = new Set(), alpha = 1 } = {}) {
+  const ctx = mv.ctx;
+  for (const l of doc.locations || []) {
+    const p = screenOf(mv, doc, l?.id);
+    if (!p) continue;
+    const sel = selected === l.id, hi = highlight.has(l.id);
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.beginPath(); ctx.arc(p.x, p.y, sel || hi ? LOC_R + 2 : LOC_R, 0, Math.PI * 2);
+    ctx.fillStyle = sel ? '#f59e0b' : hi ? '#0ea5e9' : '#3b82f6';
+    ctx.fill(); ctx.strokeStyle = 'white'; ctx.lineWidth = 2; ctx.stroke();
+    if (errors.has(l.id)) { ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p.x, p.y, LOC_R + 5, 0, Math.PI * 2); ctx.stroke(); }
+    if (labels || sel || hi) {
+      ctx.font = sel || hi ? 'bold 11px system-ui' : '10px system-ui';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(248,250,252,.9)'; ctx.strokeText(l.id, p.x + LOC_R + 4, p.y);
+      ctx.fillStyle = '#1e293b'; ctx.fillText(l.id, p.x + LOC_R + 4, p.y);
+    }
+    ctx.restore();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// EDITOR MAP
+// ══════════════════════════════════════════════════════════════════════
+const editorMap = new MapView(document.getElementById('editor-canvas'));
+let drag = null;   // { kind: 'pan' | 'move', ... }
+
+function locationPoints(doc) { return (doc?.locations || []).map(l => coordOf(doc, l?.id)).filter(Boolean); }
+function fitEditor() { editorMap.resize(); editorMap.fit(locationPoints(S.doc)); renderEditor(); }
+
+function renderEditor() {
+  const mv = editorMap;
+  if (!mv.w) mv.resize();
+  mv.clear();
+  document.getElementById('editor-empty').style.display = S.doc && list('locations').length ? 'none' : 'block';
+  setHint();
+  if (!S.doc) return;
+  const ctx = mv.ctx;
+  const idx = issueIndex();
+  const errorLocs = new Set(list('locations').filter((l, i) => idx[`locations:${i}`]?.some(x => x.severity === 'error')).map(l => l.id));
+  const errorPaths = new Set(list('paths').map((p, i) => (idx[`paths:${i}`]?.some(x => x.severity === 'error') ? i : -1)).filter(i => i >= 0));
+  drawPaths(mv, S.doc, { errorPaths });
+
+  // Tasks: thick translucent arrows from start to end.
+  const hovTask = UI.hovTask !== null ? list('tasks')[UI.hovTask] : null;
+  const hovAgent = UI.hovAgent !== null ? list('agents')[UI.hovAgent] : null;
+  const agentTypesDone = new Set((hovAgent?.tasks || []).map(c => c.id));
+  for (const t of list('tasks')) {
+    const on = t === hovTask || (hovAgent && agentTypesDone.has(t.task_type));
+    if (!UI.tasks && !on) continue;
+    const a = screenOf(mv, S.doc, t.start_location), b = screenOf(mv, S.doc, t.end_location);
+    if (!a || !b) continue;
+    const color = taskTypeColor(t.task_type);
+    const dim = (hovTask || hovAgent) && !on;
+    ctx.save();
+    ctx.globalAlpha = dim ? 0.12 : on ? 0.95 : 0.45;
+    ctx.strokeStyle = color; ctx.lineWidth = on ? 7 : 5; ctx.lineCap = 'round';
+    if (t.required === 'soft') ctx.setLineDash([8, 6]);
+    if (Math.hypot(b.x - a.x, b.y - a.y) < 2) { ctx.beginPath(); ctx.arc(a.x, a.y, LOC_R + 6, 0, Math.PI * 2); ctx.stroke(); }
+    else {
+      const s = shorten(a, b, LOC_R + 3), e = shorten(b, a, LOC_R + 3);
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(e.x, e.y); ctx.stroke(); ctx.setLineDash([]);
+      arrowHead(ctx, s, e, 11, color);
+      if (t.start_end_location_interchangeable) arrowHead(ctx, e, s, 11, color);
+    }
+    if (on && t.id) {
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      ctx.globalAlpha = 1; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'white'; ctx.strokeText(t.id, m.x, m.y - 6); ctx.fillStyle = color; ctx.fillText(t.id, m.x, m.y - 6);
+    }
+    ctx.restore();
+  }
+
+  // Path being drawn with the path tool.
+  if (UI.pathStart && UI.mouse) {
+    const a = screenOf(mv, S.doc, UI.pathStart);
+    if (a) { ctx.save(); ctx.strokeStyle = '#3b82f6'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(UI.mouse.x, UI.mouse.y); ctx.stroke(); ctx.restore(); }
+  }
+
+  const highlight = new Set(hovTask ? [hovTask.start_location, hovTask.end_location] : hovAgent ? [hovAgent.initial_location] : []);
+  if (UI.pathStart) highlight.add(UI.pathStart);
+  drawLocations(mv, S.doc, { labels: UI.labels, selected: UI.selLoc, highlight, errors: errorLocs });
+
+  // Agents at their initial location.
+  const byLoc = {};
+  list('agents').forEach((a, i) => { if (a.initial_location) (byLoc[a.initial_location] = byLoc[a.initial_location] || []).push([a, i]); });
+  for (const [loc, ags] of Object.entries(byLoc)) {
+    const p = screenOf(mv, S.doc, loc); if (!p) continue;
+    ags.forEach(([a, i], k) => {
+      const ang = Math.PI / 2 + (k - (ags.length - 1) / 2) * 0.55;
+      const ex = p.x + Math.cos(ang) * 26, ey = p.y + Math.sin(ang) * 26;
+      ctx.save();
+      ctx.font = UI.hovAgent === i ? '22px system-ui' : '16px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(agentEmoji(a.type), ex, ey);
+      if (UI.labels || UI.hovAgent === i) { ctx.font = '9px system-ui'; ctx.fillStyle = '#334155'; ctx.textBaseline = 'top'; ctx.fillText(a.id || '', ex, ey + 10); }
+      ctx.restore();
+    });
+  }
+}
+
+function renderLegend() {
+  const types = S.doc ? agentTypes() : [];
+  const tts = S.doc ? taskTypeIds() : [];
+  document.getElementById('editor-legend').innerHTML = `
+    <div class="legend-item"><div class="leg-circle" style="background:#3b82f6"></div>Location</div>
+    ${types.map(t => `<div class="legend-item"><div class="leg-line" style="background:${typeColor(t)}"></div>path: ${esc(t)}</div>`).join('')}
+    ${UI.tasks ? tts.map(t => `<div class="legend-item"><div class="leg-line" style="background:${taskTypeColor(t)};height:5px;opacity:.6"></div>task: ${esc(t)}</div>`).join('') : ''}
+    <div class="legend-item"><div class="leg-circle" style="background:#fff;border:2px solid #ef4444"></div>Has an error</div>`;
+}
+
+function setHint() {
+  const hint = document.getElementById('canvas-hint');
+  hint.classList.toggle('picking', !!UI.pick);
+  hint.textContent = UI.pick ? 'Click a location on the map (Esc to cancel)'
+    : UI.tool === 'location' ? 'Click on the map to add a location (drag a location to move it). Esc: back to Select.'
+    : UI.tool === 'path' ? (UI.pathStart ? `From ${UI.pathStart}: click the next location (Esc to stop)` : 'Click the first location of the path')
+    : 'Drag a location to move it, drag the background to pan, scroll to zoom. Hover a task or agent card to highlight it.';
+}
+
+function setTool(tool) {
+  UI.tool = tool; UI.pathStart = null;
+  document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
+  editorMap.canvas.style.cursor = tool === 'select' ? 'default' : 'crosshair';
+  renderEditor();
+}
+function toggleOption(name) {
+  UI[name] = !UI[name];
+  document.getElementById(`toggle-${name}`).classList.toggle('active', UI[name]);
+  renderEditor(); renderLegend();
+}
+
+function hitLocation(mv, doc, x, y) {
+  let best = null, bestD = LOC_R + 5;
+  for (const l of doc?.locations || []) {
+    const p = screenOf(mv, doc, l?.id); if (!p) continue;
+    const d = Math.hypot(x - p.x, y - p.y);
+    if (d <= bestD) { best = l; bestD = d; }
+  }
+  return best;
+}
+
+function startPick(selectId) { UI.pick = selectId; editorMap.canvas.style.cursor = 'crosshair'; setHint(); }
+function endPick() { UI.pick = null; editorMap.canvas.style.cursor = UI.tool === 'select' ? 'default' : 'crosshair'; setHint(); }
+
+const editorCanvas = editorMap.canvas;
+editorCanvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const p = editorMap.eventXY(e);
+  editorMap.zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y);
+  renderEditor();
+}, { passive: false });
+
+editorCanvas.addEventListener('mousedown', e => {
+  if (!S.doc) return;
+  const p = editorMap.eventXY(e);
+  const hit = hitLocation(editorMap, S.doc, p.x, p.y);
+  if (e.button === 1) { e.preventDefault(); drag = { kind: 'pan', sx: p.x, sy: p.y, ox: editorMap.ox, oy: editorMap.oy }; return; }
+  if (e.button !== 0) return;
+  if (UI.pick) {
+    if (hit) { const el = document.getElementById(UI.pick); if (el) { el.value = hit.id; el.dispatchEvent(new Event('change')); } }
+    endPick(); return;
+  }
+  if (UI.tool === 'path') {
+    if (!hit) { UI.pathStart = null; renderEditor(); return; }
+    if (!UI.pathStart) { UI.pathStart = hit.id; renderEditor(); return; }
+    if (hit.id !== UI.pathStart && addPath(UI.pathStart, hit.id, [...agentTypes()])) changed();
+    UI.pathStart = hit.id; renderEditor(); return;
+  }
+  if (hit) {
+    UI.selLoc = hit.id;
+    drag = { kind: 'move', loc: hit, sx: p.x, sy: p.y, moved: false };
+    renderEditor();
+    if (UI.tab === 'locations') renderPanels();
+    return;
+  }
+  if (UI.tool === 'location') {
+    const w = editorMap.toWorld(p.x, p.y);
+    const id = uniqueId('location', ids('locations'));
+    const near = list('locations')[list('locations').length - 1];
+    addLocation(id, near?.type || '', w.x, w.y, near?.coordinates?.z ?? 0);
+    UI.selLoc = id;
+    if (UI.tab !== 'locations') switchTab('locations');
+    changed();
+    setTimeout(() => { const row = document.querySelector(`#panel-locations [data-entry="locations:${list('locations').length - 1}"] input`); row?.focus(); row?.select(); }, 0);
+    return;
+  }
+  UI.selLoc = null;
+  drag = { kind: 'pan', sx: p.x, sy: p.y, ox: editorMap.ox, oy: editorMap.oy };
+  renderEditor();
+});
+
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  const p = editorMap.eventXY(e);
+  if (drag.kind === 'pan') { editorMap.ox = drag.ox + p.x - drag.sx; editorMap.oy = drag.oy + p.y - drag.sy; renderEditor(); }
+  else if (drag.kind === 'move') {
+    if (!drag.moved && Math.hypot(p.x - drag.sx, p.y - drag.sy) < 4) return;
+    drag.moved = true;
+    const w = editorMap.toWorld(p.x, p.y);
+    const c = obj(drag.loc, 'coordinates');
+    c.x = Math.round(w.x * 100) / 100; c.y = Math.round(w.y * 100) / 100;
+    renderEditor();
+  }
+});
+window.addEventListener('mouseup', () => {
+  if (drag?.kind === 'move' && drag.moved) changed();
+  drag = null;
+});
+
+editorCanvas.addEventListener('mousemove', e => {
+  const p = editorMap.eventXY(e);
+  UI.mouse = p;
+  if (UI.pathStart) renderEditor();
+  const tt = document.getElementById('tooltip');
+  const hit = !drag && S.doc ? hitLocation(editorMap, S.doc, p.x, p.y) : null;
+  if (!hit) { tt.style.display = 'none'; if (UI.tool === 'select' && !UI.pick) editorCanvas.style.cursor = 'default'; return; }
+  editorCanvas.style.cursor = 'pointer';
+  const c = hit.coordinates || {};
+  const paths = list('paths').filter(x => x.start_location === hit.id || x.end_location === hit.id).length;
+  const tasks = list('tasks').filter(t => t.start_location === hit.id || t.end_location === hit.id).map(t => t.id);
+  const agents = list('agents').filter(a => a.initial_location === hit.id).map(a => a.id);
+  tt.innerHTML = `<b>${esc(hit.id)}</b>${hit.type ? ` <span style="color:#94a3b8">${esc(hit.type)}</span>` : ''}<br>
+    x ${fmt(c.x)} · y ${fmt(c.y)} · z ${fmt(c.z)} m<br>${paths} path(s)
+    ${tasks.length ? `<br>Tasks: ${esc(tasks.slice(0, 6).join(', '))}${tasks.length > 6 ? ' …' : ''}` : ''}
+    ${agents.length ? `<br>Agents start: ${esc(agents.join(', '))}` : ''}`;
+  tt.style.display = 'block'; tt.style.left = (e.clientX + 14) + 'px'; tt.style.top = (e.clientY + 14) + 'px';
+});
+editorCanvas.addEventListener('mouseleave', () => { document.getElementById('tooltip').style.display = 'none'; UI.mouse = null; });
+
+// ══════════════════════════════════════════════════════════════════════
+// PLAN VIEW
+// ══════════════════════════════════════════════════════════════════════
+const planMapState = { mv: null, t: 0, playing: false, raf: null, last: 0, speed: 60 };
+
+function switchView(name) {
+  for (const v of ['problem', 'plan', 'pareto', 'retries', 'explain']) {
+    document.getElementById(`view-${v}`).classList.toggle('active', v === name);
+    document.getElementById(`rail-${v}`).classList.toggle('active', v === name);
+  }
+  if (name === 'plan') openPlanView();
+  else if (name === 'pareto') openParetoView();
+  else if (name === 'retries') openRetriesView();
+  else if (name === 'explain') openExplainView();
+  else { editorMap.resize(); renderEditor(); }
+}
+
+function planOptions() {
+  const shared = document.getElementById('opt-shared').value;
+  return {
+    time_limit: Number(document.getElementById('opt-time').value) || null,
+    time_resolution: parseInt(document.getElementById('opt-res').value, 10) || 60,
+    no_shared_paths: shared === '' ? null : shared === 'true',
+  };
+}
+
+function solvingHtml() {
+  return `<p class="plan-msg"><span class="spinner"></span>Solving (time limit ${esc(S.solving.limit)})…</p>`;
+}
+
+async function runPlanner() {
+  if (!S.doc) { toast('The mission is not valid JSON: fix it first', true); return; }
+  if (S.solving) return;
+  const body = document.getElementById('plan-body');
+  const button = document.getElementById('plan-run');
+  const options = planOptions();
+  const save = document.getElementById('opt-save').checked && !!S.path && !S.dirty;
+  S.solving = { limit: options.time_limit ? `${options.time_limit} s` : `${S.doc.constraints?.solver_time_limit_minutes ?? 1} min` };
+  button.disabled = true;
+  renderParetoStep();
+  stopPlayback();
+  body.innerHTML = solvingHtml();
+  const docCopy = JSON.parse(JSON.stringify(S.doc));
+  try {
+    const out = await api('POST', '/api/plans', { mission: docCopy, options, mission_path: S.path, save_plan: save });
+    S.solving = null;
+    if (!out.found) { S.plan = null; body.innerHTML = `<div class="card"><div class="card-title">No plan</div><p class="plan-msg">${esc(out.message)}</p></div>`; return; }
+    S.plan = { ...out, doc: docCopy, source: 'solver' };
+    planMapState.t = 0;
+    renderPlanView();
+    if (out.plan_file) { toast(`Plan saved to ${out.plan_file}`); refreshMissionList(S.path); }
+    else if (document.getElementById('opt-save').checked && S.path && S.dirty) toast('Plan not saved: save the mission first so the plan matches the file');
+  } catch (err) {
+    if (err.status === 422 && err.detail?.check) {
+      S.check = err.detail.check; showCheck();
+      body.innerHTML = `<div class="card"><div class="card-title" style="color:#fca5a5">The mission is not valid, so it cannot be planned</div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">${S.check.issues.filter(i => i.severity === 'error').map(i =>
+          `<div class="issue error">${i.path ? `<span class="where">${esc(i.path)}</span>` : ''}✕ ${esc(i.message)}</div>`).join('')}</div>
+        <div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="switchView('problem');switchTab('check')">Fix in the editor</button></div></div>`;
+    } else body.innerHTML = `<div class="card"><p class="plan-msg" style="color:#f87171">${esc(err.message)}</p></div>`;
+  } finally { S.solving = null; button.disabled = false; renderParetoStep(); }
+}
+
+// Plan view: shows the plan saved next to the mission (plan.txt) when there is no plan yet,
+// like the Pareto front views load their saved results.
+async function openPlanView() {
+  if (!S.plan && !S.solving && S.path && S.planFor !== S.path && await loadSavedPlan(true)) return;
+  renderPlanView();
+}
+
+// Shows the saved plan; returns whether it was found. ``quiet``: no message if there is none.
+async function loadSavedPlan(quiet = false) {
+  if (!S.path) return false;
+  S.planFor = S.path;
+  stopPlayback();
+  const res = parseInt(document.getElementById('opt-res').value, 10) || 60;
+  try {
+    const out = await api('GET', `/api/plans/saved?mission_path=${encodeURIComponent(S.path)}&time_resolution=${res}`);
+    S.plan = { ...out, found: true, doc: JSON.parse(JSON.stringify(S.doc || {})), source: 'saved' };
+    planMapState.t = 0;
+    renderPlanView();
+    return true;
+  } catch (err) {
+    if (!(quiet && err.status === 404)) toast(err.status === 404 ? 'No plan saved for this mission yet: run the planner' : err.message, true);
+    return false;
+  }
+}
+
+// Derived data of a plan: per agent actions, task types, end time.
+function planInfo(plan) {
+  const byAgent = {};
+  for (const a of plan.actions) (byAgent[a.agent_id] = byAgent[a.agent_id] || []).push(a);
+  for (const acts of Object.values(byAgent)) acts.sort((x, y) => x.start - y.start || x.end - y.end);
+  const agentIds = (plan.doc.agents || []).map(a => a.id).filter(Boolean);
+  for (const id of Object.keys(byAgent)) if (!agentIds.includes(id)) agentIds.push(id);
+  const tasksById = Object.fromEntries((plan.doc.tasks || []).map(t => [t.id, t]));
+  const taskOf = run => tasksById[String(run || '').split('#')[0]];
+  const end = Math.max(1, ...plan.actions.map(a => a.end));
+  const color = id => AGENT_COLORS[agentIds.indexOf(id) % AGENT_COLORS.length];
+  return { byAgent, agentIds, taskOf, end, color };
+}
+
+const fmtTime = (u, res) => {
+  const min = u / res;
+  const h = Math.floor(min / 60), m = Math.floor(min % 60), s = Math.round((min * 60) % 60);
+  return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(s).padStart(2, '0')}s`;
+};
+
+function renderPlanView() {
+  setFileLabel();
+  const body = document.getElementById('plan-body');
+  document.getElementById('plan-run').disabled = !!S.solving;
+  if (S.solving) { body.innerHTML = solvingHtml(); return; }
+  const plan = S.plan;
+  if (!plan) {
+    const c = S.check;
+    const status = !S.doc ? '<div class="issue error">The mission is not valid JSON: fix it in the editor first.</div>'
+      : c && !c.valid ? `<div class="issue error">The mission has ${c.issues.filter(i => i.severity === 'error').length} error(s): <a href="#" style="color:#fca5a5" onclick="switchView('problem');switchTab('check');return false">see the Check tab</a>.</div>`
+      : c?.valid ? '<div class="issue ok">✓ The mission is valid.</div>' : '';
+    body.innerHTML = `<div class="card"><div class="card-title">Plan the mission being edited</div>
+      <p class="plan-msg" style="margin-top:6px">Press <b>▶ Run planner</b> to allocate the tasks to the agents and schedule them (CP-SAT),
+      minimising the mission's objective. ${S.path ? 'Press <b>📄 Saved plan</b> to show the plan saved next to the mission.' : ''}</p>
+      <div style="margin-top:8px">${status}</div></div>`;
+    return;
+  }
+  const info = planInfo(plan);
+  const res = plan.time_resolution || 60;
+  const metric = (label, value, small = false) => `<div class="card plan-metric"><div class="card-sub">${label}</div><div class="value ${small ? 'small' : ''}">${esc(value)}</div></div>`;
+  const doneRuns = plan.actions.filter(a => a.kind === 'dotask').length;
+  const metrics = plan.source === 'solver'
+    ? `${metric('Status', plan.status)}${metric('Objective', fmt(plan.objective))}${metric('Timespan', `${fmt(plan.timespan, 1)} min`)}
+       ${metric('Lateness', `${fmt(plan.lateness, 1)} min`)}${metric('Task runs done', doneRuns)}${metric('Solve time', `${fmt(plan.solve_time, 2)} s`)}
+       ${metric('Runs not done', plan.not_done.length)}`
+    : `${metric('Source', 'saved plan.txt', true)}${metric('Timespan', `${fmt(info.end / res, 1)} min`)}${metric('Task runs done', doneRuns)}
+       ${metric('Plan file', plan.plan_file, true)}`;
+  const agentRows = info.agentIds.map(id => {
+    const acts = info.byAgent[id] || [];
+    const m = plan.agents?.[id];
+    const runs = acts.filter(a => a.kind === 'dotask').length;
+    const end = m ? m.end * res : acts.length ? acts[acts.length - 1].end : 0;
+    return `<tr><td><span class="dot" style="background:${info.color(id)}"></span>${esc(id)}</td><td>${runs}</td><td>${fmtTime(end, res)}</td>
+      <td>${m?.fatigue != null ? fmt(m.fatigue) : '–'}</td><td>${m?.steps != null ? fmt(m.steps, 0) : '–'}</td><td id="agent-now-${esc(id)}" class="card-sub"></td></tr>`;
+  }).join('');
+  body.innerHTML = `
+    <div class="plan-metrics">${metrics}</div>
+    ${plan.not_done?.length ? `<div class="card-sub">Not done (soft tasks left out and unused repetitions): ${plan.not_done.map(r => `<span class="tag">${esc(r)}</span>`).join('')}</div>` : ''}
+    <div class="plan-split">
+      <div class="card">
+        <div class="card-title">Plan on the map</div>
+        <div class="plan-map" style="margin-top:8px"><canvas id="plan-canvas"></canvas></div>
+        <div class="playback">
+          <button class="btn btn-secondary btn-sm" id="play-btn" onclick="togglePlayback()">▶</button>
+          <select class="mini" style="width:80px" title="Playback speed" onchange="planMapState.speed=Number(this.value)">
+            ${[[10, '10×'], [60, '60×'], [300, '300×'], [1200, '1200×']].map(([v, l]) => `<option value="${v}" ${v === planMapState.speed ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+          <input type="range" id="play-range" min="0" max="${info.end}" value="${planMapState.t}" oninput="setPlanTime(Number(this.value))">
+          <span class="time" id="play-time"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Agents</div>
+        <table class="plan" style="margin-top:6px"><tr><th>Agent</th><th>Runs</th><th>Finishes</th><th>Fatigue</th><th>Steps</th><th>Now</th></tr>${agentRows}</table>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">Schedule</div><p class="note">Bars are task runs (colour = task type), thin bars are moves. Click a bar to jump to its start.</p>
+      <div class="gantt-wrap" id="gantt"></div></div>
+    <div class="card">
+      <div class="row" style="align-items:center"><div class="card-title" style="flex:1">Actions</div>
+        <select class="mini" style="width:160px" id="action-filter" onchange="renderActionTable()"><option value="">all agents</option>${info.agentIds.map(id => `<option>${esc(id)}</option>`).join('')}</select></div>
+      <div class="scroll-box" style="margin-top:6px" id="action-table"></div>
+    </div>
+    <div class="card"><details><summary>Plan as text (SequentialPlan)${plan.plan_file ? ` — saved to ${esc(plan.plan_file)}` : ''}</summary><pre>${esc(plan.plan_text)}</pre></details></div>`;
+  planMapState.mv = new MapView(document.getElementById('plan-canvas'));
+  planMapState.mv.resize();
+  planMapState.mv.fit(locationPoints(plan.doc), 40);
+  attachPlanMapEvents(planMapState.mv);
+  renderGantt();
+  renderActionTable();
+  setPlanTime(planMapState.t);
+}
+
+function renderGantt() {
+  const plan = S.plan; if (!plan) return;
+  const info = planInfo(plan), res = plan.time_resolution || 60;
+  const wrap = document.getElementById('gantt');
+  const W = Math.max(600, wrap.clientWidth), left = 110, right = 16, rowH = 26, top = 22;
+  const H = top + info.agentIds.length * rowH + 6;
+  const x = u => left + (W - left - right) * u / info.end;
+  const minutes = info.end / res;
+  const step = [1, 2, 5, 10, 15, 30, 60, 120, 240, 480].find(s => minutes / s <= 12) || 960;
+  let svg = `<svg class="gantt" width="${W}" height="${H}">`;
+  for (let m = 0; m <= minutes + 1e-9; m += step) {
+    const px = x(m * res);
+    svg += `<line x1="${px}" x2="${px}" y1="${top - 4}" y2="${H}" stroke="#2d3748"/><text x="${px}" y="12" text-anchor="middle">${m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` : `${m}m`}</text>`;
+  }
+  info.agentIds.forEach((id, r) => {
+    const y = top + r * rowH;
+    svg += `<text class="lbl" x="6" y="${y + rowH / 2 + 4}"><tspan fill="${info.color(id)}">●</tspan> ${esc(id)}</text>`;
+    for (const a of info.byAgent[id] || []) {
+      const x0 = x(a.start), w = Math.max(1.5, x(a.end) - x0);
+      const tip = `${a.kind === 'move' ? 'move' : a.task}: ${a.start_location} → ${a.end_location}\n${fmtTime(a.start, res)} – ${fmtTime(a.end, res)}`;
+      if (a.kind === 'move') svg += `<rect x="${x0}" y="${y + rowH / 2 - 2}" width="${w}" height="4" fill="#64748b" rx="1"><title>${esc(tip)}</title></rect>`;
+      else {
+        const color = taskColorFor(plan.doc, info.taskOf(a.task)?.task_type);
+        svg += `<rect class="task" x="${x0}" y="${y + 4}" width="${w}" height="${rowH - 8}" fill="${color}" rx="3" onclick="setPlanTime(${a.start})"><title>${esc(tip)}</title></rect>`;
+        if (w > 60) svg += `<text x="${x0 + 4}" y="${y + rowH / 2 + 3}" fill="#0f1117" style="fill:#0f1117;pointer-events:none">${esc(String(a.task).slice(0, Math.floor(w / 6)))}</text>`;
+      }
+    }
+  });
+  svg += `<line id="gantt-cursor" x1="${x(planMapState.t)}" x2="${x(planMapState.t)}" y1="${top - 6}" y2="${H}" stroke="#f59e0b" stroke-width="2"/></svg>`;
+  wrap.innerHTML = svg;
+  wrap.dataset.left = left; wrap.dataset.span = W - left - right;
+}
+
+function taskColorFor(doc, taskType) {
+  const types = (doc.task_types || []).map(t => t.id);
+  return TASK_COLORS[Math.max(0, types.indexOf(taskType)) % TASK_COLORS.length];
+}
+
+function renderActionTable() {
+  const plan = S.plan; if (!plan) return;
+  const res = plan.time_resolution || 60;
+  const filter = document.getElementById('action-filter')?.value || '';
+  const info = planInfo(plan);
+  const acts = [...plan.actions].filter(a => !filter || a.agent_id === filter).sort((a, b) => a.start - b.start || a.agent_id.localeCompare(b.agent_id));
+  document.getElementById('action-table').innerHTML = `<table class="plan"><tr><th>Start</th><th>End</th><th>Agent</th><th>Action</th><th>From</th><th>To</th></tr>
+    ${acts.map(a => `<tr data-s="${a.start}" data-e="${a.end}" style="cursor:pointer" onclick="setPlanTime(${a.start})">
+      <td>${fmtTime(a.start, res)}</td><td>${fmtTime(a.end, res)}</td><td><span class="dot" style="background:${info.color(a.agent_id)}"></span>${esc(a.agent_id)}</td>
+      <td>${a.kind === 'move' ? '<span class="card-sub">move</span>' : `<b>${esc(a.task)}</b>`}</td><td>${esc(a.start_location)}</td><td>${esc(a.end_location)}</td></tr>`).join('')}</table>`;
+  highlightActionRows();
+}
+
+function highlightActionRows() {
+  const t = planMapState.t;
+  document.querySelectorAll('#action-table tr[data-s]').forEach(tr => tr.classList.toggle('now', Number(tr.dataset.s) <= t && t < Number(tr.dataset.e)));
+}
+
+// Where an agent is at time t (straight line between the action's locations), and what it does.
+function agentAt(plan, info, id, t) {
+  const acts = info.byAgent[id] || [];
+  const start = (plan.doc.agents || []).find(a => a.id === id)?.initial_location || acts[0]?.start_location;
+  let loc = start;
+  for (const a of acts) {
+    if (t < a.start) break;
+    if (t < a.end) {
+      const p = coordOf(plan.doc, a.start_location), q = coordOf(plan.doc, a.end_location);
+      const f = (t - a.start) / Math.max(1, a.end - a.start);
+      return { pos: p && q ? { x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f } : p || q, action: a };
+    }
+    loc = a.end_location;
+  }
+  return { pos: coordOf(plan.doc, loc), action: null, at: loc };
+}
+
+function renderPlanMap() {
+  const plan = S.plan, mv = planMapState.mv;
+  if (!plan || !mv) return;
+  const info = planInfo(plan), t = planMapState.t, ctx = mv.ctx;
+  mv.clear();
+  drawPaths(mv, plan.doc, { alpha: 0.35 });
+  // Trails: what each agent has done up to t.
+  for (const id of info.agentIds) {
+    ctx.save(); ctx.strokeStyle = info.color(id); ctx.lineCap = 'round';
+    for (const a of info.byAgent[id] || []) {
+      if (a.start > t) break;
+      const p = screenOf(mv, plan.doc, a.start_location), q0 = screenOf(mv, plan.doc, a.end_location);
+      if (!p || !q0) continue;
+      const f = Math.min(1, (t - a.start) / Math.max(1, a.end - a.start));
+      const q = { x: p.x + (q0.x - p.x) * f, y: p.y + (q0.y - p.y) * f };
+      ctx.globalAlpha = a.kind === 'move' ? 0.55 : 0.8; ctx.lineWidth = a.kind === 'move' ? 2 : 6;
+      ctx.setLineDash(a.kind === 'move' ? [4, 4] : []);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  drawLocations(mv, plan.doc, { labels: false, alpha: 0.8 });
+  // Agents.
+  for (const id of info.agentIds) {
+    const st = agentAt(plan, info, id, t);
+    if (!st.pos) continue;
+    const p = mv.toScreen(st.pos.x, st.pos.y);
+    const type = (plan.doc.agents || []).find(a => a.id === id)?.type;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.fillStyle = 'white'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = info.color(id); ctx.stroke();
+    ctx.font = '14px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(agentEmoji(type), p.x, p.y + 1);
+    ctx.font = 'bold 10px system-ui'; ctx.textBaseline = 'top'; ctx.lineWidth = 3; ctx.strokeStyle = 'white';
+    ctx.strokeText(id, p.x, p.y + 15); ctx.fillStyle = info.color(id); ctx.fillText(id, p.x, p.y + 15);
+    ctx.restore();
+    const now = document.getElementById(`agent-now-${id}`);
+    if (now) now.textContent = st.action ? (st.action.kind === 'move' ? `→ ${st.action.end_location}` : st.action.task) : `idle at ${st.at || '?'}`;
+  }
+}
+
+function setPlanTime(t) {
+  const plan = S.plan; if (!plan) return;
+  const info = planInfo(plan), res = plan.time_resolution || 60;
+  planMapState.t = Math.max(0, Math.min(info.end, t));
+  const range = document.getElementById('play-range'); if (range) range.value = planMapState.t;
+  const label = document.getElementById('play-time'); if (label) label.textContent = `${fmtTime(planMapState.t, res)} / ${fmtTime(info.end, res)}`;
+  const wrap = document.getElementById('gantt'), cur = document.getElementById('gantt-cursor');
+  if (wrap && cur) { const px = Number(wrap.dataset.left) + Number(wrap.dataset.span) * planMapState.t / info.end; cur.setAttribute('x1', px); cur.setAttribute('x2', px); }
+  renderPlanMap();
+  highlightActionRows();
+}
+
+function togglePlayback() { planMapState.playing ? stopPlayback() : startPlayback(); }
+function startPlayback() {
+  if (!S.plan) return;
+  const info = planInfo(S.plan);
+  if (planMapState.t >= info.end) planMapState.t = 0;
+  planMapState.playing = true; planMapState.last = performance.now();
+  document.getElementById('play-btn').textContent = '⏸';
+  const res = S.plan.time_resolution || 60;
+  const step = now => {
+    if (!planMapState.playing) return;
+    const dt = (now - planMapState.last) / 1000; planMapState.last = now;
+    setPlanTime(planMapState.t + dt * planMapState.speed * res / 60);
+    if (planMapState.t >= info.end) { stopPlayback(); return; }
+    planMapState.raf = requestAnimationFrame(step);
+  };
+  planMapState.raf = requestAnimationFrame(step);
+}
+function stopPlayback() {
+  planMapState.playing = false; cancelAnimationFrame(planMapState.raf);
+  const b = document.getElementById('play-btn'); if (b) b.textContent = '▶';
+}
+
+function attachPlanMapEvents(mv) {
+  mv.canvas.addEventListener('wheel', e => { e.preventDefault(); const p = mv.eventXY(e); mv.zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y); renderPlanMap(); }, { passive: false });
+  mv.canvas.addEventListener('mousedown', e => {
+    const p = mv.eventXY(e);
+    const pan = { sx: p.x, sy: p.y, ox: mv.ox, oy: mv.oy };
+    const move = ev => { const q = mv.eventXY(ev); mv.ox = pan.ox + q.x - pan.sx; mv.oy = pan.oy + q.y - pan.sy; renderPlanMap(); };
+    const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+    window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+  });
+  mv.canvas.addEventListener('dblclick', () => { mv.fit(locationPoints(S.plan.doc), 40); renderPlanMap(); });
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// PARETO VIEW (EvoChecker: alternative plans with task retries)
+// ══════════════════════════════════════════════════════════════════════
+const P = {
+  config: null,       // EVOLUTION_PARAMS shown in the form
+  configFile: '',
+  configDirty: false,
+  configError: '',    // why the settings could not be loaded
+  saved: null,        // SavedPareto of the open mission
+  savedFor: null,     // mission path of `saved`
+  selected: null,     // paretoSolutionId of the selected solution
+  run: null,          // last ParetoRunOut
+  poll: null,         // polling timer while a run is in progress
+};
+const CONFIG_FIELDS = [
+  ['POPULATION_SIZE', 'Population size', 'int'],
+  ['MAX_EVALUATIONS', 'Max evaluations', 'int'],
+  ['TIME_LIMIT_SECONDS', 'Time limit (s)', 'num'],
+];
+
+const missionInfo = () => S.missions.find(m => m.path === S.path);
+const paretoRunning = () => P.run?.state === 'running';
+
+// Which step the header button offers: load the problem, save it, plan it, or generate the front.
+function paretoStepKind() {
+  if (!S.doc || !S.path) return 'load';
+  if (S.dirty) return 'save';
+  if (!missionInfo()?.has_plan) return 'plan';
+  return 'pareto';
+}
+
+function renderParetoStep() {
+  const button = document.getElementById('pareto-step');
+  if (!button) return;
+  const kind = paretoStepKind();
+  const labels = {
+    load: ['📂 Load a planning problem', 'Open or create a planning problem in the editor'],
+    save: ['💾 Save the planning problem', 'The Pareto front is made from the saved mission file and its saved plan'],
+    plan: ['▶ Generate a deterministic plan', 'Run the planner and save plan.txt next to the mission'],
+    pareto: ['◆ Generate Pareto front', 'Run EvoChecker on the saved plan with the settings on the left'],
+  };
+  const running = paretoRunning();
+  const planning = !!S.solving && kind === 'plan';
+  button.innerHTML = running && kind === 'pareto' ? '<span class="spinner"></span>Generating…'
+    : planning ? '<span class="spinner"></span>Planning…' : labels[kind][0];
+  button.title = labels[kind][1];
+  button.disabled = (running && kind === 'pareto') || planning;
+}
+
+async function paretoStep() {
+  const kind = paretoStepKind();
+  if (kind === 'load') { switchView('problem'); toast('Open a mission (📂 Open) or create one (✚ New)'); return; }
+  if (kind === 'save') { await saveMission(); renderParetoStep(); return; }
+  if (kind === 'plan') {
+    switchView('plan');
+    document.getElementById('opt-save').checked = true;
+    await runPlanner();
+    await refreshMissionList(S.path);
+    return;
+  }
+  await startParetoRun();
+}
+
+async function openParetoView() {
+  setFileLabel();
+  if (!P.config) await loadParetoConfig();
+  else renderParetoConfig();
+  try { P.run = await api('GET', '/api/pareto/runs/current'); } catch (err) { P.run = null; }
+  if (paretoRunning()) startParetoPolling();
+  if (S.path !== P.savedFor) await loadSavedPareto();
+  renderParetoStatus();
+  renderParetoStep();
+  renderParetoMain();
+}
+
+// ── Settings (config.json) ──
+async function loadParetoConfig() {
+  try {
+    const out = await api('GET', '/api/pareto/config');
+    P.config = out.evolution_params; P.configFile = out.config_file; P.configDirty = false; P.configError = '';
+  } catch (err) {
+    P.config = null;
+    // "Not Found" without a message: the running server predates the Pareto routes.
+    P.configError = err.status === 404 && err.message === 'Not Found'
+      ? 'The planner server does not know the Pareto front routes: it runs older code than this page. Restart the server (e.g. restart the notebook kernel and run the server cell again), then reload this page.'
+      : err.message;
+  }
+  renderParetoConfig();
+}
+
+async function saveParetoConfig() {
+  try {
+    const out = await api('PUT', '/api/pareto/config', P.config);
+    P.config = out.evolution_params; P.configDirty = false;
+    toast(`Saved ${out.config_file}`);
+  } catch (err) { toast(err.message, true); }
+  renderParetoConfig();
+}
+
+function setParetoConfig(key, raw, kind) {
+  const value = kind === 'int' ? parseInt(raw, 10) : Number(raw);
+  P.config[key] = Number.isNaN(value) ? raw : value;
+  P.configDirty = true;
+  renderParetoConfig();
+}
+
+function renderParetoConfig() {
+  const box = document.getElementById('pareto-config');
+  if (!P.config) {
+    box.innerHTML = `<div class="card-title">Evolution parameters</div>
+      <p class="plan-msg" style="color:#fca5a5;word-break:break-word">${esc(P.configError || 'config.json could not be read.')}</p>
+      <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn btn-secondary btn-sm" onclick="loadParetoConfig()">Retry</button></div>`;
+    return;
+  }
+  const field = ([key, label, kind]) => {
+    const change = `onchange="setParetoConfig(${arg(key)}, this.value, ${arg(kind)})"`;
+    return `<div class="fg" title="EVOLUTION_PARAMS.${esc(key)}"><label>${label}</label>
+      <input type="number" ${kind === 'num' ? 'step="any"' : ''} min="1" value="${esc(P.config[key] ?? '')}" ${change}></div>`;
+  };
+  box.innerHTML = `
+    <div class="card-title">Evolution parameters${P.configDirty ? ' <span style="color:#fb923c">● not saved</span>' : ''}</div>
+    <p class="note" style="margin:4px 0 8px;word-break:break-all"><code>EVOLUTION_PARAMS</code> of <code>${esc(P.configFile)}</code>. A run uses the values shown here; save them to keep them in config.json.</p>
+    <div style="display:flex;flex-direction:column;gap:6px">${CONFIG_FIELDS.map(field).join('')}</div>
+    <div class="row" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" onclick="loadParetoConfig()" title="Read config.json again">Revert</button>
+      <button class="btn btn-primary btn-sm" onclick="saveParetoConfig()">💾 Save to config.json</button>
+    </div>`;
+}
+
+// ── Runs ──
+async function startParetoRun() {
+  if (!P.config) { toast(P.configError || 'The evolution parameters are not loaded', true); return; }
+  try {
+    P.run = await api('POST', '/api/pareto/runs', { mission_path: S.path, evolution_params: P.config });
+    startParetoPolling();
+  } catch (err) { toast(err.message, true); }
+  renderParetoStatus();
+  renderParetoStep();
+}
+
+function startParetoPolling() {
+  clearInterval(P.poll);
+  P.poll = setInterval(pollParetoRun, 2000);
+}
+
+async function pollParetoRun() {
+  try { P.run = await api('GET', '/api/pareto/runs/current'); }
+  catch (err) { clearInterval(P.poll); toast(err.message, true); return; }
+  if (!paretoRunning()) {
+    clearInterval(P.poll);
+    if (P.run.state === 'done') {
+      toast(`Pareto front ready: ${P.run.message}`);
+      if (P.run.mission_path === S.path) { P.selected = null; await loadSavedPareto(); renderParetoMain(); }
+    } else toast('EvoChecker failed: see the status on the left', true);
+  }
+  renderParetoStatus();
+  renderParetoStep();
+}
+
+function renderParetoStatus() {
+  const box = document.getElementById('pareto-status');
+  const run = P.run;
+  const steps = [
+    ['Planning problem loaded', !!(S.doc && S.path), S.path || 'none'],
+    ['Planning problem saved', !!(S.path && !S.dirty), S.dirty ? 'unsaved changes' : ''],
+    ['Deterministic plan saved', !!missionInfo()?.has_plan, ''],
+    ['Pareto front saved', !!(P.saved && P.savedFor === S.path), P.saved?.plan_is_newer ? 'older than the plan' : ''],
+  ];
+  let html = `<div class="card-title">Progress</div><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${steps.map(([label, ok, extra]) =>
+    `<div class="note" style="font-size:11px;word-break:break-all;color:${ok ? '#6ee7b7' : '#94a3b8'}">${ok ? '✓' : '○'} ${label}${extra ? ` <span class="card-sub">(${esc(extra)})</span>` : ''}</div>`).join('')}</div>`;
+  if (run && run.state !== 'idle') {
+    const color = { running: '#93c5fd', done: '#6ee7b7', error: '#fca5a5' }[run.state];
+    const head = run.state === 'running' ? `<span class="spinner"></span>Running for ${fmt(run.elapsed, 0)} s` : run.state === 'done' ? `✓ Done in ${fmt(run.elapsed, 1)} s` : '✕ Failed';
+    html += `<div style="margin-top:10px;padding-top:8px;border-top:1px solid #2d3748">
+      <div class="card-sub" style="word-break:break-all">Last run · ${esc(run.mission_path)}</div>
+      <div style="color:${color};margin-top:4px;font-size:12px">${head}</div>
+      ${run.message ? `<p class="note" style="margin-top:4px;color:${run.state === 'error' ? '#fca5a5' : '#94a3b8'};word-break:break-word">${esc(run.message)}</p>` : ''}
+      ${run.log_tail.length ? `<details ${run.state === 'error' ? 'open' : ''}><summary>EvoChecker log (last lines)</summary><div class="log-tail">${esc(run.log_tail.join('\n'))}</div></details>` : ''}
+    </div>`;
+  }
+  box.innerHTML = html;
+}
+
+// ── Saved front ──
+async function loadSavedPareto() {
+  P.saved = null; P.savedFor = S.path;
+  if (!S.path) return;
+  try { P.saved = await api('GET', `/api/pareto/saved?mission_path=${encodeURIComponent(S.path)}`); }
+  catch (err) { if (err.status !== 404) toast(err.message, true); }
+  if (P.saved && !P.saved.alternatives.pareto.some(s => s.paretoSolutionId === P.selected)) P.selected = bestParetoSolution()?.paretoSolutionId ?? null;
+}
+
+// Lowest expected time among the solutions that meet the minimum probability of success.
+function bestParetoSolution() {
+  const feasible = (P.saved?.alternatives.pareto || []).filter(s => s.QoS.meetsMinProbability);
+  return feasible.reduce((best, s) => (!best || s.QoS.cost < best.QoS.cost ? s : best), null);
+}
+
+function selectParetoSolution(id) { P.selected = id; renderParetoMain(); }
+
+function renderParetoMain() {
+  const main = document.getElementById('pareto-main');
+  if (!P.saved || P.savedFor !== S.path) {
+    const next = { load: 'Load a planning problem', save: 'Save the planning problem', plan: 'Generate a deterministic plan', pareto: 'Generate the Pareto front' }[paretoStepKind()];
+    main.innerHTML = `<div class="card"><div class="card-title">No Pareto front yet</div>
+      <p class="plan-msg" style="margin-top:6px">EvoChecker searches the number of retries allowed for each task of the saved plan, trading the
+      <b>probability of mission success</b> against the <b>expected time</b>. Next step: <b>${next}</b> (button at the top right).</p></div>`;
+    return;
+  }
+  const alt = P.saved.alternatives;
+  const best = bestParetoSolution();
+  const sel = alt.pareto.find(s => s.paretoSolutionId === P.selected);
+  const totalRetries = s => s.tasksRetries.reduce((n, r) => n + r.maxRetry, 0);
+  const rows = alt.pareto.map(s => `<tr class="click ${s === sel ? 'sel' : ''}" onclick="selectParetoSolution(${s.paretoSolutionId})">
+      <td>#${s.paretoSolutionId}${s === best ? ' <span class="tag" style="color:#fbbf24">best</span>' : ''}</td><td>${fmt(s.QoS.probabilitySucc, 4)}</td>
+      <td>${fmt(s.QoS.cost, 2)}</td><td>${s.QoS.meetsMinProbability ? '<span style="color:#6ee7b7">✓</span>' : '<span style="color:#f87171">✕</span>'}</td><td>${totalRetries(s)}</td></tr>`).join('');
+  const retries = sel ? sel.tasksRetries.map(r => `<tr><td style="white-space:nowrap"><span class="dot" style="background:${AGENT_COLORS[agentIndex(r.agent) % AGENT_COLORS.length]}"></span>${esc(r.agent)}</td>
+      <td>${esc(r.task)}</td><td>${r.maxRetry}</td></tr>`).join('') : '';
+  main.innerHTML = `
+    ${P.saved.plan_is_newer ? '<div class="issue warning">The saved plan is newer than this Pareto front: generate the front again to match the plan.</div>' : ''}
+    <div class="plan-metrics">
+      <div class="card plan-metric"><div class="card-sub">Solutions</div><div class="value">${alt.pareto.length}</div></div>
+      <div class="card plan-metric"><div class="card-sub">Meet min P(success)</div><div class="value">${alt.pareto.filter(s => s.QoS.meetsMinProbability).length}</div></div>
+      <div class="card plan-metric"><div class="card-sub">Min P(success)</div><div class="value">${fmt(alt.minProbability, 3)}</div></div>
+      <div class="card plan-metric"><div class="card-sub">Best expected time</div><div class="value">${best ? `${fmt(best.QoS.cost, 1)} min` : '–'}</div></div>
+    </div>
+    <div class="card pareto-chart"><div class="card-title">Pareto front</div>
+      <p class="note">Each point is a retry configuration of the plan. Click a point (or a row below) to see its retries.</p>
+      <div id="pareto-svg" style="margin-top:6px"></div>
+      <div class="pareto-legend">
+        <span><span class="dot" style="background:#3b82f6"></span>meets the minimum probability</span>
+        <span><span class="dot" style="background:#64748b"></span>below the minimum</span>
+        <span><span class="dot" style="background:transparent;border:2px solid #f59e0b"></span>best (lowest expected time meeting the minimum)</span>
+        <span><span style="color:#f59e0b">┆</span> min P(success) = ${fmt(alt.minProbability, 3)}</span>
+      </div>
+    </div>
+    <div class="plan-split">
+      <div class="card"><div class="card-title">Solutions</div>
+        <div class="scroll-box" style="margin-top:6px"><table class="plan"><tr><th>Solution</th><th>P(success)</th><th>Expected time (min)</th><th>Min P</th><th>Total retries</th></tr>${rows}</table></div></div>
+      <div class="card"><div class="card-title">${sel ? `Solution #${sel.paretoSolutionId}: retries per task` : 'Select a solution'}</div>
+        ${sel ? `<p class="note">P(success) = ${fmt(sel.QoS.probabilitySucc, 4)} · expected time = ${fmt(sel.QoS.cost, 2)} min. Max retry = retries allowed after the first failed attempt.</p>
+        <div class="scroll-box" style="margin-top:6px"><table class="plan"><tr><th>Agent</th><th>Task</th><th>Max retry</th></tr>${retries}</table></div>` : ''}</div>
+    </div>
+    ${sel ? `<div class="card"><details open><summary>Solution #${sel.paretoSolutionId} as JSON (with retries)</summary><pre>${esc(JSON.stringify(sel, null, 2))}</pre></details></div>` : ''}
+    <div class="card"><details><summary>Whole file as JSON (plan and all solutions) — ${esc(P.saved.alternatives_file)}</summary><pre>${esc(JSON.stringify(alt, null, 2))}</pre></details></div>`;
+  renderParetoChart();
+}
+
+function agentIndex(id) {
+  const ids = (S.doc?.agents || []).map(a => a.id);
+  return Math.max(0, ids.indexOf(id));
+}
+
+// Round tick values covering [lo, hi], about `count` of them.
+function niceTicks(lo, hi, count = 6) {
+  const span = hi - lo || 1;
+  const raw = span / count, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => s >= raw) || 10 * mag;
+  const ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) ticks.push(Number(v.toFixed(10)));
+  return ticks;
+}
+
+// Pareto front chart in the element `wrapId`; clicking a point calls the function named `onSelect`.
+function renderParetoChart(wrapId = 'pareto-svg', alt = P.saved?.alternatives, selected = P.selected,
+                           best = bestParetoSolution(), onSelect = 'selectParetoSolution') {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap || !alt) return;
+  const pts = alt.pareto;
+  const W = Math.max(420, wrap.clientWidth), H = 360, L = 64, R = 18, T = 14, B = 46;
+  const xs = pts.map(s => s.QoS.probabilitySucc).concat([alt.minProbability]);
+  const ys = pts.map(s => s.QoS.cost);
+  const pad = (lo, hi, f) => { const d = (hi - lo) || Math.abs(hi) * 0.05 || 1; return [lo - d * f, hi + d * f]; };
+  let [x0, x1] = pad(Math.min(...xs), Math.max(...xs), 0.08); x1 = Math.min(x1, 1.0005);
+  const [y0, y1] = ys.length ? pad(Math.min(...ys), Math.max(...ys), 0.1) : [0, 1];
+  const sx = v => L + (W - L - R) * (v - x0) / (x1 - x0);
+  const sy = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+  let svg = `<svg width="${W}" height="${H}">`;
+  svg += `<rect x="${L}" y="${T}" width="${Math.max(0, sx(alt.minProbability) - L)}" height="${H - T - B}" fill="#7f1d1d" opacity=".15"/>`;
+  for (const v of niceTicks(x0, x1)) if (v >= x0 && v <= x1) svg += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H - B}" stroke="#2d3748"/><text x="${sx(v)}" y="${H - B + 14}" text-anchor="middle">${fmt(v, 4)}</text>`;
+  for (const v of niceTicks(y0, y1)) if (v >= y0 && v <= y1) svg += `<line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}" stroke="#2d3748"/><text x="${L - 6}" y="${sy(v) + 3}" text-anchor="end">${fmt(v, 2)}</text>`;
+  svg += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#475569"/><line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#475569"/>`;
+  svg += `<line x1="${sx(alt.minProbability)}" x2="${sx(alt.minProbability)}" y1="${T}" y2="${H - B}" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  svg += `<text class="axis-title" x="${L + (W - L - R) / 2}" y="${H - 8}" text-anchor="middle">Probability of mission success</text>`;
+  svg += `<text class="axis-title" transform="translate(14 ${T + (H - T - B) / 2}) rotate(-90)" text-anchor="middle">Expected time (min)</text>`;
+  const line = [...pts].sort((a, b) => a.QoS.probabilitySucc - b.QoS.probabilitySucc).map(s => `${sx(s.QoS.probabilitySucc)},${sy(s.QoS.cost)}`).join(' ');
+  if (pts.length > 1) svg += `<polyline points="${line}" fill="none" stroke="#334155" stroke-width="1.5"/>`;
+  for (const s of pts) {
+    const cx = sx(s.QoS.probabilitySucc), cy = sy(s.QoS.cost), isSel = s.paretoSolutionId === selected;
+    if (s === best) svg += `<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="#f59e0b" stroke-width="2"/>`;
+    const tip = `Solution #${s.paretoSolutionId}\nP(success) = ${fmt(s.QoS.probabilitySucc, 4)}\nExpected time = ${fmt(s.QoS.cost, 2)} min`;
+    svg += `<circle class="pt" cx="${cx}" cy="${cy}" r="${isSel ? 7 : 5}" fill="${s.QoS.meetsMinProbability ? '#3b82f6' : '#64748b'}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="2" onclick="${onSelect}(${s.paretoSolutionId})"><title>${esc(tip)}</title></circle>`;
+  }
+  wrap.innerHTML = svg + '</svg>';
+}
+
+window.addEventListener('resize', () => {
+  editorMap.resize(); renderEditor();
+  if (P.saved && document.getElementById('view-pareto').classList.contains('active')) renderParetoChart();
+  if (R.saved && document.getElementById('view-retries').classList.contains('active')) { renderRetriesChart(); renderRetryGantt(); }
+  if (S.plan && document.getElementById('view-plan').classList.contains('active') && planMapState.mv) {
+    planMapState.mv.resize(); renderGantt(); setPlanTime(planMapState.t);
+  }
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// PARETO FRONT WITH RETRIES (CP check: only the solutions that meet every mission constraint)
+// ══════════════════════════════════════════════════════════════════════
+const R = {
+  saved: null,      // SavedRetries of the open mission (only the solutions that passed)
+  savedFor: null,   // mission path of `saved`
+  selected: null,   // paretoSolutionId of the selected solution
+  checking: false,  // a CP check is running
+};
+const RETRY_COLORS = { task: '#3b82f6', retry: '#f97316', move: '#64748b', deadline: '#f87171' };
+
+// Same steps as the Pareto view, then the CP check once a Pareto front is saved.
+function retriesStepKind() {
+  const kind = paretoStepKind();
+  if (kind !== 'pareto') return kind;
+  return P.saved && P.savedFor === S.path ? 'check' : 'pareto';
+}
+
+function renderRetriesStep() {
+  const button = document.getElementById('retries-step');
+  if (!button) return;
+  const kind = retriesStepKind();
+  const labels = {
+    load: ['📂 Load a planning problem', 'Open or create a planning problem in the editor'],
+    save: ['💾 Save the planning problem', 'The check uses the saved mission file and its saved Pareto front'],
+    plan: ['▶ Generate a deterministic plan', 'Run the planner and save plan.txt next to the mission'],
+    pareto: ['◆ Generate Pareto front', 'Go to the Pareto front view and run EvoChecker first'],
+    check: ['✓ Check retries with CP', 'Recompute the plan of every Pareto solution with all its retries and check the mission constraints'],
+  };
+  button.innerHTML = R.checking ? '<span class="spinner"></span>Checking…'
+    : S.solving && kind === 'plan' ? '<span class="spinner"></span>Planning…' : labels[kind][0];
+  button.title = labels[kind][1];
+  button.disabled = R.checking || (!!S.solving && kind === 'plan');
+}
+
+async function retriesStep() {
+  const kind = retriesStepKind();
+  if (kind === 'pareto') { switchView('pareto'); return; }
+  if (kind === 'check') { await runRetryCheck(); return; }
+  await paretoStep();
+  renderRetriesStep();
+}
+
+async function openRetriesView() {
+  setFileLabel();
+  if (S.path !== P.savedFor) await loadSavedPareto();
+  if (S.path !== R.savedFor) await loadSavedRetries();
+  renderRetriesStatus();
+  renderRetriesStep();
+  renderRetriesMain();
+}
+
+async function loadSavedRetries() {
+  R.saved = null; R.savedFor = S.path;
+  if (!S.path) return;
+  try { R.saved = await api('GET', `/api/pareto/retries/saved?mission_path=${encodeURIComponent(S.path)}`); }
+  catch (err) { if (err.status !== 404) toast(err.message, true); }
+  keepRetrySelection();
+}
+
+async function runRetryCheck() {
+  R.checking = true;
+  renderRetriesStep(); renderRetriesStatus();
+  try {
+    R.saved = await api('POST', '/api/pareto/retries/check', { mission_path: S.path });
+    R.savedFor = S.path;
+    keepRetrySelection();
+    toast(`CP check: ${R.saved.passed} of ${R.saved.checked} solutions meet every constraint`);
+  } catch (err) { toast(err.message, true); }
+  finally {
+    R.checking = false;
+    renderRetriesStep(); renderRetriesStatus(); renderRetriesMain();
+  }
+}
+
+// Keep the selected solution if it passed, else select the best one.
+function keepRetrySelection() {
+  const solutions = R.saved?.alternatives.pareto || [];
+  if (!solutions.some(s => s.paretoSolutionId === R.selected)) R.selected = bestRetrySolution()?.paretoSolutionId ?? null;
+}
+
+// Lowest expected time among the passed solutions that meet the minimum probability of success.
+function bestRetrySolution() {
+  const feasible = (R.saved?.alternatives.pareto || []).filter(s => s.QoS.meetsMinProbability);
+  return feasible.reduce((best, s) => (!best || s.QoS.cost < best.QoS.cost ? s : best), null);
+}
+
+function selectRetrySolution(id) { R.selected = id; renderRetriesMain(); }
+
+function renderRetriesStatus() {
+  const box = document.getElementById('retries-status');
+  const checked = !!(R.saved && R.savedFor === S.path);
+  const steps = [
+    ['Planning problem loaded', !!(S.doc && S.path), S.path || 'none'],
+    ['Planning problem saved', !!(S.path && !S.dirty), S.dirty ? 'unsaved changes' : ''],
+    ['Deterministic plan saved', !!missionInfo()?.has_plan, ''],
+    ['Pareto front saved', !!(P.saved && P.savedFor === S.path), ''],
+    ['Retries checked with CP', checked, checked ? `${R.saved.passed} of ${R.saved.checked} pass${R.saved.front_is_newer ? ', older than the Pareto front' : ''}` : ''],
+  ];
+  box.innerHTML = `<div class="card-title">Progress</div><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${steps.map(([label, ok, extra]) =>
+    `<div class="note" style="font-size:11px;word-break:break-all;color:${ok ? '#6ee7b7' : '#94a3b8'}">${ok ? '✓' : '○'} ${label}${extra ? ` <span class="card-sub">(${esc(extra)})</span>` : ''}</div>`).join('')}</div>
+    ${R.checking ? '<div style="margin-top:10px;color:#93c5fd;font-size:12px"><span class="spinner"></span>Checking every Pareto solution…</div>' : ''}`;
+}
+
+function renderRetriesMain() {
+  const main = document.getElementById('retries-main');
+  if (!R.saved || R.savedFor !== S.path) {
+    const next = { load: 'Load a planning problem', save: 'Save the planning problem', plan: 'Generate a deterministic plan',
+      pareto: 'Generate the Pareto front', check: 'Check retries with CP' }[retriesStepKind()];
+    main.innerHTML = `<div class="card"><div class="card-title">No CP check yet</div>
+      <p class="plan-msg" style="margin-top:6px">Retries take time: the plan of each Pareto solution, with all its retries, may no longer meet
+      the mission constraints. Next step: <b>${next}</b> (button at the top right).</p></div>`;
+    return;
+  }
+  const alt = R.saved.alternatives;
+  const best = bestRetrySolution();
+  const sel = alt.pareto.find(s => s.paretoSolutionId === R.selected);
+  const rows = alt.pareto.map(s => `<tr class="click ${s === sel ? 'sel' : ''}" onclick="selectRetrySolution(${s.paretoSolutionId})">
+      <td>#${s.paretoSolutionId}${s === best ? ' <span class="tag" style="color:#fbbf24">best</span>' : ''}</td><td>${fmt(s.QoS.probabilitySucc, 4)}</td>
+      <td>${fmt(s.QoS.cost, 2)}</td><td>${fmt(s.retryCheck.timespan, 1)}</td><td>${s.retryCheck.totalRetries}</td></tr>`).join('');
+  main.innerHTML = `
+    ${R.saved.front_is_newer ? '<div class="issue warning">The Pareto front is newer than this check: check the retries again to match it.</div>' : ''}
+    <div class="plan-metrics">
+      <div class="card plan-metric"><div class="card-sub">Solutions checked</div><div class="value">${R.saved.checked}</div></div>
+      <div class="card plan-metric"><div class="card-sub">Meet all constraints</div><div class="value">${R.saved.passed}</div></div>
+      <div class="card plan-metric"><div class="card-sub">Min P(success)</div><div class="value">${fmt(alt.minProbability, 3)}</div></div>
+      <div class="card plan-metric"><div class="card-sub">Best expected time</div><div class="value">${best ? `${fmt(best.QoS.cost, 1)} min` : '–'}</div></div>
+    </div>
+    ${alt.pareto.length ? '' : `<div class="issue warning">None of the ${R.saved.checked} Pareto solutions meets every mission constraint with all its retries.
+      See <code>${esc(R.saved.alternatives_file)}</code> for the violations of each solution.</div>`}
+    <div class="card pareto-chart"><div class="card-title">Pareto front (solutions that pass the CP check)</div>
+      <p class="note">Each point is a retry configuration whose plan, with every retry, still meets the mission constraints. Click a point (or a row below) to see its plan.</p>
+      <div id="retries-svg" style="margin-top:6px"></div>
+      <div class="pareto-legend">
+        <span><span class="dot" style="background:#3b82f6"></span>meets the minimum probability</span>
+        <span><span class="dot" style="background:#64748b"></span>below the minimum</span>
+        <span><span class="dot" style="background:transparent;border:2px solid #f59e0b"></span>best (lowest expected time meeting the minimum)</span>
+        <span><span style="color:#f59e0b">┆</span> min P(success) = ${fmt(alt.minProbability, 3)}</span>
+      </div>
+    </div>
+    <div class="plan-split">
+      <div class="card"><div class="card-title">Solutions</div>
+        <div class="scroll-box" style="margin-top:6px"><table class="plan"><tr><th>Solution</th><th>P(success)</th><th>Expected time (min)</th><th>Timespan with retries (min)</th><th>Total retries</th></tr>${rows}</table></div></div>
+      <div class="card">${sel ? retrySolutionDetails(sel) : '<div class="card-title">Select a solution</div>'}</div>
+    </div>
+    ${sel ? `<div class="card"><div class="card-title">Solution #${sel.paretoSolutionId}: plan with every retry</div>
+      <div class="pareto-legend" style="margin:4px 0 6px">
+        <span><span class="dot" style="background:${RETRY_COLORS.task}"></span>task</span>
+        <span><span class="dot" style="background:${RETRY_COLORS.retry}"></span>retry</span>
+        <span><span class="dot" style="background:${RETRY_COLORS.move}"></span>move</span>
+        <span><span style="color:${RETRY_COLORS.deadline}">┆</span> max_duration = ${fmt(sel.retryCheck.maxDuration, 1)} min</span>
+      </div>
+      <div class="gantt-wrap" id="retries-gantt"></div></div>
+      <div class="card"><details><summary>Solution #${sel.paretoSolutionId} as JSON (with the CP check)</summary><pre>${esc(JSON.stringify(sel, null, 2))}</pre></details></div>` : ''}`;
+  renderRetriesChart();
+  renderRetryGantt();
+}
+
+function renderRetriesChart() {
+  if (R.saved) renderParetoChart('retries-svg', R.saved.alternatives, R.selected, bestRetrySolution(), 'selectRetrySolution');
+}
+
+// Outcome of the check, then the retries per task of a solution.
+function retrySolutionDetails(sel) {
+  const check = sel.retryCheck;
+  const soft = check.violations.filter(v => !v.hard);
+  const retries = sel.tasksRetries.map(r => `<tr><td style="white-space:nowrap"><span class="dot" style="background:${AGENT_COLORS[agentIndex(r.agent) % AGENT_COLORS.length]}"></span>${esc(r.agent)}</td>
+      <td>${esc(r.task)}</td><td>${r.maxRetry}</td></tr>`).join('');
+  return `<div class="card-title">Solution #${sel.paretoSolutionId}: retries per task</div>
+    <p class="note">P(success) = ${fmt(sel.QoS.probabilitySucc, 4)} · expected time = ${fmt(sel.QoS.cost, 2)} min ·
+    timespan with every retry = ${fmt(check.timespan, 2)} min (max_duration ${fmt(check.maxDuration, 1)} min) · solver ${esc(check.status)} in ${fmt(check.solveTime, 1)} s.</p>
+    ${soft.length ? `<div class="issue warning" style="margin-top:6px">${soft.length} task run(s) end after max_duration, allowed by the soft deadline:
+      ${soft.map(v => esc(v.tasks.join(', '))).join('; ')}</div>` : ''}
+    <div class="scroll-box" style="margin-top:6px"><table class="plan"><tr><th>Agent</th><th>Task</th><th>Max retry</th></tr>${retries}</table></div>`;
+}
+
+// Gantt chart of the selected solution's plan with retries (times in plan units).
+function renderRetryGantt() {
+  const wrap = document.getElementById('retries-gantt');
+  const sel = R.saved?.alternatives.pareto.find(s => s.paretoSolutionId === R.selected);
+  if (!wrap || !sel) return;
+  const plan = sel.retryCheck.plan, res = R.saved.alternatives.timeResolution || 60;
+  const agentIds = [...new Set(plan.map(a => a.agent))].sort((a, b) => agentIndex(a) - agentIndex(b));
+  const deadline = sel.retryCheck.maxDuration * res;
+  const end = Math.max(1, deadline, ...plan.map(a => a.end));
+  const W = Math.max(600, wrap.clientWidth), left = 110, right = 16, rowH = 26, top = 22;
+  const H = top + agentIds.length * rowH + 6;
+  const x = u => left + (W - left - right) * u / end;
+  const minutes = end / res;
+  const step = [1, 2, 5, 10, 15, 30, 60, 120, 240, 480].find(s => minutes / s <= 12) || 960;
+  let svg = `<svg class="gantt" width="${W}" height="${H}">`;
+  for (let m = 0; m <= minutes + 1e-9; m += step) {
+    const px = x(m * res);
+    svg += `<line x1="${px}" x2="${px}" y1="${top - 4}" y2="${H}" stroke="#2d3748"/><text x="${px}" y="12" text-anchor="middle">${m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` : `${m}m`}</text>`;
+  }
+  agentIds.forEach((id, r) => {
+    const y = top + r * rowH;
+    svg += `<text class="lbl" x="6" y="${y + rowH / 2 + 4}"><tspan fill="${AGENT_COLORS[agentIndex(id) % AGENT_COLORS.length]}">●</tspan> ${esc(id)}</text>`;
+    for (const a of plan.filter(step => step.agent === id)) {
+      const x0 = x(a.start), w = Math.max(1.5, x(a.end) - x0);
+      const tip = `${a.name === 'move' ? 'move' : a.taskId}: ${a.initialLocation} → ${a.endLocation}\n${fmtTime(a.start, res)} – ${fmtTime(a.end, res)}`;
+      if (a.name === 'move') { svg += `<rect x="${x0}" y="${y + rowH / 2 - 2}" width="${w}" height="4" fill="${RETRY_COLORS.move}" rx="1"><title>${esc(tip)}</title></rect>`; continue; }
+      const color = String(a.taskId).includes('#retry') ? RETRY_COLORS.retry : RETRY_COLORS.task;
+      svg += `<rect class="task" x="${x0}" y="${y + 4}" width="${w}" height="${rowH - 8}" fill="${color}" stroke="#0f1117" stroke-width="0.5" rx="3"><title>${esc(tip)}</title></rect>`;
+      if (w > 60) svg += `<text x="${x0 + 4}" y="${y + rowH / 2 + 3}" style="fill:#0f1117;pointer-events:none">${esc(String(a.taskId).slice(0, Math.floor(w / 6)))}</text>`;
+    }
+  });
+  svg += `<line x1="${x(deadline)}" x2="${x(deadline)}" y1="${top - 6}" y2="${H}" stroke="${RETRY_COLORS.deadline}" stroke-dasharray="5 4" stroke-width="1.5"/></svg>`;
+  wrap.innerHTML = svg;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// EXPLANATION VIEW (a solution that passed the CP check, explained by a local model through Ollama)
+// ══════════════════════════════════════════════════════════════════════
+const E = {
+  options: null,        // ExplanationOptions: allowed values of the preferences, and the defaults
+  prefs: null,          // UserPreferences shown in the form
+  prefsFor: null,       // mission path of `prefs`
+  status: null,         // ModelStatus of the explanation model
+  checkingModel: false,
+  selected: null,       // paretoSolutionId to explain
+  current: null,        // last Explanation generated for the open mission
+  saved: [],            // SavedExplanation list of the open mission, newest first
+  savedFor: null,       // mission path of `saved`
+  generating: false,
+};
+const PREF_FIELDS = [
+  ['role', 'Role', 'roles'],
+  ['tone', 'Tone', 'tones'],
+  ['format', 'Format', 'formats'],
+  ['level_of_detail', 'Level of detail', 'levels_of_detail'],
+];
+const DEFAULT_PREFS = { role: 'domain-expert', tone: 'formal', format: 'paragraphs', level_of_detail: 'medium' };
+
+// Solutions that passed the CP check of the open mission.
+const explainSolutions = () => (R.saved && R.savedFor === S.path ? R.saved.alternatives.pareto : []);
+
+// Same steps as the retries view, then the explanation once some solution passed the CP check.
+function explainStepKind() {
+  const kind = retriesStepKind();
+  if (kind !== 'check') return kind;
+  if (!(R.saved && R.savedFor === S.path)) return 'check';
+  return explainSolutions().length ? 'explain' : 'none';
+}
+
+function renderExplainStep() {
+  const button = document.getElementById('explain-step');
+  if (!button) return;
+  const kind = explainStepKind();
+  const labels = {
+    load: ['📂 Load a planning problem', 'Open or create a planning problem in the editor'],
+    save: ['💾 Save the planning problem', 'The explanation uses the saved mission file and its saved CP check'],
+    plan: ['▶ Generate a deterministic plan', 'Run the planner and save plan.txt next to the mission'],
+    pareto: ['◆ Generate Pareto front', 'Go to the Pareto front view and run EvoChecker first'],
+    check: ['✓ Check retries with CP', 'Go to the Pareto front with retries view and check the solutions first'],
+    none: ['✓ Check retries with CP', 'No solution passed the CP check: there is nothing to explain'],
+    explain: ['💬 Generate explanation', 'Explain the selected solution with the local model; saved as output_<name>/explanation_<n>.md'],
+  };
+  button.innerHTML = E.generating ? '<span class="spinner"></span>Explaining…'
+    : S.solving && kind === 'plan' ? '<span class="spinner"></span>Planning…' : labels[kind][0];
+  button.title = labels[kind][1];
+  button.disabled = E.generating || kind === 'none' || (!!S.solving && kind === 'plan') || (kind === 'explain' && !E.selected);
+}
+
+async function explainStep() {
+  const kind = explainStepKind();
+  if (kind === 'explain') { await generateExplanation(); return; }
+  if (kind === 'check' || kind === 'none') { switchView('retries'); return; }
+  if (kind === 'pareto') { switchView('pareto'); return; }
+  await paretoStep();
+  renderExplainStep();
+}
+
+async function openExplainView() {
+  setFileLabel();
+  if (!E.options) { try { E.options = await api('GET', '/api/explanation/options'); } catch (err) { toast(err.message, true); } }
+  if (S.path !== P.savedFor) await loadSavedPareto();
+  if (S.path !== R.savedFor) await loadSavedRetries();
+  if (E.prefsFor !== S.path) { E.prefs = missionPrefs(); E.prefsFor = S.path; E.current = null; }
+  if (!explainSolutions().some(s => s.paretoSolutionId === E.selected)) {
+    E.selected = explainSolutions().some(s => s.paretoSolutionId === R.selected) ? R.selected : bestRetrySolution()?.paretoSolutionId ?? null;
+  }
+  if (E.savedFor !== S.path) await loadSavedExplanations();
+  renderExplainAll();
+  checkExplainModel();
+}
+
+// The `user` field of the mission being edited, with the defaults for missing or unknown values.
+function missionPrefs() {
+  const prefs = { ...(E.options?.defaults || DEFAULT_PREFS) };
+  const user = S.doc?.user && typeof S.doc.user === 'object' ? S.doc.user : {};
+  for (const [key, , values] of PREF_FIELDS) {
+    if ((E.options?.[values] || []).includes(user[key])) prefs[key] = user[key];
+  }
+  return prefs;
+}
+
+async function loadSavedExplanations() {
+  E.saved = []; E.savedFor = S.path;
+  if (!S.path) return;
+  try { E.saved = await api('GET', `/api/explanation/saved?mission_path=${encodeURIComponent(S.path)}`); }
+  catch (err) { toast(err.message, true); }
+}
+
+async function checkExplainModel() {
+  E.checkingModel = true; renderExplainModel();
+  try { E.status = await api('GET', '/api/explanation/status'); }
+  catch (err) { E.status = { ready: false, message: err.message, model: '?', host: '?' }; }
+  finally { E.checkingModel = false; renderExplainModel(); }
+}
+
+async function generateExplanation() {
+  if (!E.selected) { toast('Select a solution to explain first', true); return; }
+  E.generating = true; renderExplainAll();
+  try {
+    const out = await api('POST', '/api/explanation', { mission_path: S.path, solution_id: E.selected, preferences: E.prefs });
+    E.current = out.explanation;
+    await loadSavedExplanations();
+    toast(`Explanation saved: ${out.explanation.file}`);
+  } catch (err) {
+    toast(err.message, true);
+    if (err.status === 503) checkExplainModel();
+  } finally { E.generating = false; renderExplainAll(); }
+}
+
+function selectExplainSolution(id) { E.selected = Number(id) || null; renderExplainAll(); }
+function setPref(key, value) { E.prefs[key] = value; renderExplainPrefs(); }
+function resetPrefs() { E.prefs = missionPrefs(); renderExplainPrefs(); }
+
+// Write the preferences into the mission's `user` field and save the mission file.
+async function savePrefsToMission() {
+  if (!S.doc || !S.path) { toast('Open a saved mission first', true); return; }
+  if (S.dirty && !confirm('The mission has other unsaved changes. Save them too?')) return;
+  S.doc.user = { ...E.prefs };
+  changed({ rerender: false });
+  await saveMission();
+  renderExplainPrefs();
+}
+
+function renderExplainAll() {
+  renderExplainStep(); renderExplainSolution(); renderExplainPrefs(); renderExplainModel(); renderExplainMain();
+}
+
+function renderExplainSolution() {
+  const box = document.getElementById('explain-solution');
+  const solutions = explainSolutions();
+  if (!solutions.length) {
+    const next = { load: 'load a planning problem', save: 'save the planning problem', plan: 'generate a deterministic plan',
+      pareto: 'generate the Pareto front', check: 'check the retries with CP', none: 'change the mission: no solution passed the CP check' }[explainStepKind()];
+    box.innerHTML = `<div class="card-title">Solution to explain</div>
+      <p class="note" style="margin-top:4px">Only solutions that pass the CP check with all their retries can be explained. Next step: <b>${esc(next || '')}</b>.</p>`;
+    return;
+  }
+  const best = bestRetrySolution();
+  const sel = solutions.find(s => s.paretoSolutionId === E.selected);
+  const opts = solutions.map(s => `<option value="${s.paretoSolutionId}" ${s === sel ? 'selected' : ''}>#${s.paretoSolutionId} · P=${fmt(s.QoS.probabilitySucc, 3)} · ${fmt(s.QoS.cost, 1)} min${s === best ? ' · best' : ''}</option>`).join('');
+  box.innerHTML = `<div class="card-title">Solution to explain</div>
+    <select class="mini" style="width:100%;margin-top:6px" onchange="selectExplainSolution(this.value)" ${E.generating ? 'disabled' : ''}>${opts}</select>
+    ${sel ? `<p class="note" style="margin-top:6px">P(success) ${fmt(sel.QoS.probabilitySucc, 4)} · expected cost ${fmt(sel.QoS.cost, 2)} min ·
+      timespan with every retry ${fmt(sel.retryCheck.timespan, 1)} min · ${sel.retryCheck.totalRetries} retries</p>` : ''}
+    <p class="note" style="margin-top:4px">${solutions.length} solution(s) passed the CP check with all their retries.</p>`;
+}
+
+function renderExplainPrefs() {
+  const box = document.getElementById('explain-prefs');
+  const prefs = E.prefs || DEFAULT_PREFS;
+  const rows = PREF_FIELDS.map(([key, label, values]) => `<label for="pref-${key}">${label}</label>
+    <select class="mini" id="pref-${key}" onchange="setPref('${key}', this.value)" ${E.generating ? 'disabled' : ''}>
+      ${(E.options?.[values] || [prefs[key]]).map(v => `<option value="${esc(v)}" ${v === prefs[key] ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+    </select>`).join('');
+  const saved = S.doc?.user && PREF_FIELDS.every(([key]) => S.doc.user[key] === prefs[key]);
+  box.innerHTML = `<div class="card-title">Reader</div>
+    <p class="note" style="margin-top:4px">Who the explanation is for. Changes how each section is written, not which sections appear.
+    Saved in the <code>user</code> field of the mission JSON.</p>
+    <div class="pref-grid">${rows}</div>
+    <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="resetPrefs()" title="Use the user field of the mission">↺ Mission's user</button>
+      <button class="btn btn-primary" onclick="savePrefsToMission()" ${!S.path || saved || E.generating ? 'disabled' : ''} title="Write these preferences into the mission's user field and save the mission">💾 Save to mission</button>
+    </div>`;
+}
+
+function renderExplainModel() {
+  const box = document.getElementById('explain-model');
+  const st = E.status;
+  const line = E.checkingModel ? '<span class="spinner"></span>Checking Ollama…'
+    : !st ? '' : st.ready ? `<span style="color:#6ee7b7">✓ ${esc(st.message)}</span>` : `<span style="color:#fca5a5">✗ ${esc(st.message)}</span>`;
+  box.innerHTML = `<div class="card-title">Local model (Ollama)</div>
+    <div style="font-size:11px;margin-top:6px;line-height:1.5;word-break:break-word">${line}</div>
+    ${st ? `<p class="note" style="margin-top:4px">Model <code>${esc(st.model)}</code> at <code>${esc(st.host)}</code>.
+      Set <code>EXPLANATION.MODEL</code> and <code>HOST</code> in config.json.</p>` : ''}
+    <button class="btn btn-secondary" style="margin-top:8px" onclick="checkExplainModel()" ${E.checkingModel ? 'disabled' : ''}>↻ Check again</button>`;
+}
+
+function renderExplainMain() {
+  const main = document.getElementById('explain-main');
+  const parts = [];
+  if (E.generating) {
+    parts.push(`<div class="card"><div class="card-title"><span class="spinner"></span>Explaining solution #${E.selected}…</div>
+      <p class="plan-msg" style="margin-top:6px">The local model is writing the explanation. This takes from a few seconds to a few minutes, depending on the model and the machine.</p></div>`);
+  }
+  if (E.current) parts.push(explanationCard(E.current));
+  if (!E.generating && !E.current) {
+    parts.push(`<div class="card"><div class="card-title">No explanation generated yet</div>
+      <p class="plan-msg" style="margin-top:6px">Select a solution and the reader on the left, then press <b>💬 Generate explanation</b>.
+      The explanation always has four sections: plan overview (best and worst case), what matters for the reader, quality of service and constraint violations.
+      It is saved next to the mission as <code>output_&lt;name&gt;/explanation_&lt;n&gt;.md</code>.</p></div>`);
+  }
+  const older = E.saved.filter(f => !E.current || f.file !== E.current.file);
+  if (older.length) {
+    parts.push(`<div class="card"><div class="card-title">Saved explanations (${older.length})</div>
+      ${older.map((f, i) => `<details style="margin-top:8px" ${!E.current && i === 0 ? 'open' : ''}><summary>${esc(f.file.split('/').pop())}</summary>
+        <div class="md" style="margin-top:8px">${mdToHtml(f.markdown)}</div></details>`).join('')}</div>`);
+  }
+  main.innerHTML = parts.join('');
+}
+
+function explanationCard(ex) {
+  const warn = ex.unverified_numbers.length ? `<div class="issue warning" style="cursor:default;margin-bottom:8px">Numbers not found in the input data (check them):
+    ${ex.unverified_numbers.map(n => `<code>${esc(n)}</code>`).join(' ')}</div>` : '';
+  return `<div class="card">
+    ${warn}
+    <div class="md">${mdToHtml(ex.markdown)}</div>
+    <p class="note" style="margin-top:10px">Saved as <code>${esc(ex.file || '–')}</code> · ${esc(ex.model)} in ${fmt(ex.elapsed_seconds, 1)} s</p></div>`;
+}
+
+// Small Markdown renderer: headings, bullet and numbered lists, paragraphs, **bold**, *italic*, `code`.
+function mdInline(text) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>');
+}
+
+function mdToHtml(md) {
+  const out = [];
+  let list = null, para = [];
+  const flushPara = () => { if (para.length) { out.push(`<p>${mdInline(para.join(' '))}</p>`); para = []; } };
+  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const raw of String(md || '').split('\n')) {
+    const line = raw.trimEnd();
+    let m;
+    if (!line.trim()) { flushPara(); closeList(); continue; }
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+      flushPara(); closeList();
+      const level = Math.min(m[1].length, 3);
+      out.push(`<h${level}>${mdInline(m[2])}</h${level}>`);
+      continue;
+    }
+    if ((m = line.match(/^\s*(?:[-*+]|\d+[.)])\s+(.*)$/))) {
+      const kind = /^\s*\d/.test(line) ? 'ol' : 'ul';
+      flushPara();
+      if (list !== kind) { closeList(); out.push(`<${kind}>`); list = kind; }
+      out.push(`<li>${mdInline(m[1])}</li>`);
+      continue;
+    }
+    if (list && /^\s/.test(raw)) {   // continuation line of a list item
+      out[out.length - 1] = out[out.length - 1].replace(/<\/li>$/, ` ${mdInline(line.trim())}</li>`);
+      continue;
+    }
+    closeList();
+    para.push(line.trim());
+  }
+  flushPara(); closeList();
+  return out.join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════════
+(async function init() {
+  editorMap.resize();
+  setTool('select');
+  renderAll();
+  setFileLabel();
+  showCheck();
+  try { S.vocab = await api('GET', '/api/missions/vocabulary'); } catch (err) { toast(err.message, true); }
+  await refreshMissionList();
+  // Open the mission named in the URL, else the last one opened (if it still exists).
+  let start = new URLSearchParams(location.search).get('mission');
+  if (!start) {
+    let last = null;
+    try { last = localStorage.getItem('arch_plan.lastMission'); } catch (e) { /* storage unavailable */ }
+    if (last && (S.missions || []).some(m => m.path === last)) start = last;
+  }
+  if (start) openMission(start);
+  // Opening a mission from the menu needs no extra click.
+  document.getElementById('mission-select').addEventListener('change', openSelected);
+  // Pick up files written to the data folder by other tools (e.g. adapted runs).
+  setInterval(() => { if (!document.hidden) refreshMissionList(S.path, true); }, 5000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshMissionList(S.path, true); });
+})();
+</script>
+</body>
+</html>

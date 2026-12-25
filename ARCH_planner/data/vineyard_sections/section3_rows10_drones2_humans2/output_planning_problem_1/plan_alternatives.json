@@ -1,0 +1,1933 @@
+{
+    "plan": [
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 0,
+            "end": 79
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 0,
+            "end": 85
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 79,
+            "end": 89
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 85,
+            "end": 96
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 89,
+            "end": 100
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 96,
+            "end": 107
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row03_end",
+            "endLocation": "row04_end",
+            "taskId": null,
+            "start": 100,
+            "end": 110
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row03_end",
+            "endLocation": "row04_end",
+            "taskId": null,
+            "start": 107,
+            "end": 117
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row04_end",
+            "endLocation": "row04_start",
+            "taskId": "harvest_row04",
+            "start": 110,
+            "end": 1083
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row04_end",
+            "endLocation": "row05_end",
+            "taskId": null,
+            "start": 117,
+            "end": 128
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row05_end",
+            "endLocation": "row06_end",
+            "taskId": null,
+            "start": 128,
+            "end": 138
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row06_end",
+            "endLocation": "row06_start",
+            "taskId": "harvest_row06",
+            "start": 138,
+            "end": 1223
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row04_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row04",
+            "start": 1083,
+            "end": 1105
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 1105,
+            "end": 1184
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 1184,
+            "end": 1194
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row02_end",
+            "endLocation": "row02_start",
+            "taskId": "harvest_row02",
+            "start": 1194,
+            "end": 2141
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row06_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row06",
+            "start": 1223,
+            "end": 1256
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 1256,
+            "end": 1341
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 1341,
+            "end": 1352
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 1352,
+            "end": 1363
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row03_end",
+            "endLocation": "row04_end",
+            "taskId": null,
+            "start": 1363,
+            "end": 1373
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row04_end",
+            "endLocation": "row05_end",
+            "taskId": null,
+            "start": 1373,
+            "end": 1384
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row05_end",
+            "endLocation": "row06_end",
+            "taskId": null,
+            "start": 1384,
+            "end": 1394
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row06_end",
+            "endLocation": "row07_end",
+            "taskId": null,
+            "start": 1394,
+            "end": 1405
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row07_end",
+            "endLocation": "row08_end",
+            "taskId": null,
+            "start": 1405,
+            "end": 1415
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row08_end",
+            "endLocation": "row08_start",
+            "taskId": "harvest_row08",
+            "start": 1415,
+            "end": 2462
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row02_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row02",
+            "start": 2141,
+            "end": 2156
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 2156,
+            "end": 2235
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row01_end",
+            "endLocation": "row01_start",
+            "taskId": "harvest_row01",
+            "start": 2235,
+            "end": 3160
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row08_start",
+            "endLocation": "row09_start",
+            "taskId": null,
+            "start": 2462,
+            "end": 2473
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row09_start",
+            "endLocation": "row09_end",
+            "taskId": null,
+            "start": 2473,
+            "end": 2537
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row09_end",
+            "endLocation": "row09_start",
+            "taskId": "harvest_row09",
+            "start": 2537,
+            "end": 3557
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row01_start",
+            "endLocation": "row02_start",
+            "taskId": null,
+            "start": 3160,
+            "end": 3171
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row02_start",
+            "endLocation": "row03_start",
+            "taskId": null,
+            "start": 3171,
+            "end": 3181
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row03_start",
+            "endLocation": "row03_end",
+            "taskId": "harvest_row03",
+            "start": 3181,
+            "end": 4145
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row09_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row09",
+            "start": 3557,
+            "end": 3602
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 3602,
+            "end": 3624
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row01_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row01",
+            "start": 3624,
+            "end": 3637
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 3637,
+            "end": 3722
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 3722,
+            "end": 3733
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 3733,
+            "end": 3744
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row03_end",
+            "endLocation": "row04_end",
+            "taskId": null,
+            "start": 3744,
+            "end": 3754
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row04_end",
+            "endLocation": "row05_end",
+            "taskId": null,
+            "start": 3754,
+            "end": 3765
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row05_end",
+            "endLocation": "row06_end",
+            "taskId": null,
+            "start": 3765,
+            "end": 3775
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row06_end",
+            "endLocation": "row07_end",
+            "taskId": null,
+            "start": 3775,
+            "end": 3786
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row07_end",
+            "endLocation": "row07_start",
+            "taskId": "harvest_row07",
+            "start": 3786,
+            "end": 4855
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row03_end",
+            "endLocation": "row04_end",
+            "taskId": null,
+            "start": 4145,
+            "end": 4156
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row04_end",
+            "endLocation": "row05_end",
+            "taskId": null,
+            "start": 4156,
+            "end": 4166
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row05_end",
+            "endLocation": "row05_start",
+            "taskId": "harvest_row05",
+            "start": 4166,
+            "end": 5141
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row07_start",
+            "endLocation": "row08_start",
+            "taskId": null,
+            "start": 4855,
+            "end": 4866
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row08_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row08",
+            "start": 4866,
+            "end": 4907
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 4907,
+            "end": 4929
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row01_start",
+            "endLocation": "row02_start",
+            "taskId": null,
+            "start": 4929,
+            "end": 4940
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row02_start",
+            "endLocation": "row03_start",
+            "taskId": null,
+            "start": 4940,
+            "end": 4950
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row03_start",
+            "endLocation": "row04_start",
+            "taskId": null,
+            "start": 4950,
+            "end": 4960
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row04_start",
+            "endLocation": "row05_start",
+            "taskId": null,
+            "start": 4960,
+            "end": 4971
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row05_start",
+            "endLocation": "row06_start",
+            "taskId": null,
+            "start": 4971,
+            "end": 4981
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row06_start",
+            "endLocation": "row07_start",
+            "taskId": null,
+            "start": 4981,
+            "end": 4992
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row07_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row07",
+            "start": 4992,
+            "end": 5029
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_end",
+            "taskId": null,
+            "start": 5029,
+            "end": 5114
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 5114,
+            "end": 5125
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 5125,
+            "end": 5136
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row03_end",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row03",
+            "start": 5136,
+            "end": 5232
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row05_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row05",
+            "start": 5141,
+            "end": 5167
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "collection_point",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 5167,
+            "end": 5188
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row01_start",
+            "endLocation": "row02_start",
+            "taskId": null,
+            "start": 5188,
+            "end": 5198
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row02_start",
+            "endLocation": "row03_start",
+            "taskId": null,
+            "start": 5198,
+            "end": 5209
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row03_start",
+            "endLocation": "row04_start",
+            "taskId": null,
+            "start": 5209,
+            "end": 5219
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row04_start",
+            "endLocation": "row05_start",
+            "taskId": null,
+            "start": 5219,
+            "end": 5229
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row05_start",
+            "endLocation": "row06_start",
+            "taskId": null,
+            "start": 5229,
+            "end": 5239
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row06_start",
+            "endLocation": "row07_start",
+            "taskId": null,
+            "start": 5239,
+            "end": 5249
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row07_start",
+            "endLocation": "row08_start",
+            "taskId": null,
+            "start": 5249,
+            "end": 5259
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row08_start",
+            "endLocation": "row09_start",
+            "taskId": null,
+            "start": 5259,
+            "end": 5269
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row09_start",
+            "endLocation": "row10_start",
+            "taskId": null,
+            "start": 5269,
+            "end": 5280
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row10_start",
+            "endLocation": "row10_end",
+            "taskId": null,
+            "start": 5280,
+            "end": 5336
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row10_end",
+            "endLocation": "row10_start",
+            "taskId": "harvest_row10",
+            "start": 5336,
+            "end": 6222
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row10_start",
+            "endLocation": "collection_point",
+            "taskId": "deliver_to_collection_point_row10",
+            "start": 6222,
+            "end": 6266
+        },
+        {
+            "name": "dotask",
+            "agent": "tractor1",
+            "initialLocation": "collection_point",
+            "endLocation": "final_destination",
+            "taskId": "final_delivery",
+            "start": 6266,
+            "end": 6274
+        }
+    ],
+    "pareto": [
+        {
+            "paretoSolutionId": 1,
+            "QoS": {
+                "probabilitySucc": 0.989,
+                "cost": 195.253,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 2,
+            "QoS": {
+                "probabilitySucc": 0.97,
+                "cost": 194.166,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 3,
+            "QoS": {
+                "probabilitySucc": 0.969,
+                "cost": 192.592,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 4,
+            "QoS": {
+                "probabilitySucc": 0.95,
+                "cost": 192.109,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 5,
+            "QoS": {
+                "probabilitySucc": 0.94,
+                "cost": 191.108,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 6,
+            "QoS": {
+                "probabilitySucc": 0.931,
+                "cost": 190.566,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 7,
+            "QoS": {
+                "probabilitySucc": 0.922,
+                "cost": 190.284,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 8,
+            "QoS": {
+                "probabilitySucc": 0.921,
+                "cost": 190.158,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 9,
+            "QoS": {
+                "probabilitySucc": 0.903,
+                "cost": 188.646,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row04",
+                    "variable": "human1_maxRetry_harvest_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row04",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "harvest_row02",
+                    "variable": "human1_maxRetry_harvest_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row02",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "harvest_row01",
+                    "variable": "human1_maxRetry_harvest_row01"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row03",
+                    "variable": "human1_maxRetry_harvest_row03"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row05",
+                    "variable": "human1_maxRetry_harvest_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row05",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "harvest_row10",
+                    "variable": "human1_maxRetry_harvest_row10"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "deliver_to_collection_point_row10",
+                    "variable": "human1_maxRetry_deliver_to_collection_point_row10"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "harvest_row06",
+                    "variable": "human2_maxRetry_harvest_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row06",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row08",
+                    "variable": "human2_maxRetry_harvest_row08"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "harvest_row09",
+                    "variable": "human2_maxRetry_harvest_row09"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row09",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row09"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row01",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "harvest_row07",
+                    "variable": "human2_maxRetry_harvest_row07"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row08",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row08"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row07",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "deliver_to_collection_point_row03",
+                    "variable": "human2_maxRetry_deliver_to_collection_point_row03"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "tractor1",
+                    "task": "final_delivery",
+                    "variable": "tractor1_maxRetry_final_delivery"
+                }
+            ]
+        }
+    ],
+    "minProbability": 0.9
+}

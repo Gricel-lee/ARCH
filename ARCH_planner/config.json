@@ -1,0 +1,25 @@
+{
+    "EVOLUTION_PARAMS": {
+        "POPULATION_SIZE": 25,
+        "MAX_EVALUATIONS": 50,
+        "TIME_LIMIT_SECONDS": 36000.0
+    },
+    "EVOCHECKER": {
+        "DIRECTORY": "apps/EvoChecker",
+        "ALGORITHM": "NSGAII",
+        "PROCESSORS": 1,
+        "JAVA": "java",
+        "JAVA_MAX_HEAP": "3g"
+    },
+    "RETRY_CHECK": {
+        "TIME_LIMIT_SECONDS": 60.0
+    },
+    "EXPLANATION": {
+        "MODEL": "qwen3:8b",
+        "HOST": "http://localhost:11434",
+        "TEMPERATURE": 0.2,
+        "TIMEOUT_SECONDS": 600.0,
+        "CONTEXT_TOKENS": 16384,
+        "THINK": false
+    }
+}

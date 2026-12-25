@@ -1,0 +1,20 @@
+# ARCH workspace: the planner (ARCH_planner, package arch_plan) and the runtime adaptation
+# (ARCH_adaptation, package arch_plan_adaptation). Each member keeps its own pyproject.toml,
+# so each can be installed and tested on its own; this file ties them together.
+#
+# With uv (one venv for both, at .venv):
+#     uv sync --all-packages --all-extras
+#     uv run pytest
+# With pip:
+#     python -m venv .venv
+#     .venv/bin/pip install -e "ARCH_planner[dev,ui,notebook]" -e "ARCH_adaptation[dev]"
+#     .venv/bin/pytest
+
+[tool.uv.workspace]
+members = ["ARCH_planner", "ARCH_adaptation"]
+
+[tool.pytest.ini_options]
+# Both test folders have a conftest.py and a test_api.py: importlib mode keeps them apart.
+testpaths = ["ARCH_planner/tests", "ARCH_adaptation/tests"]
+pythonpath = ["ARCH_planner/src", "ARCH_adaptation/src", "ARCH_adaptation/tests"]
+addopts = ["--import-mode=importlib"]

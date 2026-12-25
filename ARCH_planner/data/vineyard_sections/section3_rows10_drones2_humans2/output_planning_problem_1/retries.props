@@ -1,0 +1,3 @@
+P=? [ F "success" ]
+R{"time"}=? [ F "done" ]
+R{"fatigue"}=? [ F "done" ]

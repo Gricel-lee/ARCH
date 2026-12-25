@@ -1,0 +1,11 @@
+label "success" = drone1=drone1_final & drone2=drone2_final;
+label "done" = (drone1=drone1_final | drone1=drone1_fail) & (drone2=drone2_final | drone2=drone2_fail);
+
+//objective, max
+P=? [ F "success" ]
+
+//objective, min
+R{"time"}=? [ F "done" ]
+
+//constraint, min, 0.9
+P=? [ F "success" ]

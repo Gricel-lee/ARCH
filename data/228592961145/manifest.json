@@ -1,0 +1,89 @@
+{
+  "problem_id": "228592961145",
+  "source_json": "../../Agricultural_simulator/arch_bridge/missions/leaf_sampling/planning_problem.json",
+  "json_stem": "planning_problem",
+  "created_at": "2026-12-22T11:12:46.172467Z",
+  "runs": [
+    {
+      "run_id": "228592961145",
+      "parent_run_id": null,
+      "json_path": "228592961145/228592961145_planning_problem.json",
+      "output_dir": "228592961145/output_228592961145_planning_problem",
+      "time_of_change": null,
+      "change_description": null,
+      "change_type": null,
+      "change_values": {},
+      "failed_task": null,
+      "adaptation": null,
+      "adaptation_reason": null,
+      "agents_with_new_plan": [],
+      "plan_at_change": null,
+      "created_at": "2026-12-22T11:12:46.172428Z",
+      "updated_at": "2026-12-22T11:12:50.566972Z",
+      "status": "done",
+      "step": "pareto",
+      "message": "plan OPTIMAL, objective 830.167, timespan 5.53333 min",
+      "solve_options": {
+        "plan_options": {},
+        "run_pareto": true,
+        "evolution_params": null,
+        "check_retries": false
+      },
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": "OPTIMAL",
+        "objective": 830.1666666666666,
+        "timespan": 5.533333333333333,
+        "lateness": 0.0,
+        "solve_time": 0.3313040810171515,
+        "plan_file": "228592961145/output_228592961145_planning_problem/plan.txt"
+      },
+      "pareto_message": "7 solutions in 3.1 s, saved to 228592961145/output_228592961145_planning_problem/plan_alternatives.json",
+      "retries_message": null
+    },
+    {
+      "run_id": "228592961145_1",
+      "parent_run_id": "228592961145",
+      "json_path": "228592961145/228592961145_1_planning_problem_t1.0201.json",
+      "output_dir": "228592961145/output_228592961145_1_planning_problem_t1.0201",
+      "time_of_change": 1.0201,
+      "change_description": "human1: sample bag torn",
+      "change_type": "task_failure",
+      "change_values": {
+        "failed_task": "collect_samples_row01"
+      },
+      "failed_task": "collect_samples_row01",
+      "adaptation": "A3",
+      "adaptation_reason": "the right-shift (human1 +0.8 min) is not valid: collect_samples_row01 and collect_images_row01 use path row01_start__row01_end at the same time, from minute 3.3",
+      "agents_with_new_plan": [
+        "drone2",
+        "human1"
+      ],
+      "plan_at_change": "228592961145/changes/228592961145_1_plan.txt",
+      "created_at": "2026-12-22T11:14:38.817287Z",
+      "updated_at": "2026-12-22T11:14:43.243928Z",
+      "status": "done",
+      "step": "join",
+      "message": "plan OPTIMAL, objective 877.4, timespan 6.31667 min",
+      "solve_options": {
+        "plan_options": {},
+        "run_pareto": true,
+        "evolution_params": null,
+        "check_retries": true
+      },
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": "OPTIMAL",
+        "objective": 877.4,
+        "timespan": 6.316666666666666,
+        "lateness": 0.0,
+        "solve_time": 0.1336616629268974,
+        "plan_file": "228592961145/output_228592961145_1_planning_problem_t1.0201/plan.txt"
+      },
+      "pareto_message": "11 solutions in 2.9 s, saved to 228592961145/output_228592961145_1_planning_problem_t1.0201/plan_alternatives.json",
+      "retries_message": "11 of 11 Pareto solutions pass with their retries"
+    }
+  ]
+}

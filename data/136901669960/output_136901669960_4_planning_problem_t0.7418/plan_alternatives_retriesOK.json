@@ -1,0 +1,2063 @@
+{
+    "plan": [
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "base_station",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 45,
+            "end": 59
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "base_station",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 45,
+            "end": 59
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row01_start",
+            "endLocation": "row02_start",
+            "taskId": null,
+            "start": 59,
+            "end": 78
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row01_start",
+            "endLocation": "row02_start",
+            "taskId": null,
+            "start": 59,
+            "end": 79
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row02_start",
+            "endLocation": "row03_start",
+            "taskId": null,
+            "start": 78,
+            "end": 98
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row02_start",
+            "endLocation": "row02_end",
+            "taskId": "collect_images_row02",
+            "start": 79,
+            "end": 208
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row03_start",
+            "endLocation": "row04_start",
+            "taskId": null,
+            "start": 98,
+            "end": 132
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row04_start",
+            "endLocation": "row05_start",
+            "taskId": null,
+            "start": 132,
+            "end": 149
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row05_start",
+            "endLocation": "row05_end",
+            "taskId": "collect_images_row05",
+            "start": 149,
+            "end": 259
+        },
+        {
+            "name": "move",
+            "agent": "human2",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 208,
+            "end": 242
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row03_end",
+            "endLocation": "row03_start",
+            "taskId": "collect_images_row03",
+            "start": 242,
+            "end": 370
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row05_end",
+            "endLocation": "row06_end",
+            "taskId": null,
+            "start": 259,
+            "end": 292
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row06_end",
+            "endLocation": "row06_start",
+            "taskId": "collect_images_row06",
+            "start": 292,
+            "end": 401
+        }
+    ],
+    "pareto": [
+        {
+            "paretoSolutionId": 1,
+            "QoS": {
+                "probabilitySucc": 1.0,
+                "cost": 11.502,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.008692815084941685,
+                "timespan": 15.8,
+                "lateness": 0.8,
+                "maxDuration": 15.0,
+                "totalRetries": 8,
+                "agents": {
+                    "human1": {
+                        "end": 15.8,
+                        "attempts": 7,
+                        "fatigue": 191.83333333333334,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 12.583333333333334,
+                        "attempts": 5,
+                        "fatigue": 153.16666666666666,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [
+                    {
+                        "kind": "deadline",
+                        "tasks": [
+                            "collect_images_row06"
+                        ],
+                        "message": "ends at 15.80 min, after max_duration = 15 min (deadline_formulation: soft)",
+                        "hard": false
+                    }
+                ],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry1",
+                        "start": 208,
+                        "end": 337
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry1",
+                        "start": 259,
+                        "end": 369
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 337,
+                        "end": 371
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry2",
+                        "start": 369,
+                        "end": 479
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 371,
+                        "end": 499
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 479,
+                        "end": 512
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 499,
+                        "end": 627
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 512,
+                        "end": 621
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 621,
+                        "end": 730
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 627,
+                        "end": 755
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry2",
+                        "start": 730,
+                        "end": 839
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry3",
+                        "start": 839,
+                        "end": 948
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 2,
+            "QoS": {
+                "probabilitySucc": 0.999,
+                "cost": 11.5,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.008585504023358226,
+                "timespan": 13.966666666666667,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 6,
+                "agents": {
+                    "human1": {
+                        "end": 13.966666666666667,
+                        "attempts": 6,
+                        "fatigue": 191.53333333333333,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 10.45,
+                        "attempts": 4,
+                        "fatigue": 152.86666666666667,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry1",
+                        "start": 208,
+                        "end": 337
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry1",
+                        "start": 259,
+                        "end": 369
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 337,
+                        "end": 371
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 369,
+                        "end": 402
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 371,
+                        "end": 499
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 402,
+                        "end": 511
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 499,
+                        "end": 627
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 511,
+                        "end": 620
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry2",
+                        "start": 620,
+                        "end": 729
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry3",
+                        "start": 729,
+                        "end": 838
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 3,
+            "QoS": {
+                "probabilitySucc": 0.98,
+                "cost": 11.419,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.008957703947089612,
+                "timespan": 19.016666666666666,
+                "lateness": 4.016666666666667,
+                "maxDuration": 15.0,
+                "totalRetries": 7,
+                "agents": {
+                    "human1": {
+                        "end": 8.5,
+                        "attempts": 3,
+                        "fatigue": 190.63333333333333,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 19.016666666666666,
+                        "attempts": 8,
+                        "fatigue": 154.06666666666666,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [
+                    {
+                        "kind": "deadline",
+                        "tasks": [
+                            "collect_images_row03"
+                        ],
+                        "message": "ends at 19.02 min, after max_duration = 15 min (deadline_formulation: soft)",
+                        "hard": false
+                    }
+                ],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry1",
+                        "start": 208,
+                        "end": 337
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 259,
+                        "end": 292
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 292,
+                        "end": 401
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry2",
+                        "start": 337,
+                        "end": 466
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 401,
+                        "end": 510
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry3",
+                        "start": 466,
+                        "end": 595
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 595,
+                        "end": 629
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 629,
+                        "end": 757
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 757,
+                        "end": 885
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 885,
+                        "end": 1013
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry3",
+                        "start": 1013,
+                        "end": 1141
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 4,
+            "QoS": {
+                "probabilitySucc": 0.979,
+                "cost": 11.418,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.020354815991595387,
+                "timespan": 12.6,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 4,
+                "agents": {
+                    "human1": {
+                        "end": 8.5,
+                        "attempts": 3,
+                        "fatigue": 190.63333333333333,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 12.6,
+                        "attempts": 5,
+                        "fatigue": 153.16666666666666,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry1",
+                        "start": 208,
+                        "end": 337
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 259,
+                        "end": 292
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 292,
+                        "end": 401
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02#retry2",
+                        "start": 337,
+                        "end": 466
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 401,
+                        "end": 510
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 466,
+                        "end": 500
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 500,
+                        "end": 628
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 628,
+                        "end": 756
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 5,
+            "QoS": {
+                "probabilitySucc": 0.97,
+                "cost": 11.357,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.0094103500014171,
+                "timespan": 15.816666666666666,
+                "lateness": 0.8166666666666667,
+                "maxDuration": 15.0,
+                "totalRetries": 8,
+                "agents": {
+                    "human1": {
+                        "end": 15.816666666666666,
+                        "attempts": 7,
+                        "fatigue": 191.83333333333334,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 12.566666666666666,
+                        "attempts": 5,
+                        "fatigue": 153.16666666666666,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [
+                    {
+                        "kind": "deadline",
+                        "tasks": [
+                            "collect_images_row06"
+                        ],
+                        "message": "ends at 15.82 min, after max_duration = 15 min (deadline_formulation: soft)",
+                        "hard": false
+                    }
+                ],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 208,
+                        "end": 242
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 242,
+                        "end": 370
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry1",
+                        "start": 259,
+                        "end": 369
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry2",
+                        "start": 369,
+                        "end": 479
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 370,
+                        "end": 498
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry3",
+                        "start": 479,
+                        "end": 589
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 498,
+                        "end": 626
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 589,
+                        "end": 622
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 622,
+                        "end": 731
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry3",
+                        "start": 626,
+                        "end": 754
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 731,
+                        "end": 840
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry2",
+                        "start": 840,
+                        "end": 949
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 6,
+            "QoS": {
+                "probabilitySucc": 0.97,
+                "cost": 11.357,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.009133956977166235,
+                "timespan": 15.8,
+                "lateness": 0.8,
+                "maxDuration": 15.0,
+                "totalRetries": 7,
+                "agents": {
+                    "human1": {
+                        "end": 15.8,
+                        "attempts": 7,
+                        "fatigue": 191.83333333333334,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 10.433333333333334,
+                        "attempts": 4,
+                        "fatigue": 152.86666666666667,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [
+                    {
+                        "kind": "deadline",
+                        "tasks": [
+                            "collect_images_row06"
+                        ],
+                        "message": "ends at 15.80 min, after max_duration = 15 min (deadline_formulation: soft)",
+                        "hard": false
+                    }
+                ],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 208,
+                        "end": 242
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 242,
+                        "end": 370
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry1",
+                        "start": 259,
+                        "end": 369
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry2",
+                        "start": 369,
+                        "end": 479
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 370,
+                        "end": 498
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 479,
+                        "end": 512
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 498,
+                        "end": 626
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 512,
+                        "end": 621
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 621,
+                        "end": 730
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry2",
+                        "start": 730,
+                        "end": 839
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry3",
+                        "start": 839,
+                        "end": 948
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 7,
+            "QoS": {
+                "probabilitySucc": 0.97,
+                "cost": 11.357,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.00921562104485929,
+                "timespan": 17.633333333333333,
+                "lateness": 2.6333333333333333,
+                "maxDuration": 15.0,
+                "totalRetries": 8,
+                "agents": {
+                    "human1": {
+                        "end": 17.633333333333333,
+                        "attempts": 8,
+                        "fatigue": 192.13333333333333,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 10.433333333333334,
+                        "attempts": 4,
+                        "fatigue": 152.86666666666667,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [
+                    {
+                        "kind": "deadline",
+                        "tasks": [
+                            "collect_images_row06"
+                        ],
+                        "message": "ends at 17.63 min, after max_duration = 15 min (deadline_formulation: soft)",
+                        "hard": false
+                    }
+                ],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 208,
+                        "end": 242
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 242,
+                        "end": 370
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry1",
+                        "start": 259,
+                        "end": 369
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry2",
+                        "start": 369,
+                        "end": 479
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 370,
+                        "end": 498
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05#retry3",
+                        "start": 479,
+                        "end": 589
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 498,
+                        "end": 626
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 589,
+                        "end": 622
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 622,
+                        "end": 731
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 731,
+                        "end": 840
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry2",
+                        "start": 840,
+                        "end": 949
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry3",
+                        "start": 949,
+                        "end": 1058
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 8,
+            "QoS": {
+                "probabilitySucc": 0.951,
+                "cost": 11.272,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "collect_images_row05",
+                    "variable": "human1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row06",
+                    "variable": "human1_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_images_row02",
+                    "variable": "human2_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_images_row03",
+                    "variable": "human2_maxRetry_collect_images_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.019103751983493567,
+                "timespan": 12.133333333333333,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 5,
+                "agents": {
+                    "human1": {
+                        "end": 12.133333333333333,
+                        "attempts": 5,
+                        "fatigue": 191.23333333333332,
+                        "steps": 166.0
+                    },
+                    "human2": {
+                        "end": 10.433333333333334,
+                        "attempts": 4,
+                        "fatigue": 152.86666666666667,
+                        "steps": 134.0
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "base_station",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 45,
+                        "end": 59
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 78
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 59,
+                        "end": 79
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 78,
+                        "end": 98
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_end",
+                        "taskId": "collect_images_row02",
+                        "start": 79,
+                        "end": 208
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row04_start",
+                        "taskId": null,
+                        "start": 98,
+                        "end": 132
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row05_start",
+                        "taskId": null,
+                        "start": 132,
+                        "end": 149
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row05_start",
+                        "endLocation": "row05_end",
+                        "taskId": "collect_images_row05",
+                        "start": 149,
+                        "end": 259
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 208,
+                        "end": 242
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 242,
+                        "end": 370
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row05_end",
+                        "endLocation": "row06_end",
+                        "taskId": null,
+                        "start": 259,
+                        "end": 292
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_end",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06",
+                        "start": 292,
+                        "end": 401
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 370,
+                        "end": 498
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry1",
+                        "start": 401,
+                        "end": 510
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 498,
+                        "end": 626
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry2",
+                        "start": 510,
+                        "end": 619
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row06_start",
+                        "endLocation": "row06_start",
+                        "taskId": "collect_images_row06#retry3",
+                        "start": 619,
+                        "end": 728
+                    }
+                ]
+            }
+        }
+    ],
+    "minProbability": 0.5,
+    "timeResolution": 60
+}

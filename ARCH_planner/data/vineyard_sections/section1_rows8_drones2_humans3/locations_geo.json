@@ -1,0 +1,184 @@
+{
+  "_comment": "Reference only: the loader reads planning_problem.json, whose x, y, z (meters) are relative to the origin below (x east, y north, z altitude above the origin).",
+  "metadata": {
+    "name": "section1",
+    "description": "Leaf imagery of 8 terraced rows following the contour lines, for grape variety identification; workers and drones start at the base station at the bottom.",
+    "origin": {
+      "latitude": 41.1620746,
+      "longitude": -7.6280969,
+      "altitude": 118.0
+    }
+  },
+  "locations": [
+    {
+      "id": "row01_start",
+      "type": "row_end",
+      "description": "Row 1 start",
+      "coordinates": {
+        "latitude": 41.16215,
+        "longitude": -7.628,
+        "altitude": 120.0
+      }
+    },
+    {
+      "id": "row01_end",
+      "type": "row_end",
+      "description": "Row 1 end",
+      "coordinates": {
+        "latitude": 41.162389,
+        "longitude": -7.6268153,
+        "altitude": 120.5
+      }
+    },
+    {
+      "id": "row02_start",
+      "type": "row_end",
+      "description": "Row 2 start",
+      "coordinates": {
+        "latitude": 41.1621761,
+        "longitude": -7.6280093,
+        "altitude": 121.2
+      }
+    },
+    {
+      "id": "row02_end",
+      "type": "row_end",
+      "description": "Row 2 end",
+      "coordinates": {
+        "latitude": 41.1624205,
+        "longitude": -7.6267977,
+        "altitude": 121.7
+      }
+    },
+    {
+      "id": "row03_start",
+      "type": "row_end",
+      "description": "Row 3 start",
+      "coordinates": {
+        "latitude": 41.1622021,
+        "longitude": -7.6280186,
+        "altitude": 122.4
+      }
+    },
+    {
+      "id": "row03_end",
+      "type": "row_end",
+      "description": "Row 3 end",
+      "coordinates": {
+        "latitude": 41.1624507,
+        "longitude": -7.6267863,
+        "altitude": 122.9
+      }
+    },
+    {
+      "id": "row04_start",
+      "type": "row_end",
+      "description": "Row 4 start",
+      "coordinates": {
+        "latitude": 41.1622282,
+        "longitude": -7.6280278,
+        "altitude": 123.6
+      }
+    },
+    {
+      "id": "row04_end",
+      "type": "row_end",
+      "description": "Row 4 end",
+      "coordinates": {
+        "latitude": 41.1624792,
+        "longitude": -7.6267836,
+        "altitude": 124.1
+      }
+    },
+    {
+      "id": "row05_start",
+      "type": "row_end",
+      "description": "Row 5 start",
+      "coordinates": {
+        "latitude": 41.1622543,
+        "longitude": -7.6280371,
+        "altitude": 124.8
+      }
+    },
+    {
+      "id": "row05_end",
+      "type": "row_end",
+      "description": "Row 5 end",
+      "coordinates": {
+        "latitude": 41.1625057,
+        "longitude": -7.6267907,
+        "altitude": 125.3
+      }
+    },
+    {
+      "id": "row06_start",
+      "type": "row_end",
+      "description": "Row 6 start",
+      "coordinates": {
+        "latitude": 41.1622804,
+        "longitude": -7.6280464,
+        "altitude": 126.0
+      }
+    },
+    {
+      "id": "row06_end",
+      "type": "row_end",
+      "description": "Row 6 end",
+      "coordinates": {
+        "latitude": 41.1625302,
+        "longitude": -7.6268079,
+        "altitude": 126.5
+      }
+    },
+    {
+      "id": "row07_start",
+      "type": "row_end",
+      "description": "Row 7 start",
+      "coordinates": {
+        "latitude": 41.1623064,
+        "longitude": -7.6280557,
+        "altitude": 127.2
+      }
+    },
+    {
+      "id": "row07_end",
+      "type": "row_end",
+      "description": "Row 7 end",
+      "coordinates": {
+        "latitude": 41.1625528,
+        "longitude": -7.6268344,
+        "altitude": 127.7
+      }
+    },
+    {
+      "id": "row08_start",
+      "type": "row_end",
+      "description": "Row 8 start",
+      "coordinates": {
+        "latitude": 41.1623325,
+        "longitude": -7.628065,
+        "altitude": 128.4
+      }
+    },
+    {
+      "id": "row08_end",
+      "type": "row_end",
+      "description": "Row 8 end",
+      "coordinates": {
+        "latitude": 41.1625739,
+        "longitude": -7.6268682,
+        "altitude": 128.9
+      }
+    },
+    {
+      "id": "base_station",
+      "type": "base_station",
+      "description": "Base station (workers and drones start here)",
+      "coordinates": {
+        "latitude": 41.1620746,
+        "longitude": -7.6280969,
+        "altitude": 118.0
+      }
+    }
+  ]
+}

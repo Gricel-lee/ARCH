@@ -1,0 +1,6 @@
+SequentialPlan:
+    dotask(drone2, collect_thermal_row01, row01_start, row01_end) [161, 222]
+    dotask(human2, collect_samples_row04, row04_end, row04_start) [176, 306]
+    dotask(drone1, collect_images_row03, row03_end, row03_start) [186, 234]
+    dotask(human1, collect_samples_row02, row02_end, row02_start) [190, 306]
+    dotask(drone2, collect_thermal_row03, row03_start, row03_end) [234, 295]

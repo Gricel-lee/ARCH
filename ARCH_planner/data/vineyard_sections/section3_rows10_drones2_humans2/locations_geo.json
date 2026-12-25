@@ -1,0 +1,244 @@
+{
+  "_comment": "Reference only: the loader reads planning_problem.json, whose x, y, z (meters) are relative to the origin below (x east, y north, z altitude above the origin).",
+  "metadata": {
+    "name": "section3",
+    "description": "10 terraced rows following the contour lines; collection point at the bottom, handover point above the middle terrace.",
+    "origin": {
+      "latitude": 41.16264,
+      "longitude": -7.62716,
+      "altitude": 135.0
+    }
+  },
+  "locations": [
+    {
+      "id": "row01_start",
+      "type": "row_end",
+      "description": "Row 1 start",
+      "coordinates": {
+        "latitude": 41.1625,
+        "longitude": -7.627,
+        "altitude": 140.0
+      }
+    },
+    {
+      "id": "row01_end",
+      "type": "row_end",
+      "description": "Row 1 end",
+      "coordinates": {
+        "latitude": 41.1626897,
+        "longitude": -7.6263077,
+        "altitude": 140.5
+      }
+    },
+    {
+      "id": "row02_start",
+      "type": "row_end",
+      "description": "Row 2 start",
+      "coordinates": {
+        "latitude": 41.1625254,
+        "longitude": -7.6270123,
+        "altitude": 141.2
+      }
+    },
+    {
+      "id": "row02_end",
+      "type": "row_end",
+      "description": "Row 2 end",
+      "coordinates": {
+        "latitude": 41.1627195,
+        "longitude": -7.6263036,
+        "altitude": 141.7
+      }
+    },
+    {
+      "id": "row03_start",
+      "type": "row_end",
+      "description": "Row 3 start",
+      "coordinates": {
+        "latitude": 41.1625507,
+        "longitude": -7.6270245,
+        "altitude": 142.4
+      }
+    },
+    {
+      "id": "row03_end",
+      "type": "row_end",
+      "description": "Row 3 end",
+      "coordinates": {
+        "latitude": 41.1627483,
+        "longitude": -7.6263034,
+        "altitude": 142.9
+      }
+    },
+    {
+      "id": "row04_start",
+      "type": "row_end",
+      "description": "Row 4 start",
+      "coordinates": {
+        "latitude": 41.1625761,
+        "longitude": -7.6270368,
+        "altitude": 143.6
+      }
+    },
+    {
+      "id": "row04_end",
+      "type": "row_end",
+      "description": "Row 4 end",
+      "coordinates": {
+        "latitude": 41.1627757,
+        "longitude": -7.6263083,
+        "altitude": 144.1
+      }
+    },
+    {
+      "id": "row05_start",
+      "type": "row_end",
+      "description": "Row 5 start",
+      "coordinates": {
+        "latitude": 41.1626015,
+        "longitude": -7.6270491,
+        "altitude": 144.8
+      }
+    },
+    {
+      "id": "row05_end",
+      "type": "row_end",
+      "description": "Row 5 end",
+      "coordinates": {
+        "latitude": 41.1628014,
+        "longitude": -7.6263193,
+        "altitude": 145.3
+      }
+    },
+    {
+      "id": "row06_start",
+      "type": "row_end",
+      "description": "Row 6 start",
+      "coordinates": {
+        "latitude": 41.1626268,
+        "longitude": -7.6270613,
+        "altitude": 146.0
+      }
+    },
+    {
+      "id": "row06_end",
+      "type": "row_end",
+      "description": "Row 6 end",
+      "coordinates": {
+        "latitude": 41.1628255,
+        "longitude": -7.6263364,
+        "altitude": 146.5
+      }
+    },
+    {
+      "id": "row07_start",
+      "type": "row_end",
+      "description": "Row 7 start",
+      "coordinates": {
+        "latitude": 41.1626522,
+        "longitude": -7.6270736,
+        "altitude": 147.2
+      }
+    },
+    {
+      "id": "row07_end",
+      "type": "row_end",
+      "description": "Row 7 end",
+      "coordinates": {
+        "latitude": 41.162848,
+        "longitude": -7.6263591,
+        "altitude": 147.7
+      }
+    },
+    {
+      "id": "row08_start",
+      "type": "row_end",
+      "description": "Row 8 start",
+      "coordinates": {
+        "latitude": 41.1626776,
+        "longitude": -7.6270858,
+        "altitude": 148.4
+      }
+    },
+    {
+      "id": "row08_end",
+      "type": "row_end",
+      "description": "Row 8 end",
+      "coordinates": {
+        "latitude": 41.1628693,
+        "longitude": -7.6263863,
+        "altitude": 148.9
+      }
+    },
+    {
+      "id": "row09_start",
+      "type": "row_end",
+      "description": "Row 9 start",
+      "coordinates": {
+        "latitude": 41.1627029,
+        "longitude": -7.6270981,
+        "altitude": 149.6
+      }
+    },
+    {
+      "id": "row09_end",
+      "type": "row_end",
+      "description": "Row 9 end",
+      "coordinates": {
+        "latitude": 41.1628898,
+        "longitude": -7.6264163,
+        "altitude": 150.1
+      }
+    },
+    {
+      "id": "row10_start",
+      "type": "row_end",
+      "description": "Row 10 start",
+      "coordinates": {
+        "latitude": 41.1627283,
+        "longitude": -7.6271104,
+        "altitude": 150.8
+      }
+    },
+    {
+      "id": "row10_end",
+      "type": "row_end",
+      "description": "Row 10 end",
+      "coordinates": {
+        "latitude": 41.16291,
+        "longitude": -7.6264472,
+        "altitude": 151.3
+      }
+    },
+    {
+      "id": "collection_point",
+      "type": "collection_point",
+      "description": "Collection point (boxes are loaded on the tractor)",
+      "coordinates": {
+        "latitude": 41.1624331,
+        "longitude": -7.6270694,
+        "altitude": 138.0
+      }
+    },
+    {
+      "id": "handover_point",
+      "type": "handover_point",
+      "description": "Handover point (drones pick up boxes)",
+      "coordinates": {
+        "latitude": 41.1628326,
+        "longitude": -7.626258,
+        "altitude": 145.8
+      }
+    },
+    {
+      "id": "final_destination",
+      "type": "final_destination",
+      "description": "Winery",
+      "coordinates": {
+        "latitude": 41.16264,
+        "longitude": -7.62716,
+        "altitude": 135.0
+      }
+    }
+  ]
+}

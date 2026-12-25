@@ -1,0 +1,11 @@
+label "success" = human1=human1_final & human2=human2_final;
+label "done" = (human1=human1_final | human1=human1_fail) & (human2=human2_final | human2=human2_fail);
+
+//objective, max
+P=? [ F "success" ]
+
+//objective, min
+R{"time"}=? [ F "done" ]
+
+//constraint, min, 0.5
+P=? [ F "success" ]

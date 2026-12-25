@@ -1,0 +1,785 @@
+{
+    "plan": [
+        {
+            "name": "move",
+            "agent": "drone1",
+            "initialLocation": "base_station",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 0,
+            "end": 3
+        },
+        {
+            "name": "move",
+            "agent": "drone2",
+            "initialLocation": "base_station",
+            "endLocation": "row04_start",
+            "taskId": null,
+            "start": 0,
+            "end": 4
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "base_station",
+            "endLocation": "row01_start",
+            "taskId": null,
+            "start": 0,
+            "end": 23
+        },
+        {
+            "name": "dotask",
+            "agent": "drone1",
+            "initialLocation": "row01_start",
+            "endLocation": "row01_end",
+            "taskId": "collect_images_row01",
+            "start": 3,
+            "end": 516
+        },
+        {
+            "name": "move",
+            "agent": "drone2",
+            "initialLocation": "row04_start",
+            "endLocation": "row05_start",
+            "taskId": null,
+            "start": 4,
+            "end": 5
+        },
+        {
+            "name": "move",
+            "agent": "drone2",
+            "initialLocation": "row05_start",
+            "endLocation": "row06_start",
+            "taskId": null,
+            "start": 5,
+            "end": 6
+        },
+        {
+            "name": "dotask",
+            "agent": "drone2",
+            "initialLocation": "row06_start",
+            "endLocation": "row06_end",
+            "taskId": "collect_images_row06",
+            "start": 6,
+            "end": 543
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row01_start",
+            "endLocation": "row02_start",
+            "taskId": null,
+            "start": 23,
+            "end": 33
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row02_start",
+            "endLocation": "row02_end",
+            "taskId": "collect_images_row02",
+            "start": 33,
+            "end": 789
+        },
+        {
+            "name": "move",
+            "agent": "drone1",
+            "initialLocation": "row01_end",
+            "endLocation": "row02_end",
+            "taskId": null,
+            "start": 516,
+            "end": 517
+        },
+        {
+            "name": "move",
+            "agent": "drone1",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 517,
+            "end": 518
+        },
+        {
+            "name": "dotask",
+            "agent": "drone1",
+            "initialLocation": "row03_end",
+            "endLocation": "row03_start",
+            "taskId": "collect_images_row03",
+            "start": 518,
+            "end": 1052
+        },
+        {
+            "name": "move",
+            "agent": "drone2",
+            "initialLocation": "row06_end",
+            "endLocation": "row07_end",
+            "taskId": null,
+            "start": 543,
+            "end": 544
+        },
+        {
+            "name": "dotask",
+            "agent": "drone2",
+            "initialLocation": "row07_end",
+            "endLocation": "row07_start",
+            "taskId": "collect_images_row07",
+            "start": 544,
+            "end": 1073
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row02_end",
+            "endLocation": "row03_end",
+            "taskId": null,
+            "start": 789,
+            "end": 800
+        },
+        {
+            "name": "move",
+            "agent": "human1",
+            "initialLocation": "row03_end",
+            "endLocation": "row04_end",
+            "taskId": null,
+            "start": 800,
+            "end": 810
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row04_end",
+            "endLocation": "row04_start",
+            "taskId": "collect_images_row04",
+            "start": 810,
+            "end": 1586
+        },
+        {
+            "name": "move",
+            "agent": "drone1",
+            "initialLocation": "row03_start",
+            "endLocation": "row04_start",
+            "taskId": null,
+            "start": 1052,
+            "end": 1053
+        },
+        {
+            "name": "move",
+            "agent": "drone1",
+            "initialLocation": "row04_start",
+            "endLocation": "row05_start",
+            "taskId": null,
+            "start": 1053,
+            "end": 1054
+        },
+        {
+            "name": "dotask",
+            "agent": "drone1",
+            "initialLocation": "row05_start",
+            "endLocation": "row05_end",
+            "taskId": "collect_images_row05",
+            "start": 1054,
+            "end": 1594
+        },
+        {
+            "name": "move",
+            "agent": "drone2",
+            "initialLocation": "row07_start",
+            "endLocation": "row08_start",
+            "taskId": null,
+            "start": 1073,
+            "end": 1074
+        },
+        {
+            "name": "dotask",
+            "agent": "drone2",
+            "initialLocation": "row08_start",
+            "endLocation": "row08_end",
+            "taskId": "collect_images_row08",
+            "start": 1074,
+            "end": 1593
+        }
+    ],
+    "pareto": [
+        {
+            "paretoSolutionId": 1,
+            "QoS": {
+                "probabilitySucc": 0.993,
+                "cost": 84.252,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 2,
+            "QoS": {
+                "probabilitySucc": 0.99,
+                "cost": 84.163,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 3,
+            "QoS": {
+                "probabilitySucc": 0.989,
+                "cost": 84.158,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 4,
+            "QoS": {
+                "probabilitySucc": 0.986,
+                "cost": 84.099,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 5,
+            "QoS": {
+                "probabilitySucc": 0.983,
+                "cost": 84.007,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 6,
+            "QoS": {
+                "probabilitySucc": 0.963,
+                "cost": 83.746,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 7,
+            "QoS": {
+                "probabilitySucc": 0.919,
+                "cost": 83.598,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 8,
+            "QoS": {
+                "probabilitySucc": 0.913,
+                "cost": 81.994,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 9,
+            "QoS": {
+                "probabilitySucc": 0.91,
+                "cost": 81.903,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        },
+        {
+            "paretoSolutionId": 10,
+            "QoS": {
+                "probabilitySucc": 0.907,
+                "cost": 81.841,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row02",
+                    "variable": "human1_maxRetry_collect_images_row02"
+                },
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_images_row04",
+                    "variable": "human1_maxRetry_collect_images_row04"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "drone1",
+                    "task": "collect_images_row01",
+                    "variable": "drone1_maxRetry_collect_images_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row05",
+                    "variable": "drone1_maxRetry_collect_images_row05"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row06",
+                    "variable": "drone2_maxRetry_collect_images_row06"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row07",
+                    "variable": "drone2_maxRetry_collect_images_row07"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_images_row08",
+                    "variable": "drone2_maxRetry_collect_images_row08"
+                }
+            ]
+        }
+    ],
+    "minProbability": 0.9
+}

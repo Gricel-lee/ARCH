@@ -1,0 +1,320 @@
+{
+  "problem_id": "170822915721",
+  "source_json": "../../Agricultural_simulator/arch_bridge/missions/terrace_survey/planning_problem.json",
+  "json_stem": "planning_problem",
+  "created_at": "2026-12-22T21:43:26.398330Z",
+  "runs": [
+    {
+      "run_id": "170822915721",
+      "parent_run_id": null,
+      "json_path": "170822915721/170822915721_planning_problem.json",
+      "output_dir": "170822915721/output_170822915721_planning_problem",
+      "time_of_change": null,
+      "change_description": null,
+      "change_type": null,
+      "change_values": {},
+      "failed_task": null,
+      "adaptation": null,
+      "adaptation_reason": null,
+      "agents_with_new_plan": [],
+      "plan_at_change": null,
+      "created_at": "2026-12-22T21:43:26.398289Z",
+      "updated_at": "2026-12-22T21:43:36.552206Z",
+      "status": "done",
+      "step": "pareto",
+      "message": "plan OPTIMAL, objective 671.342, timespan 4.63333 min",
+      "solve_options": {
+        "plan_options": {},
+        "run_pareto": true,
+        "evolution_params": null,
+        "check_retries": false
+      },
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": "OPTIMAL",
+        "objective": 671.3416666666667,
+        "timespan": 4.633333333333334,
+        "lateness": 0.0,
+        "solve_time": 0.08613881096243858,
+        "plan_file": "170822915721/output_170822915721_planning_problem/plan.txt"
+      },
+      "pareto_message": "7 solutions in 8.7 s, saved to 170822915721/output_170822915721_planning_problem/plan_alternatives.json",
+      "retries_message": null
+    },
+    {
+      "run_id": "170822915721_1",
+      "parent_run_id": "170822915721",
+      "json_path": "170822915721/170822915721_1_planning_problem_t1.1167.json",
+      "output_dir": "170822915721/output_170822915721_1_planning_problem_t1.1167",
+      "time_of_change": 1.1167,
+      "change_description": "lead: RGB camera fault during row 2",
+      "change_type": "task_failure",
+      "change_values": {
+        "failed_task": "collect_images_row02"
+      },
+      "failed_task": "collect_images_row02",
+      "adaptation": "A1",
+      "adaptation_reason": "right-shift is valid: drone1 +0.1 min",
+      "agents_with_new_plan": [
+        "drone1"
+      ],
+      "plan_at_change": "170822915721/changes/170822915721_1_plan.txt",
+      "created_at": "2026-12-22T21:45:54.770262Z",
+      "updated_at": "2026-12-22T21:45:54.774756Z",
+      "status": "done",
+      "step": "shift",
+      "message": "",
+      "solve_options": null,
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": null,
+        "objective": null,
+        "timespan": 4.633333333333334,
+        "lateness": 0.0,
+        "solve_time": null,
+        "plan_file": "170822915721/output_170822915721_1_planning_problem_t1.1167/plan.txt"
+      },
+      "pareto_message": "7 of 7 Pareto solutions comply",
+      "retries_message": null
+    },
+    {
+      "run_id": "170822915721_2",
+      "parent_run_id": "170822915721_1",
+      "json_path": "170822915721/170822915721_2_planning_problem_t1.828.json",
+      "output_dir": "170822915721/output_170822915721_2_planning_problem_t1.828",
+      "time_of_change": 1.828,
+      "change_description": "context: the lab needs a more reliable survey (target 0.90 -> 0.95)",
+      "change_type": "min_success_probability",
+      "change_values": {
+        "new_mission_probability_of_success": 0.95
+      },
+      "failed_task": null,
+      "adaptation": "A1",
+      "adaptation_reason": "6 of 7 Pareto solutions reach 0.95",
+      "agents_with_new_plan": [],
+      "plan_at_change": "170822915721/changes/170822915721_2_plan.txt",
+      "created_at": "2026-12-22T21:46:54.026838Z",
+      "updated_at": "2026-12-22T21:46:54.033254Z",
+      "status": "done",
+      "step": null,
+      "message": "",
+      "solve_options": null,
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": null,
+        "objective": null,
+        "timespan": 4.633333333333334,
+        "lateness": 0.0,
+        "solve_time": null,
+        "plan_file": "170822915721/output_170822915721_2_planning_problem_t1.828/plan.txt"
+      },
+      "pareto_message": "6 of 7 Pareto solutions comply",
+      "retries_message": null
+    },
+    {
+      "run_id": "170822915721_3",
+      "parent_run_id": "170822915721_2",
+      "json_path": "170822915721/170822915721_3_planning_problem_t2.2273.json",
+      "output_dir": "170822915721/output_170822915721_3_planning_problem_t2.2273",
+      "time_of_change": 2.2273,
+      "change_description": "context: only reliable agents (min assignment probability 0.95)",
+      "change_type": "min_assignment_probability",
+      "change_values": {
+        "new_min_assignment_probability": 0.95
+      },
+      "failed_task": null,
+      "adaptation": "A3",
+      "adaptation_reason": "below the new minimum assignment probability 0.95: drone2 for collect_thermal_row01 (0.9); drone1 for collect_images_row03 (0.92); drone1 for collect_images_row01 (0.92); and 1 more",
+      "agents_with_new_plan": [],
+      "plan_at_change": "170822915721/changes/170822915721_3_plan.txt",
+      "created_at": "2026-12-22T21:47:35.606813Z",
+      "updated_at": "2026-12-22T21:47:35.653079Z",
+      "status": "no_plan",
+      "step": "plan",
+      "message": "No plan found within 0.5 min (the mission may be infeasible, or need a longer time limit).",
+      "solve_options": {
+        "plan_options": {},
+        "run_pareto": true,
+        "evolution_params": null,
+        "check_retries": true
+      },
+      "plan": {
+        "found": false,
+        "message": "No plan found within 0.5 min (the mission may be infeasible, or need a longer time limit).",
+        "status": null,
+        "objective": null,
+        "timespan": null,
+        "lateness": null,
+        "solve_time": null,
+        "plan_file": null
+      },
+      "pareto_message": null,
+      "retries_message": null
+    },
+    {
+      "run_id": "170822915721_4",
+      "parent_run_id": "170822915721",
+      "json_path": "170822915721/170822915721_4_planning_problem_t1.1632.json",
+      "output_dir": "170822915721/output_170822915721_4_planning_problem_t1.1632",
+      "time_of_change": 1.1632,
+      "change_description": "human1: sample bag torn during row 3",
+      "change_type": "task_failure",
+      "change_values": {
+        "failed_task": "collect_samples_row03"
+      },
+      "failed_task": "collect_samples_row03",
+      "adaptation": "A3",
+      "adaptation_reason": "the right-shift (human1 +0.7 min) is not valid: collect_samples_row03 and collect_images_row03 use path row03_start__row03_end at the same time, from minute 2.4",
+      "agents_with_new_plan": [
+        "drone1",
+        "drone2",
+        "human1",
+        "human2"
+      ],
+      "plan_at_change": "170822915721/changes/170822915721_4_plan.txt",
+      "created_at": "2026-12-22T21:54:21.517121Z",
+      "updated_at": "2026-12-22T21:54:30.092634Z",
+      "status": "done",
+      "step": "join",
+      "message": "plan OPTIMAL, objective 670.983, timespan 5.1 min",
+      "solve_options": {
+        "plan_options": {},
+        "run_pareto": true,
+        "evolution_params": null,
+        "check_retries": true
+      },
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": "OPTIMAL",
+        "objective": 670.9833333333333,
+        "timespan": 5.1,
+        "lateness": 0.0,
+        "solve_time": 0.04679299797862768,
+        "plan_file": "170822915721/output_170822915721_4_planning_problem_t1.1632/plan.txt"
+      },
+      "pareto_message": "12 solutions in 7.4 s, saved to 170822915721/output_170822915721_4_planning_problem_t1.1632/plan_alternatives.json",
+      "retries_message": "12 of 12 Pareto solutions pass with their retries"
+    },
+    {
+      "run_id": "170822915721_5",
+      "parent_run_id": "170822915721_4",
+      "json_path": "170822915721/170822915721_5_planning_problem_t1.5615.json",
+      "output_dir": "170822915721/output_170822915721_5_planning_problem_t1.5615",
+      "time_of_change": 1.5615,
+      "change_description": "context: the lab needs a more reliable survey (target 0.90 -> 0.95)",
+      "change_type": "min_success_probability",
+      "change_values": {
+        "new_mission_probability_of_success": 0.95
+      },
+      "failed_task": null,
+      "adaptation": "A1",
+      "adaptation_reason": "9 of 12 Pareto solutions reach 0.95",
+      "agents_with_new_plan": [],
+      "plan_at_change": "170822915721/changes/170822915721_5_plan.txt",
+      "created_at": "2026-12-22T21:54:57.311514Z",
+      "updated_at": "2026-12-22T21:54:57.315959Z",
+      "status": "done",
+      "step": null,
+      "message": "",
+      "solve_options": null,
+      "plan": {
+        "found": true,
+        "message": "",
+        "status": "OPTIMAL",
+        "objective": 670.9833333333333,
+        "timespan": 5.1,
+        "lateness": 0.0,
+        "solve_time": 0.04679299797862768,
+        "plan_file": "170822915721/output_170822915721_5_planning_problem_t1.5615/plan.txt"
+      },
+      "pareto_message": "9 of 12 Pareto solutions comply",
+      "retries_message": null
+    },
+    {
+      "run_id": "170822915721_6",
+      "parent_run_id": "170822915721_5",
+      "json_path": "170822915721/170822915721_6_planning_problem_t2.1631.json",
+      "output_dir": "170822915721/output_170822915721_6_planning_problem_t2.1631",
+      "time_of_change": 2.1631,
+      "change_description": "DT: human1 tired, less likely to sample row 2 well",
+      "change_type": "agent_task_probability",
+      "change_values": {
+        "agent": "human1",
+        "task": "collect_samples_row02",
+        "new_probability_of_success": 0.85
+      },
+      "failed_task": null,
+      "adaptation": "A2",
+      "adaptation_reason": "the probability of (human1, collect_samples_row02) fell from 0.98 to 0.85: new Pareto front",
+      "agents_with_new_plan": [
+        "drone1",
+        "drone2",
+        "human1",
+        "human2"
+      ],
+      "plan_at_change": "170822915721/changes/170822915721_6_plan.txt",
+      "created_at": "2026-12-22T21:55:40.851201Z",
+      "updated_at": "2026-12-22T21:55:47.237275Z",
+      "status": "done",
+      "step": "join",
+      "message": "",
+      "solve_options": {
+        "plan_options": {},
+        "run_pareto": true,
+        "evolution_params": null,
+        "check_retries": true
+      },
+      "plan": {
+        "found": true,
+        "message": "plan of the remaining tasks kept (A2)",
+        "status": null,
+        "objective": null,
+        "timespan": null,
+        "lateness": null,
+        "solve_time": null,
+        "plan_file": "170822915721/output_170822915721_6_planning_problem_t2.1631/plan.txt"
+      },
+      "pareto_message": "9 solutions in 5.1 s, saved to 170822915721/output_170822915721_6_planning_problem_t2.1631/plan_alternatives.json",
+      "retries_message": "9 of 9 Pareto solutions pass with their retries"
+    },
+    {
+      "run_id": "170822915721_7",
+      "parent_run_id": "170822915721_6",
+      "json_path": "170822915721/170822915721_7_planning_problem_t4.3096.json",
+      "output_dir": "170822915721/output_170822915721_7_planning_problem_t4.3096",
+      "time_of_change": 4.3096,
+      "change_description": "context: only agents at least 90% likely to succeed",
+      "change_type": "min_assignment_probability",
+      "change_values": {
+        "new_min_assignment_probability": 0.9
+      },
+      "failed_task": null,
+      "adaptation": "none",
+      "adaptation_reason": "every task left is assigned to an agent with a probability of at least 0.9",
+      "agents_with_new_plan": [],
+      "plan_at_change": "170822915721/changes/170822915721_7_plan.txt",
+      "created_at": "2026-12-22T21:57:57.870202Z",
+      "updated_at": "2026-12-22T21:57:57.873530Z",
+      "status": "done",
+      "step": null,
+      "message": "",
+      "solve_options": null,
+      "plan": {
+        "found": true,
+        "message": "plan of the remaining tasks kept (A2)",
+        "status": null,
+        "objective": null,
+        "timespan": null,
+        "lateness": null,
+        "solve_time": null,
+        "plan_file": "170822915721/output_170822915721_7_planning_problem_t4.3096/plan.txt"
+      },
+      "pareto_message": "9 of 9 Pareto solutions comply",
+      "retries_message": null
+    }
+  ]
+}

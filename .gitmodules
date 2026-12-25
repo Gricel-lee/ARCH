@@ -1,0 +1,4 @@
+[submodule "ARCH_planner/apps/EvoChecker"]
+	path = ARCH_planner/apps/EvoChecker
+	url = https://github.com/gerasimou/EvoChecker.git
+	branch = evoCheckerJar

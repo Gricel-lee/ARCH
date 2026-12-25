@@ -1,0 +1,2753 @@
+{
+    "plan": [
+        {
+            "name": "dotask",
+            "agent": "drone2",
+            "initialLocation": "row01_start",
+            "endLocation": "row01_end",
+            "taskId": "collect_thermal_row01",
+            "start": 161,
+            "end": 222
+        },
+        {
+            "name": "dotask",
+            "agent": "human2",
+            "initialLocation": "row04_end",
+            "endLocation": "row04_start",
+            "taskId": "collect_samples_row04",
+            "start": 176,
+            "end": 306
+        },
+        {
+            "name": "dotask",
+            "agent": "drone1",
+            "initialLocation": "row03_end",
+            "endLocation": "row03_start",
+            "taskId": "collect_images_row03",
+            "start": 186,
+            "end": 234
+        },
+        {
+            "name": "dotask",
+            "agent": "human1",
+            "initialLocation": "row02_end",
+            "endLocation": "row02_start",
+            "taskId": "collect_samples_row02",
+            "start": 190,
+            "end": 306
+        },
+        {
+            "name": "dotask",
+            "agent": "drone2",
+            "initialLocation": "row03_start",
+            "endLocation": "row03_end",
+            "taskId": "collect_thermal_row03",
+            "start": 234,
+            "end": 295
+        }
+    ],
+    "pareto": [
+        {
+            "paretoSolutionId": 1,
+            "QoS": {
+                "probabilitySucc": 0.996,
+                "cost": 7.534,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.027643295004963875,
+                "timespan": 9.433333333333334,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 9,
+                "agents": {
+                    "human1": {
+                        "end": 8.966666666666667,
+                        "attempts": 3,
+                        "fatigue": 46.8,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 9.433333333333334,
+                        "attempts": 3,
+                        "fatigue": 61.5,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 4.7,
+                        "attempts": 2,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.9,
+                        "attempts": 6,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry2",
+                        "start": 283,
+                        "end": 344
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry1",
+                        "start": 306,
+                        "end": 436
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 344,
+                        "end": 345
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 345,
+                        "end": 350
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 350,
+                        "end": 351
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 351,
+                        "end": 412
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 412,
+                        "end": 473
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry2",
+                        "start": 436,
+                        "end": 566
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 473,
+                        "end": 534
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 2,
+            "QoS": {
+                "probabilitySucc": 0.994,
+                "cost": 7.525,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.029041161062195897,
+                "timespan": 9.433333333333334,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 9,
+                "agents": {
+                    "human1": {
+                        "end": 8.966666666666667,
+                        "attempts": 3,
+                        "fatigue": 46.8,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 9.433333333333334,
+                        "attempts": 3,
+                        "fatigue": 61.5,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 5.5,
+                        "attempts": 3,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.55,
+                        "attempts": 5,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 282,
+                        "end": 330
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 283,
+                        "end": 284
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 284,
+                        "end": 289
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 289,
+                        "end": 290
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry1",
+                        "start": 306,
+                        "end": 436
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 330,
+                        "end": 391
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 391,
+                        "end": 452
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry2",
+                        "start": 436,
+                        "end": 566
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 452,
+                        "end": 513
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 3,
+            "QoS": {
+                "probabilitySucc": 0.986,
+                "cost": 7.518,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.034177590045146644,
+                "timespan": 10.9,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 8,
+                "agents": {
+                    "human1": {
+                        "end": 10.9,
+                        "attempts": 4,
+                        "fatigue": 47.03333333333333,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 9.433333333333334,
+                        "attempts": 3,
+                        "fatigue": 61.5,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 4.7,
+                        "attempts": 2,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 6.866666666666666,
+                        "attempts": 4,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 283,
+                        "end": 284
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 284,
+                        "end": 289
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 289,
+                        "end": 290
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 290,
+                        "end": 351
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry1",
+                        "start": 306,
+                        "end": 436
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 351,
+                        "end": 412
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry2",
+                        "start": 436,
+                        "end": 566
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry3",
+                        "start": 538,
+                        "end": 654
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 4,
+            "QoS": {
+                "probabilitySucc": 0.985,
+                "cost": 7.516,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.03053561004344374,
+                "timespan": 8.966666666666667,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 6,
+                "agents": {
+                    "human1": {
+                        "end": 8.966666666666667,
+                        "attempts": 3,
+                        "fatigue": 46.8,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 7.266666666666667,
+                        "attempts": 2,
+                        "fatigue": 61.266666666666666,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 4.7,
+                        "attempts": 2,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 6.866666666666666,
+                        "attempts": 4,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 283,
+                        "end": 284
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 284,
+                        "end": 289
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 289,
+                        "end": 290
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 290,
+                        "end": 351
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04#retry1",
+                        "start": 306,
+                        "end": 436
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 351,
+                        "end": 412
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 5,
+            "QoS": {
+                "probabilitySucc": 0.97,
+                "cost": 7.471,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.02683907200116664,
+                "timespan": 10.9,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 9,
+                "agents": {
+                    "human1": {
+                        "end": 10.9,
+                        "attempts": 4,
+                        "fatigue": 47.03333333333333,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 5.1,
+                        "attempts": 1,
+                        "fatigue": 61.03333333333333,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 5.5,
+                        "attempts": 3,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.9,
+                        "attempts": 6,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 282,
+                        "end": 330
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry2",
+                        "start": 283,
+                        "end": 344
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 344,
+                        "end": 345
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 345,
+                        "end": 350
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 350,
+                        "end": 351
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 351,
+                        "end": 412
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 412,
+                        "end": 473
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 473,
+                        "end": 534
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry3",
+                        "start": 538,
+                        "end": 654
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 6,
+            "QoS": {
+                "probabilitySucc": 0.965,
+                "cost": 7.46,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 3,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.02335588203277439,
+                "timespan": 10.9,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 8,
+                "agents": {
+                    "human1": {
+                        "end": 10.9,
+                        "attempts": 4,
+                        "fatigue": 47.03333333333333,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 5.1,
+                        "attempts": 1,
+                        "fatigue": 61.03333333333333,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 5.5,
+                        "attempts": 3,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.55,
+                        "attempts": 5,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 282,
+                        "end": 330
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 283,
+                        "end": 284
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 284,
+                        "end": 289
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 289,
+                        "end": 290
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 330,
+                        "end": 391
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 391,
+                        "end": 452
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 452,
+                        "end": 513
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry3",
+                        "start": 538,
+                        "end": 654
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 7,
+            "QoS": {
+                "probabilitySucc": 0.964,
+                "cost": 7.459,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 2,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.024936481029726565,
+                "timespan": 8.966666666666667,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 7,
+                "agents": {
+                    "human1": {
+                        "end": 8.966666666666667,
+                        "attempts": 3,
+                        "fatigue": 46.8,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 5.1,
+                        "attempts": 1,
+                        "fatigue": 61.03333333333333,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 5.5,
+                        "attempts": 3,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.55,
+                        "attempts": 5,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 282,
+                        "end": 330
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 283,
+                        "end": 284
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 284,
+                        "end": 289
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 289,
+                        "end": 290
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 330,
+                        "end": 391
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 391,
+                        "end": 452
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry2",
+                        "start": 422,
+                        "end": 538
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 452,
+                        "end": 513
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 8,
+            "QoS": {
+                "probabilitySucc": 0.958,
+                "cost": 7.447,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.016546050901524723,
+                "timespan": 8.9,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 7,
+                "agents": {
+                    "human1": {
+                        "end": 7.033333333333333,
+                        "attempts": 2,
+                        "fatigue": 46.56666666666667,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 5.1,
+                        "attempts": 1,
+                        "fatigue": 61.03333333333333,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 5.5,
+                        "attempts": 3,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.9,
+                        "attempts": 6,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 282,
+                        "end": 330
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry2",
+                        "start": 283,
+                        "end": 344
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 344,
+                        "end": 345
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 345,
+                        "end": 350
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 350,
+                        "end": 351
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 351,
+                        "end": 412
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 412,
+                        "end": 473
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 473,
+                        "end": 534
+                    }
+                ]
+            }
+        },
+        {
+            "paretoSolutionId": 9,
+            "QoS": {
+                "probabilitySucc": 0.953,
+                "cost": 7.436,
+                "meetsMinProbability": true
+            },
+            "tasksRetries": [
+                {
+                    "maxRetry": 1,
+                    "agent": "human1",
+                    "task": "collect_samples_row02",
+                    "variable": "human1_maxRetry_collect_samples_row02"
+                },
+                {
+                    "maxRetry": 0,
+                    "agent": "human2",
+                    "task": "collect_samples_row04",
+                    "variable": "human2_maxRetry_collect_samples_row04"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone1",
+                    "task": "collect_images_row03",
+                    "variable": "drone1_maxRetry_collect_images_row03"
+                },
+                {
+                    "maxRetry": 1,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row01",
+                    "variable": "drone2_maxRetry_collect_thermal_row01"
+                },
+                {
+                    "maxRetry": 2,
+                    "agent": "drone2",
+                    "task": "collect_thermal_row03",
+                    "variable": "drone2_maxRetry_collect_thermal_row03"
+                }
+            ],
+            "meetsAllConstraints": true,
+            "retryCheck": {
+                "status": "OPTIMAL",
+                "solveTime": 0.024500185041688383,
+                "timespan": 8.55,
+                "lateness": 0.0,
+                "maxDuration": 15.0,
+                "totalRetries": 6,
+                "agents": {
+                    "human1": {
+                        "end": 7.033333333333333,
+                        "attempts": 2,
+                        "fatigue": 46.56666666666667,
+                        "steps": 44.0
+                    },
+                    "human2": {
+                        "end": 5.1,
+                        "attempts": 1,
+                        "fatigue": 61.03333333333333,
+                        "steps": 56.0
+                    },
+                    "drone1": {
+                        "end": 5.5,
+                        "attempts": 3,
+                        "fatigue": null,
+                        "steps": null
+                    },
+                    "drone2": {
+                        "end": 8.55,
+                        "attempts": 5,
+                        "fatigue": null,
+                        "steps": null
+                    }
+                },
+                "violations": [],
+                "plan": [
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 136,
+                        "end": 146
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row04_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 137,
+                        "end": 138
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 138,
+                        "end": 139
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row01_start",
+                        "taskId": null,
+                        "start": 139,
+                        "end": 140
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 146,
+                        "end": 159
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row04_end",
+                        "taskId": null,
+                        "start": 159,
+                        "end": 176
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 161,
+                        "end": 162
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_start",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01",
+                        "start": 161,
+                        "end": 222
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row03_end",
+                        "taskId": null,
+                        "start": 162,
+                        "end": 163
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human2",
+                        "initialLocation": "row04_end",
+                        "endLocation": "row04_start",
+                        "taskId": "collect_samples_row04",
+                        "start": 176,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03",
+                        "start": 186,
+                        "end": 234
+                    },
+                    {
+                        "name": "move",
+                        "agent": "human1",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 186,
+                        "end": 190
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02",
+                        "start": 190,
+                        "end": 306
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row01_end",
+                        "taskId": "collect_thermal_row01#retry1",
+                        "start": 222,
+                        "end": 283
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry1",
+                        "start": 234,
+                        "end": 282
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone1",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_start",
+                        "taskId": "collect_images_row03#retry2",
+                        "start": 282,
+                        "end": 330
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row01_end",
+                        "endLocation": "row02_end",
+                        "taskId": null,
+                        "start": 283,
+                        "end": 284
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_end",
+                        "endLocation": "row02_start",
+                        "taskId": null,
+                        "start": 284,
+                        "end": 289
+                    },
+                    {
+                        "name": "move",
+                        "agent": "drone2",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row03_start",
+                        "taskId": null,
+                        "start": 289,
+                        "end": 290
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "human1",
+                        "initialLocation": "row02_start",
+                        "endLocation": "row02_start",
+                        "taskId": "collect_samples_row02#retry1",
+                        "start": 306,
+                        "end": 422
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_start",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03",
+                        "start": 330,
+                        "end": 391
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry1",
+                        "start": 391,
+                        "end": 452
+                    },
+                    {
+                        "name": "dotask",
+                        "agent": "drone2",
+                        "initialLocation": "row03_end",
+                        "endLocation": "row03_end",
+                        "taskId": "collect_thermal_row03#retry2",
+                        "start": 452,
+                        "end": 513
+                    }
+                ]
+            }
+        }
+    ],
+    "minProbability": 0.95,
+    "timeResolution": 60
+}

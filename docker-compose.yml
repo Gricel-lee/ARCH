@@ -1,0 +1,40 @@
+# ARCH planner (http://localhost:8000) and adaptation (http://localhost:8001/docs).
+#
+# From the ARCH folder, after `git submodule update --init` (EvoChecker):
+#     docker compose up --build              # both apps
+#     docker compose up --build planner      # the planner only
+#
+# Both apps use ./data at the same path (/app/data): the adaptation app checks that the planner
+# uses its data folder. The example missions of ARCH_planner/data are mounted read-only at
+# /app/examples, e.g. source_json_path "/app/examples/vineyard_sections/<scenario>/planning_problem.json".
+
+services:
+  planner:
+    build: ARCH_planner
+    image: arch-planner
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ARCH_planner/data:/app/examples:ro
+      # edit the planner settings without rebuilding the image
+      - ./ARCH_planner/config.json:/app/config.json:ro
+    environment:
+      # Ollama running on the host machine (explanations)
+      ARCH_OLLAMA_HOST: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  adaptation:
+    build: ARCH_adaptation
+    image: arch-adaptation
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./ARCH_planner/data:/app/examples:ro
+    environment:
+      ARCH_PLANNER_URL: http://planner:8000
+    depends_on:
+      - planner

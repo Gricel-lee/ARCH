@@ -1,0 +1,224 @@
+{
+  "_comment": "Reference only: the loader reads planning_problem.json, whose x, y, z (meters) are relative to the origin below (x east, y north, z altitude above the origin).",
+  "metadata": {
+    "name": "section2",
+    "description": "Monitoring of a steep-slope old vineyard: 6 terraced rows on the low land (human workers or drones) and 4 rows on the far high land (drones only); workers and drones start at the base station at the bottom.",
+    "origin": {
+      "latitude": 41.1641432,
+      "longitude": -7.6265838,
+      "altitude": 148.0
+    }
+  },
+  "locations": [
+    {
+      "id": "row01_start",
+      "type": "row_end",
+      "description": "Row 1 start (low land)",
+      "coordinates": {
+        "latitude": 41.1642,
+        "longitude": -7.6265,
+        "altitude": 150.0
+      }
+    },
+    {
+      "id": "row01_end",
+      "type": "row_end",
+      "description": "Row 1 end (low land)",
+      "coordinates": {
+        "latitude": 41.1642724,
+        "longitude": -7.6259549,
+        "altitude": 151.0
+      }
+    },
+    {
+      "id": "row02_start",
+      "type": "row_end",
+      "description": "Row 2 start (low land)",
+      "coordinates": {
+        "latitude": 41.1642222,
+        "longitude": -7.6265052,
+        "altitude": 152.5
+      }
+    },
+    {
+      "id": "row02_end",
+      "type": "row_end",
+      "description": "Row 2 end (low land)",
+      "coordinates": {
+        "latitude": 41.1642963,
+        "longitude": -7.6259464,
+        "altitude": 153.5
+      }
+    },
+    {
+      "id": "row03_start",
+      "type": "row_end",
+      "description": "Row 3 start (low land)",
+      "coordinates": {
+        "latitude": 41.1642443,
+        "longitude": -7.6265104,
+        "altitude": 155.0
+      }
+    },
+    {
+      "id": "row03_end",
+      "type": "row_end",
+      "description": "Row 3 end (low land)",
+      "coordinates": {
+        "latitude": 41.1643199,
+        "longitude": -7.6259411,
+        "altitude": 156.0
+      }
+    },
+    {
+      "id": "row04_start",
+      "type": "row_end",
+      "description": "Row 4 start (low land)",
+      "coordinates": {
+        "latitude": 41.1642665,
+        "longitude": -7.6265156,
+        "altitude": 157.5
+      }
+    },
+    {
+      "id": "row04_end",
+      "type": "row_end",
+      "description": "Row 4 end (low land)",
+      "coordinates": {
+        "latitude": 41.1643428,
+        "longitude": -7.6259401,
+        "altitude": 158.5
+      }
+    },
+    {
+      "id": "row05_start",
+      "type": "row_end",
+      "description": "Row 5 start (low land)",
+      "coordinates": {
+        "latitude": 41.1642886,
+        "longitude": -7.6265208,
+        "altitude": 160.0
+      }
+    },
+    {
+      "id": "row05_end",
+      "type": "row_end",
+      "description": "Row 5 end (low land)",
+      "coordinates": {
+        "latitude": 41.1643652,
+        "longitude": -7.6259442,
+        "altitude": 161.0
+      }
+    },
+    {
+      "id": "row06_start",
+      "type": "row_end",
+      "description": "Row 6 start (low land)",
+      "coordinates": {
+        "latitude": 41.1643108,
+        "longitude": -7.6265259,
+        "altitude": 162.5
+      }
+    },
+    {
+      "id": "row06_end",
+      "type": "row_end",
+      "description": "Row 6 end (low land)",
+      "coordinates": {
+        "latitude": 41.1643868,
+        "longitude": -7.6259534,
+        "altitude": 163.5
+      }
+    },
+    {
+      "id": "row07_start",
+      "type": "row_end",
+      "description": "Row 7 start (high land)",
+      "coordinates": {
+        "latitude": 41.1646874,
+        "longitude": -7.6266142,
+        "altitude": 190.0
+      }
+    },
+    {
+      "id": "row07_end",
+      "type": "row_end",
+      "description": "Row 7 end (high land)",
+      "coordinates": {
+        "latitude": 41.1647622,
+        "longitude": -7.6260504,
+        "altitude": 191.0
+      }
+    },
+    {
+      "id": "row08_start",
+      "type": "row_end",
+      "description": "Row 8 start (high land)",
+      "coordinates": {
+        "latitude": 41.1647095,
+        "longitude": -7.6266193,
+        "altitude": 192.5
+      }
+    },
+    {
+      "id": "row08_end",
+      "type": "row_end",
+      "description": "Row 8 end (high land)",
+      "coordinates": {
+        "latitude": 41.1647827,
+        "longitude": -7.6260681,
+        "altitude": 193.5
+      }
+    },
+    {
+      "id": "row09_start",
+      "type": "row_end",
+      "description": "Row 9 start (high land)",
+      "coordinates": {
+        "latitude": 41.1647317,
+        "longitude": -7.6266245,
+        "altitude": 195.0
+      }
+    },
+    {
+      "id": "row09_end",
+      "type": "row_end",
+      "description": "Row 9 end (high land)",
+      "coordinates": {
+        "latitude": 41.1648029,
+        "longitude": -7.6260882,
+        "altitude": 196.0
+      }
+    },
+    {
+      "id": "row10_start",
+      "type": "row_end",
+      "description": "Row 10 start (high land)",
+      "coordinates": {
+        "latitude": 41.1647538,
+        "longitude": -7.6266297,
+        "altitude": 197.5
+      }
+    },
+    {
+      "id": "row10_end",
+      "type": "row_end",
+      "description": "Row 10 end (high land)",
+      "coordinates": {
+        "latitude": 41.164823,
+        "longitude": -7.626109,
+        "altitude": 198.5
+      }
+    },
+    {
+      "id": "base_station",
+      "type": "base_station",
+      "description": "Base station (workers and drones start here)",
+      "coordinates": {
+        "latitude": 41.1641432,
+        "longitude": -7.6265838,
+        "altitude": 148.0
+      }
+    }
+  ]
+}
