@@ -24,7 +24,11 @@ Neither package depends on a simulator or a robot middleware. Any client (a robo
 
 # Architecture
 
+A high-level description of the ARCH approach:
+
 ![ARCH overview](docs/images/overview.jpg)
+
+The following diagram shows the implementation details: the two apps, their main components and the data they share.
 
 ```mermaid
 flowchart LR
@@ -312,6 +316,6 @@ data/<ID>/
 
 # Licence
 
-Copyright 2026 Gricel Vázquez. ARCH is released under the [Apache License 2.0](LICENSE).
+Copyright 2026. ARCH is released under the [Apache License 2.0](LICENSE).
 
 Dependencies keep their own licences. Google OR-Tools and CPMpy also use Apache-2.0, and the other Python packages use permissive licences (such as MIT and BSD) that are compatible with it. EvoChecker and PRISM use the GPL: ARCH only runs them as a separate program, so its own code can be under Apache-2.0. If you redistribute them (e.g. in a Docker image), follow the GPL for those parts.
