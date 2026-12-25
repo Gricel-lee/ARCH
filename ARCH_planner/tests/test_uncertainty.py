@@ -28,6 +28,7 @@ from arch_plan.core.uncertainty.config import (
     UncertaintyConfig,
 )
 from arch_plan.core.uncertainty.evochecker import (
+    NoParetoFrontError,
     check_installed,
     config_properties,
     find_results,
@@ -431,6 +432,23 @@ class TestPlanActions:
             plan_actions(tmp_path / "problem.json")
 
 
+def test_generate_alternative_plans_without_front(
+    tmp_path: Path, small_mission_data: dict[str, Any], small_plan: list[PlanAction], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """EvoChecker ends without a Pareto front: an empty front is saved, and the note says so."""
+
+    def no_front(*args: Any, **kwargs: Any) -> None:
+        """EvoChecker ended normally without a front."""
+        raise NoParetoFrontError("no front")
+
+    monkeypatch.setattr("arch_plan.core.uncertainty.alternatives.run_evochecker", no_front)
+    mission_file = tmp_path / "problem.json"
+    mission_file.write_text(json.dumps(small_mission_data))
+    run = generate_alternative_plans(mission_file, small_plan)
+    assert run.evochecker is None and "no Pareto front found" in run.note
+    assert load_alternatives(run.alternatives_file).pareto == []
+
+
 def test_generate_alternative_plans_without_retries(
     tmp_path: Path, small_mission_data: dict[str, Any], small_plan: list[PlanAction], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -497,7 +515,7 @@ def test_generate_alternative_plans_with_evochecker(tmp_path: Path) -> None:
         assert path.parent == output_dir and path.is_file()
     assert not (output_dir / "evochecker" / "libs").exists()
     pareto = run.alternatives.pareto
-    assert pareto
+    assert pareto, (output_dir / "evochecker_log.txt").read_text()
     for solution in pareto:
         assert 0 < solution.QoS.probabilitySucc <= 1 and solution.QoS.cost > 0
         assert {r.task for r in solution.tasksRetries} == {

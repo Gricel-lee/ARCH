@@ -31,6 +31,10 @@ class EvoCheckerError(RuntimeError):
     """EvoChecker is missing, failed, or did not write its results."""
 
 
+class NoParetoFrontError(EvoCheckerError):
+    """EvoChecker ended normally but wrote no Pareto front."""
+
+
 @dataclass(frozen=True)
 class EvoCheckerResult:
     """Files written by one EvoChecker run."""
@@ -116,16 +120,24 @@ def find_results(results_dir: FilePath) -> tuple[FilePath, FilePath]:
     """Newest ``*_Front`` file in ``results_dir`` (searched recursively) and its ``*_Set`` file.
 
     Raises:
-        EvoCheckerError: if there is no front file or its set file is missing.
+        NoParetoFrontError: if there is no front file.
+        EvoCheckerError: if the set file of the front is missing.
     """
     fronts = sorted(results_dir.rglob("*_Front"), key=lambda f: f.stat().st_mtime)
     if not fronts:
-        raise EvoCheckerError(f"No EvoChecker Pareto front in {results_dir}")
+        raise NoParetoFrontError(f"No EvoChecker Pareto front in {results_dir}")
     front = fronts[-1]
     pareto_set = front.with_name(front.name.removesuffix("_Front") + "_Set")
     if not pareto_set.is_file():
         raise EvoCheckerError(f"Pareto set {pareto_set} is missing")
     return front, pareto_set
+
+
+def log_tail(log_file: FilePath, lines: int = 20) -> str:
+    """Last ``lines`` lines of the EvoChecker log, to show in an error message."""
+    if not log_file.is_file():
+        return ""
+    return "\n".join(log_file.read_text(encoding="utf-8", errors="replace").splitlines()[-lines:])
 
 
 def stop_process_group(process: subprocess.Popen) -> None:
@@ -179,8 +191,8 @@ def run_evochecker(
         time_limit: Seconds before EvoChecker is aborted (None = ``TIME_LIMIT_SECONDS`` of config).
 
     Raises:
-        EvoCheckerError: if EvoChecker is missing, fails, is aborted at the time limit, or
-            writes no results.
+        NoParetoFrontError: if EvoChecker ends normally but writes no Pareto front.
+        EvoCheckerError: if EvoChecker is missing, fails or is aborted at the time limit.
     """
     jar = check_installed(evochecker_dir)
     output_dir = config_file.parent
@@ -217,9 +229,9 @@ def run_evochecker(
         libs_link.unlink(missing_ok=True)
     elapsed = time.perf_counter() - started
     if returncode != 0:
-        raise EvoCheckerError(f"EvoChecker exited with code {returncode}, see {log_file}")
+        raise EvoCheckerError(f"EvoChecker exited with code {returncode}, see {log_file}:\n{log_tail(log_file)}")
     try:
         front, pareto_set = find_results(work_dir)
     except EvoCheckerError as error:
-        raise EvoCheckerError(f"{error}: see {log_file}") from error
+        raise type(error)(f"{error}: see {log_file}:\n{log_tail(log_file)}") from error
     return EvoCheckerResult(front, pareto_set, log_file, elapsed)

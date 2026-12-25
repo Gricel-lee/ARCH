@@ -21,7 +21,9 @@ from arch_plan.core.deterministic.solution import (
 from arch_plan.core.mission_loader import Mission, load_mission
 from arch_plan.core.uncertainty.config import DEFAULT_CONFIG_FILE, UncertaintyConfig, load_config
 from arch_plan.core.uncertainty.evochecker import (
+    EVOCHECKER_LOG_FILE,
     EvoCheckerResult,
+    NoParetoFrontError,
     run_evochecker,
     write_config_properties,
 )
@@ -46,7 +48,9 @@ class AlternativesRun:
     model_files: RetryModelFiles
     evochecker_config: FilePath
     evochecker: EvoCheckerResult | None
-    """None if EvoChecker was not needed: no task of the plan can be retried."""
+    """None if EvoChecker was not needed (no task can be retried) or found no Pareto front."""
+    note: str = ""
+    """Why ``evochecker`` is None (empty if EvoChecker made the front)."""
 
 
 def plan_actions(mission_file: str | FilePath, plan: PlanInput = None) -> list[PlanAction]:
@@ -93,6 +97,9 @@ def generate_alternative_plans(
     If no task of the plan can be retried, there is only one configuration (0 retries) and
     EvoChecker has nothing to search for: its quality of service is calculated directly.
 
+    If EvoChecker ends normally without a Pareto front, the plan is still valid: the JSON is
+    saved with an empty ``pareto``, and ``note`` says so.
+
     Args:
         mission_file: Path of the planning problem JSON.
         plan: The plan (see ``plan_actions``); None reads the saved plan.txt.
@@ -127,14 +134,20 @@ def generate_alternative_plans(
     )
     variables = model.retry_variables()
     result: EvoCheckerResult | None = None
+    note = ""
     if model.evolvable_variables():
-        result = run_evochecker(config_properties, config, evochecker_dir, time_limit)
-        alternatives = read_alternatives(
-            actions, variables, result.front_file, result.set_file, min_probability
-        )
+        try:
+            result = run_evochecker(config_properties, config, evochecker_dir, time_limit)
+            alternatives = read_alternatives(
+                actions, variables, result.front_file, result.set_file, min_probability
+            )
+        except NoParetoFrontError:
+            note = f"no Pareto front found by EvoChecker, see {output_dir / EVOCHECKER_LOG_FILE}"
+            alternatives = combine_alternatives(actions, variables, [], [], [], min_probability)
     else:
+        note = "no task can be retried: EvoChecker not needed"
         alternatives = combine_alternatives(
             actions, variables, [model.qos_without_retries()], [], [[]], min_probability
         )
     alternatives_file = alternatives.write(output_dir / ALTERNATIVES_FILE)
-    return AlternativesRun(alternatives, alternatives_file, model_files, config_properties, result)
+    return AlternativesRun(alternatives, alternatives_file, model_files, config_properties, result, note)

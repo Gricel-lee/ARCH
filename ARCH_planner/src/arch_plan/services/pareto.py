@@ -140,11 +140,7 @@ class ParetoRunner:
             config = self.run_config(evolution_params)
             result = generate_alternative_plans(mission_file, config_file=self.config_file, config=config)
             count = len(result.alternatives.pareto)
-            how = (
-                f"in {result.evochecker.elapsed:.1f} s"
-                if result.evochecker is not None
-                else "(no task can be retried: EvoChecker not needed)"
-            )
+            how = f"in {result.evochecker.elapsed:.1f} s" if result.evochecker else f"({result.note})"
             run.message = (
                 f"{count} solution{'' if count == 1 else 's'} {how}, "
                 f"saved to {self.store.relative(result.alternatives_file)}"
