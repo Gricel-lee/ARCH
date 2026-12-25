@@ -1,5 +1,7 @@
 # ARCH (Adaptive Robot–Human Collaboration using Hybrid Planning)
 
+Note: The repository accompanying the journal paper "Incremental Adaptation of Human-Robot Collaborative Missions using Hybrid Task Planning", ACM Transactions on Autonomous and Adaptive Systems (TAAS), 2026 was moved to the branch [ARCH-TAAS-2026](https://github.com/Gricel-lee/ARCH/tree/ARCH-TAAS-2026).
+
 # Introduction
 
 ARCH synthesises verified task plans for teams of robots and humans, adapts them while the mission runs, and explains them.
@@ -99,7 +101,7 @@ There are four ways to install ARCH. All of them start from [Get the code](#get-
 Clone the repository with the EvoChecker submodule:
 
 ```bash
-git clone --recurse-submodules -b ai4work-lta https://github.com/Gricel-lee/ARCH.git
+git clone --recurse-submodules https://github.com/Gricel-lee/ARCH.git
 cd ARCH
 ```
 
@@ -310,6 +312,6 @@ data/<ID>/
 
 # Licence
 
-Copyright 2026 Gricel Vazquez. ARCH is released under the [Apache License 2.0](LICENSE).
+Copyright 2026 Gricel Vázquez. ARCH is released under the [Apache License 2.0](LICENSE).
 
 Dependencies keep their own licences. Google OR-Tools and CPMpy also use Apache-2.0, and the other Python packages use permissive licences (such as MIT and BSD) that are compatible with it. EvoChecker and PRISM use the GPL: ARCH only runs them as a separate program, so its own code can be under Apache-2.0. If you redistribute them (e.g. in a Docker image), follow the GPL for those parts.
