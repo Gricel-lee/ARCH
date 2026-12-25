@@ -32,6 +32,7 @@ from arch_plan.core.uncertainty.evochecker import (
     check_installed,
     config_properties,
     find_results,
+    library_variable,
     run_evochecker,
 )
 from arch_plan.core.uncertainty.model import (
@@ -479,8 +480,12 @@ def test_generate_alternative_plans_without_retries(
 
 
 @pytest.mark.skipif(not evochecker_available(), reason="java or EvoChecker not available")
-def test_generate_alternative_plans_with_evochecker(tmp_path: Path) -> None:
-    """Whole pipeline on section 3 with a small population (runs EvoChecker)."""
+def test_generate_alternative_plans_with_evochecker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Whole pipeline on section 3 with a small population (runs EvoChecker).
+
+    The library variable is already set, as by ROS or GitHub's setup-python: it must not reach EvoChecker.
+    """
+    monkeypatch.setenv(library_variable(), "/usr/lib")
     mission_file = tmp_path / "section3" / "planning_problem.json"
     mission_file.parent.mkdir()
     shutil.copy(SECTION3, mission_file)

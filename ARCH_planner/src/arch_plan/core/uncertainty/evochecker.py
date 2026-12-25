@@ -203,8 +203,9 @@ def run_evochecker(
     libs_link.symlink_to(evochecker_dir / "libs", target_is_directory=True)
     log_file = output_dir / EVOCHECKER_LOG_FILE
     env = dict(os.environ)
-    variable, runtime = library_variable(), str(runtime_dir(evochecker_dir))
-    env[variable] = os.pathsep.join(p for p in (runtime, env.get(variable, "")) if p)
+    # Only the PRISM libraries: EvoChecker refuses a path list, e.g. when ROS or a Python
+    # installation has already set the variable
+    env[library_variable()] = str(runtime_dir(evochecker_dir))
     params = config.EVOCHECKER
     command = [
         params.JAVA,
